@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>i am a SHAPE!</title>
+    <title>colour wheel & munsell reference</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,10 +47,93 @@
         }
 
         /* Custom Scrollbars */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Range Sliders */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 9999px;
+            border: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #0284c7;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #0369a1;
+        }
+
+        /* Hue Wedge Hover Animations */
+        .hue-wedge {
+            cursor: pointer;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.15s ease, opacity 0.15s ease;
+            transform-origin: 250px 250px;
+        }
+        .hue-wedge:hover {
+            transform: scale(1.045);
+            stroke: #0284c7 !important;
+            stroke-width: 2.5px !important;
+            z-index: 30;
+        }
+
+        /* Labels and Text interactive states */
+        .hue-text-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            fill: #475569;
+            text-anchor: middle;
+            dominant-baseline: central;
+            user-select: none;
+            cursor: pointer;
+            transition: fill 0.15s ease, font-size 0.15s ease;
+        }
+        .hue-text-label:hover {
+            fill: #0284c7;
+            font-size: 9.5px;
+        }
+
+        .cardinal-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            fill: #0369a1;
+            text-anchor: middle;
+            dominant-baseline: central;
+            user-select: none;
+        }
 
         /* Glassmorphic Cards & Panels */
         .glass-card {
@@ -58,83 +144,195 @@
 
         /* Modal Overlay Styling */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background-color: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px);
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             z-index: 1000;
         }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
 
-        /* Grid Square Hover States */
-        .matrix-swatch {
+        /* Swatch Rects in SVG Canvas */
+        .atlas-swatch-rect {
             cursor: pointer;
+            transition: transform 0.12s ease, stroke-width 0.12s ease, filter 0.12s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .atlas-swatch-rect:hover {
+            stroke: #0284c7 !important;
+            stroke-width: 2.5px !important;
+            transform: scale(1.12);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            z-index: 40;
+        }
+
+        /* Draggable Nodes Styling */
+        .draggable-node {
+            cursor: grab;
+            transition: filter 0.15s ease;
+        }
+        .draggable-node:active {
+            cursor: grabbing;
+            filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.8));
+        }
+
+        /* Palette Slot Drag and Drop Styling */
+        .palette-slot {
             transition: all 0.15s ease;
         }
-        .matrix-swatch:hover {
-            transform: scale(1.2);
-            z-index: 20;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            border: 2px solid #fff;
+        .palette-slot.dragging {
+            opacity: 0.4;
+            transform: scale(0.95);
+        }
+        .palette-slot.drag-over {
+            border-color: #0284c7;
+            background-color: #E6F4FA;
+            transform: scale(1.05);
         }
 
-        /* Hexagon Hover States */
-        .hex-swatch {
-            cursor: pointer;
-            transition: all 0.15s ease;
+        /* Swatch Card Animations */
+        .swatch-card {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .hex-swatch:hover {
-            transform: scale(1.25);
-            z-index: 20;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+        .swatch-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -2px rgba(0,0,0,0.12);
         }
 
-        /* Palette Slot Drag and Drop */
-        .palette-slot { transition: all 0.15s ease; }
-        .palette-slot.dragging { opacity: 0.4; transform: scale(0.95); }
-        .palette-slot.drag-over { border-color: #0284c7; background-color: #E6F4FA; transform: scale(1.05); }
+        /* TOP-LEFT NAVIGATION PANEL */
+        .nav-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2000;
+        }
 
-        /* Navigation */
-        .nav-header-left { display: flex; align-items: center; gap: 8px; position: relative; z-index: 2000; }
-        .nav-tools-dropdown { position: relative; display: inline-block; }
+        .nav-tools-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
         .nav-dropdown-btn {
-            display: inline-flex; align-items: center; gap: 6px;
-            background-color: #B4E3F8; color: #0369a1; border: 1.5px solid #22ACEC;
-            padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
-            cursor: pointer; transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #B4E3F8;
+            color: #0369a1;
+            border: 1.5px solid #22ACEC;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
-        .nav-dropdown-btn:hover { background-color: #22ACEC; color: #ffffff; }
+
+        .nav-dropdown-btn:hover {
+            background-color: #22ACEC;
+            color: #ffffff;
+        }
+
         .nav-dropdown-content {
-            display: none; position: absolute; top: 100%; left: 0; margin-top: 6px;
-            min-width: 220px; background-color: #ffffff; border: 1.5px solid #22ACEC;
-            border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); overflow: hidden; z-index: 2100;
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 6px;
+            min-width: 220px;
+            background-color: #ffffff;
+            border: 1.5px solid #22ACEC;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            z-index: 2100;
         }
-        .nav-tools-dropdown.open .nav-dropdown-content, .nav-tools-dropdown:hover .nav-dropdown-content {
-            display: block; animation: fadeIn 0.15s ease-out;
+
+        .nav-tools-dropdown.open .nav-dropdown-content,
+        .nav-tools-dropdown:hover .nav-dropdown-content {
+            display: block;
+            animation: fadeIn 0.15s ease-out;
         }
+
         .nav-dropdown-item {
-            display: flex; align-items: center; gap: 10px; padding: 10px 16px;
-            color: #334155; font-size: 12px; font-weight: 600; text-decoration: none;
-            border-bottom: 1px solid #e2e8f0; transition: background-color 0.15s, color 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.15s, color 0.15s;
         }
-        .nav-dropdown-item:last-child { border-bottom: none; }
-        .nav-dropdown-item:hover { background-color: #B4E3F8; color: #0284c7; }
-        .nav-dropdown-item.active-tool { background-color: #f0f9ff; color: #0284c7; font-weight: 700; }
+
+        .nav-dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .nav-dropdown-item:hover {
+            background-color: #B4E3F8;
+            color: #0284c7;
+        }
+
+        .nav-dropdown-item.active-tool {
+            background-color: #f0f9ff;
+            color: #0284c7;
+            font-weight: 700;
+        }
+
+        /* TAB NAVIGATION STYLES */
+        .view-tab-btn {
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 12px;
+            color: #475569;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .view-tab-btn:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+        .view-tab-btn.active {
+            background-color: #B4E3F8;
+            color: #0369a1;
+            border-color: #22ACEC;
+            font-weight: 700;
+        }
+
+        /* INTERSECTION SWATCH HOVER */
+        .interval-swatch {
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .interval-swatch:hover {
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-4px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Tabs styling */
-        .tab-btn {
-            padding: 8px 16px; font-size: 13px; font-weight: 600; color: #64748b;
-            border-bottom: 2px solid transparent; transition: all 0.2s; cursor: pointer;
-        }
-        .tab-btn:hover { color: #0369a1; }
-        .tab-btn.active { color: #0369a1; border-bottom: 2px solid #0ea5e9; }
-        .tab-content { display: none; }
-        .tab-content.active { display: flex; animation: fadeIn 0.2s ease-out; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 pb-36">
@@ -143,6 +341,8 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+                
+                <!-- Left Container: Dropdown Navigation & Title -->
                 <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                     <div class="nav-header-left">
                         <div id="nav-dropdown-container" class="nav-tools-dropdown">
@@ -150,24 +350,56 @@
                                 <span>Rockie Navigation</span>
                                 <i class="fa-solid fa-chevron-down text-[10px]"></i>
                             </button>
+
                             <div class="nav-dropdown-content">
-                                <a href="index.html" class="nav-dropdown-item"><span>🪨</span>rockie home</a>
-                                <a href="colours1.html" class="nav-dropdown-item"><span>🌙</span>line rockies</a>
-                                <a href="colours2.html" class="nav-dropdown-item"><span>🍀</span> square rockies</a>
-                                <a href="colours3.html" class="nav-dropdown-item"><span>🍁</span>circle rockies</a>
-                                <a href="colours4.html" class="nav-dropdown-item"><span>🌼</span>cube rockies</a>
-                                <a href="colours5.html" class="nav-dropdown-item"><span>🌸</span>collected rockies</a>
-                                <a href="colours6.html" class="nav-dropdown-item active-tool"><span>🌵</span>shape rockies</a>
+                                <a href="index.html" class="nav-dropdown-item">
+                                    <span>🪨</span> rockie home
+                                </a>
+                                <a href="colours1.html" class="nav-dropdown-item">
+                                    <span>🍀</span> line rockies
+                                </a>
+                                <a href="colours2.html" class="nav-dropdown-item">
+                                    <span>🍁</span> square rockies
+                                </a>
+                                <a href="colours3.html" class="nav-dropdown-item active-tool">
+                                    <span>🌙</span> circle rockies
+                                </a>
+                                <a href="colours4.html" class="nav-dropdown-item">
+                                    <span>🌼</span> cube rockies
+                                </a>
+                                <a href="colours5.html" class="nav-dropdown-item">
+                                    <span>🌸</span> rockie stash
+                                </a>
+                                <a href="colours6.html" class="nav-dropdown-item">
+                                    <span>🌵</span> rockie shapes
+                                </a>
                             </div>
                         </div>
                     </div>
+
                     <div class="hidden sm:block h-6 w-px bg-slate-200"></div>
+
+                    <!-- Title -->
                     <div class="flex items-center space-x-3">
-                        <div>
-                            <h1 class="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">fun rockie shapes!</h1>
-                        </div>
+                        <h1 class="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+                            rockies in a circle
+                        </h1>
                     </div>
                 </div>
+
+                <!-- Tab Switcher -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="tab-wheel-btn" onclick="switchMainTab('wheel')" class="view-tab-btn active">
+                        <i class="fa-solid fa-circle-notch mr-1.5"></i> Colour Wheel & Munsell Reference
+                    </button>
+                    <button id="tab-graph-btn" onclick="switchMainTab('graph')" class="view-tab-btn">
+                        <i class="fa-solid fa-diagram-project mr-1.5"></i> CIE L*a*b* & Intervals
+                    </button>
+                    <button id="tab-vault-btn" onclick="switchMainTab('vault')" class="view-tab-btn">
+                        <i class="fa-solid fa-sliders mr-1.5"></i> Palette Vault & Analyzer
+                    </button>
+                </div>
+
             </div>
         </div>
     </header>
@@ -175,53 +407,230 @@
     <!-- MAIN CONTENT AREA -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full space-y-6 flex flex-col items-center">
 
-        <!-- TABS NAV -->
-        <div class="flex space-x-2 border-b border-slate-200 w-full max-w-5xl overflow-x-auto">
-            <button class="tab-btn active" onclick="switchTab(event, 'tab-hex')">Hexagon 1</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-arr2')">Hexagon 2</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-arr3')">Hexagon 3</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-arr4')">Square 1</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-arr5')">Square 2</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-star')">Star</button>
+        <!-- TAB 1: HUE WHEEL & COMPLETE MUNSELL SPECTRUM SWATCH LIST -->
+        <div id="tab-wheel-content" class="w-full flex flex-col items-center space-y-8">
+            
+            <!-- Wheel Container -->
+            <div class="relative w-full max-w-[640px] aspect-square flex items-center justify-center my-2 p-3 glass-card rounded-3xl border border-slate-200 shadow-md">
+                <svg id="hue-wheel-svg" class="w-full h-full overflow-visible select-none" viewBox="0 0 500 500"></svg>
+            </div>
+
+            <!-- Perceived Value Graph Card -->
+            <div class="w-full max-w-5xl glass-card rounded-3xl p-6 border border-slate-200 shadow-md space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <h3 class="text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-sky-600"></i> Perceived Value Graph ($Y\%$) Across Hues
+                    </h3>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">Lightness Curve</span>
+                </div>
+                <p class="text-xs text-slate-500">Visual representation of relative perceived luminance/lightness ($Y\%$) across the hue spectrum.</p>
+                <div class="w-full bg-white rounded-2xl p-4 border border-slate-200 shadow-inner flex justify-center overflow-x-auto">
+                    <svg id="perceived-value-graph-svg" viewBox="0 0 800 320" class="w-full h-auto min-w-[600px] select-none"></svg>
+                </div>
+            </div>
+
+            <!-- COMPLETE MUNSELL SPECTRUM WITH VISUAL RECTANGLE SWATCHES -->
+            <div class="w-full max-w-5xl glass-card rounded-3xl p-6 border border-slate-200 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-4 gap-2">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+                            <i class="fa-solid fa-swatchbook text-sky-600"></i> Complete Munsell Color Spectrum Reference
+                        </h3>
+                        <p class="text-xs text-slate-500">Every Munsell hue across the full spectrum featuring visual color swatches, Munsell notations, HEX codes, and RGB values.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyAllMunsellCodes()" class="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-copy"></i> Copy All Notation Codes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Complete 10 Hue Families & Neutral Scale Container -->
+                <div id="munsell-palettes-container" class="space-y-6">
+                    <!-- Dynamic rendering of all Munsell Spectrum Families & Neutral Axis -->
+                </div>
+            </div>
+
         </div>
 
-        <!-- MATRIX CONTAINERS -->
-        <div class="w-full max-w-5xl glass-card rounded-3xl p-6 shadow-md overflow-x-auto min-h-[500px] flex items-center justify-center">
+        <!-- TAB 2: COLOR OPPONENCY GRAPH & INTERVALS -->
+        <div id="tab-graph-content" class="w-full max-w-5xl space-y-8 hidden">
             
-            <!-- Hexagon Matrix 1 (Columns) -->
-            <div id="tab-hex" class="tab-content active flex-row justify-center py-6"></div>
+            <!-- Graph Visual Card: Standardized CIE L*a*b* Space Plane -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 shadow-md flex flex-col items-center">
+                <div class="w-full text-center mb-4">
+                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight font-serif">
+                        CIE L*a*b* color space
+                    </h2>
+                </div>
 
-            <!-- Grid Matrices (Rows) -->
-            <div id="tab-arr2" class="tab-content flex-col gap-1 justify-center items-center"></div>
-            <div id="tab-arr3" class="tab-content flex-col gap-1 justify-center items-center"></div>
-            <div id="tab-arr4" class="tab-content flex-col gap-1 justify-center items-center"></div>
-            <div id="tab-arr5" class="tab-content flex-col gap-1 justify-center items-center"></div>
-            <div id="tab-star" class="tab-content flex-col gap-1 justify-center items-center"></div>
+                <div class="w-full max-w-[720px] bg-white rounded-2xl p-2 sm:p-4 border border-slate-200 flex justify-center shadow-inner relative">
+                    <svg id="opponency-graph-svg" viewBox="0 0 800 800" class="w-full h-auto select-none"></svg>
+                </div>
+
+                <!-- Custom Interactive Color Node Controls -->
+                <div class="w-full mt-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+                    <div class="flex items-center gap-3">
+                        <div id="custom-node-preview" class="w-7 h-7 rounded-lg border border-slate-400 shadow-sm" style="background-color: #0284c7;"></div>
+                        <div>
+                            <div id="custom-node-label" class="font-bold text-slate-800">Custom Node</div>
+                            <div id="custom-node-coords" class="text-slate-500 text-[11px]">a*: 0, b*: 0</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="addCustomNode()" class="px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus text-xs"></i> Add Draggable Node
+                        </button>
+                        <button onclick="addSelectedNodeToPalette()" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-swatchbook text-xs text-sky-400"></i> Save Node Color
+                        </button>
+                    </div>
+                </div>
+
+                <div class="w-full flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 italic mt-4 pt-3 border-t border-slate-100">
+                    <span>Drag any color node across the CIE L*a*b* plane to recalculate its a* and b* parameters live.</span>
+                </div>
+            </div>
+
+            <!-- Interval Rows Splitter Card -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Color Spectrum Interval Generator</h3>
+                        <p class="text-xs text-slate-500">Divide key hue steps into custom equal interval interpolations.</p>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-sky-50 p-2.5 rounded-2xl border border-sky-200">
+                        <label for="interval-steps-input" class="text-xs font-bold text-sky-900 whitespace-nowrap">Intervals per Transition:</label>
+                        <input id="interval-steps-input" type="number" min="1" max="24" value="5" oninput="renderIntervalRows()" class="w-16 px-2.5 py-1 text-center font-mono font-bold text-sm bg-white border border-sky-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800 shadow-sm">
+                    </div>
+                </div>
+
+                <div id="interval-rows-container" class="space-y-4">
+                    <!-- Dynamic Interval Rows Injected Here -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAB 3: PALETTE VAULT & ANALYZER -->
+        <div id="tab-vault-content" class="w-full max-w-5xl space-y-6 hidden">
+            
+            <!-- Dynamic Controls Card -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div class="text-left">
+                        <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">Interactive HSL & Luminance Synthesizer</h2>
+                        <p class="text-xs text-slate-500">Tweak parameters to generate variations and save them to your global drawer.</p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div id="vault-active-swatch-preview" class="w-10 h-10 rounded-xl border border-slate-300 shadow-sm transition-all" style="background-color: #0284c7;"></div>
+                        <div class="text-left">
+                            <div id="vault-active-hex" class="font-mono font-bold text-sm text-slate-900">#0284C7</div>
+                            <div id="vault-active-specs" class="font-mono text-[11px] text-slate-500">H:201° S:97% L:45%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sliders Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <!-- Hue Slider -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-bold">
+                            <label for="vault-hue-range" class="text-slate-700">Hue Angle (H)</label>
+                            <span id="vault-hue-val" class="font-mono text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">201°</span>
+                        </div>
+                        <input id="vault-hue-range" type="range" min="0" max="360" value="201" oninput="updateVaultSynthesizer()">
+                    </div>
+
+                    <!-- Saturation Slider -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-bold">
+                            <label for="vault-sat-range" class="text-slate-700">Saturation (S)</label>
+                            <span id="vault-sat-val" class="font-mono text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">97%</span>
+                        </div>
+                        <input id="vault-sat-range" type="range" min="0" max="100" value="97" oninput="updateVaultSynthesizer()">
+                    </div>
+
+                    <!-- Lightness Slider -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-bold">
+                            <label for="vault-light-range" class="text-slate-700">Lightness (L)</label>
+                            <span id="vault-light-val" class="font-mono text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">45%</span>
+                        </div>
+                        <input id="vault-light-range" type="range" min="0" max="100" value="45" oninput="updateVaultSynthesizer()">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button onclick="addSynthesizerToPalette()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Save Color to Global Palette</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preset Palettes Vault Grid -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 shadow-md space-y-4 text-left">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Curated Rockie Palettes</h3>
+                    <p class="text-xs text-slate-500">Click any color swatch to copy its HEX value or send it straight to your global comparison drawer.</p>
+                </div>
+
+                <div id="vault-presets-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Preset Cards Injected Dynamically -->
+                </div>
+            </div>
 
         </div>
 
     </main>
 
-    <!-- INSPECTOR MODAL POPUP -->
+    <!-- BARYCENTRIC ATLAS MODAL POPUP -->
     <div id="modal-overlay" class="modal-overlay">
-        <div class="modal-panel bg-white border border-slate-200 rounded-3xl w-11/12 max-w-sm shadow-2xl relative flex flex-col overflow-hidden">
+        <div class="modal-panel bg-white border border-slate-200 rounded-3xl w-11/12 max-w-4xl h-[90vh] max-h-[860px] shadow-2xl relative flex flex-col overflow-hidden">
             
-            <div class="modal-bar bg-slate-900 border-b border-slate-800 px-5 py-3 flex items-center justify-between text-white">
-                <h3 class="font-bold text-sm font-mono tracking-wide">Swatch Inspector</h3>
-                <button onclick="closeModal()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-red-500 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs transition-colors">✕</button>
-            </div>
-
-            <div class="p-6 flex flex-col items-center space-y-4">
-                <div id="inspector-swatch" class="w-32 h-32 rounded-2xl shadow-inner border border-slate-200"></div>
-                <div class="text-center space-y-1">
-                    <div id="inspector-hex" class="font-mono text-xl font-bold text-slate-800">#FFFFFF</div>
-                    <div id="inspector-val" class="font-mono text-xs text-sky-600 bg-sky-50 px-2 py-1 rounded"></div>
+            <!-- Modal Header Bar -->
+            <div class="modal-bar bg-slate-900 border-b border-slate-800 px-6 py-3.5 flex items-center justify-between text-white">
+                <div class="flex items-center space-x-3">
+                    <span class="w-3 h-3 rounded-full bg-sky-400 animate-pulse"></span>
+                    <h3 id="modal-bar-title" class="font-bold text-sm sm:text-base font-mono tracking-wide">
+                        Yellow
+                    </h3>
                 </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-red-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center font-bold text-sm transition-colors">
+                    ✕
+                </button>
             </div>
 
-            <div class="bg-slate-50 border-t border-slate-200 px-5 py-4">
-                <button onclick="addInspectorSwatch()" class="w-full py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-xl shadow-sm transition-all flex items-center justify-center space-x-2">
-                    <i class="fa-solid fa-plus"></i><span>Add to Palette</span>
+            <!-- Atlas Triangle SVG Canvas Area -->
+            <div class="atlas-page-canvas flex-1 relative bg-white overflow-auto flex items-center justify-center p-4">
+                <svg id="atlas-svg" viewBox="0 0 920 820" class="w-full h-full max-w-[880px] max-h-[780px] select-none"></svg>
+            </div>
+
+            <!-- Swatch Inspector Info Bar -->
+            <div class="swatch-info-bar bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                
+                <div class="flex items-center space-x-4">
+                    <div id="preview-box" class="w-12 h-12 rounded-xl border-2 border-slate-900/20 shadow-md flex-shrink-0 transition-all duration-150" style="background-color: #FFE600;"></div>
+                    
+                    <div class="text-xs space-y-0.5 text-left">
+                        <div class="flex items-center space-x-2">
+                            <span id="detail-code" class="font-bold text-slate-900 text-sm font-mono">S 0580-Y</span>
+                            <span id="detail-hex" class="font-mono text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200">HEX: #FFE600</span>
+                            <span id="detail-pv" class="font-mono font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 rounded border border-sky-200">Val: 88%</span>
+                        </div>
+                        <div id="detail-metrics" class="text-slate-600 font-mono text-[11px]">
+                            Blackness (s): 05% | Chromaticness (c): 80% | Whiteness (w): 15%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add to Global Palette Button -->
+                <button id="add-modal-swatch-btn" onclick="addCurrentModalSwatch()" class="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center space-x-2 border border-sky-600">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add to Global Palette</span>
                 </button>
             </div>
         </div>
@@ -230,330 +639,1002 @@
     <!-- GLOBAL COMPARISON PALETTE DRAWER -->
     <div class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-xl px-4 py-3">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+            
             <div class="flex items-center justify-between md:justify-start space-x-3">
                 <div class="flex items-center space-x-2.5">
                     <div class="w-8 h-8 rounded-xl bg-[#B4E3F8] flex items-center justify-center text-[#0369a1] border border-[#22ACEC] shadow-sm">
                         <i class="fa-solid fa-swatchbook text-sm"></i>
                     </div>
-                    <span id="palette-counter" class="font-bold text-slate-900 text-xs sm:text-sm">Global Comparison Palette (0/16)</span>
+                    <span id="palette-counter" class="font-bold text-slate-900 text-xs sm:text-sm">Global Comparison Palette (0)</span>
                 </div>
                 <button onclick="clearPalette()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 hover:border-red-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-trash-can text-[11px]"></i><span>Clear</span>
+                    <i class="fa-solid fa-trash-can text-[11px]"></i>
+                    <span>Clear</span>
                 </button>
             </div>
 
-            <div id="palette-slots-container" class="flex items-center gap-1.5 overflow-x-auto py-1"></div>
+            <!-- Swatch Slots Container -->
+            <div id="palette-slots-container" class="flex items-center gap-1.5 overflow-x-auto py-1">
+                <!-- Slots dynamically injected -->
+            </div>
 
-            <div class="flex items-center space-x-2">
+            <!-- Action Controls -->
+            <div class="flex flex-wrap items-center gap-2">
                 <button onclick="copyAllPaletteHex()" class="px-3.5 py-2 bg-[#B4E3F8] hover:bg-sky-300 text-[#0369a1] text-xs font-bold rounded-xl shadow-sm transition-colors flex items-center gap-1.5 border border-[#22ACEC]">
-                    <i class="fa-solid fa-copy text-xs"></i><span>Copy All HEX</span>
+                    <i class="fa-solid fa-copy text-xs"></i>
+                    <span>Copy All HEX</span>
+                </button>
+
+                <!-- DOWNLOAD MINIMAL JPEG BUTTON -->
+                <button onclick="downloadMinimalPaletteCard('jpeg')" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl shadow-sm transition-colors flex items-center gap-1.5 border border-slate-700">
+                    <i class="fa-solid fa-download text-xs text-sky-400"></i>
+                    <span>Minimal JPEG</span>
+                </button>
+
+                <!-- DOWNLOAD EXPANDED JPEG BUTTON -->
+                <button onclick="downloadExpandedPaletteCard('jpeg')" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl shadow-sm transition-colors flex items-center gap-1.5 border border-slate-700">
+                    <i class="fa-solid fa-file-image text-xs text-sky-400"></i>
+                    <span>Expanded JPEG</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- TOAST -->
+    <!-- TOAST NOTIFICATION POPUP -->
     <div id="toast" class="fixed bottom-24 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 text-xs font-mono font-bold opacity-0 pointer-events-none transition-all duration-300 flex items-center space-x-2">
         <span class="w-2 h-2 rounded-full bg-[#00f0ff]"></span>
         <span id="toast-text">Copied to clipboard!</span>
     </div>
 
-    <!-- JAVASCRIPT APP LOGIC -->
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
+        /* TAB SWITCHING LOGIC */
+        function switchMainTab(tab) {
+            const wheelBtn = document.getElementById('tab-wheel-btn');
+            const graphBtn = document.getElementById('tab-graph-btn');
+            const vaultBtn = document.getElementById('tab-vault-btn');
+            
+            const wheelContent = document.getElementById('tab-wheel-content');
+            const graphContent = document.getElementById('tab-graph-content');
+            const vaultContent = document.getElementById('tab-vault-content');
+
+            [wheelBtn, graphBtn, vaultBtn].forEach(btn => btn && btn.classList.remove('active'));
+            [wheelContent, graphContent, vaultContent].forEach(content => content && content.classList.add('hidden'));
+
+            if (tab === 'wheel') {
+                wheelBtn.classList.add('active');
+                wheelContent.classList.remove('hidden');
+                renderPerceivedValueGraph();
+                renderMunsellPalettesList();
+            } else if (tab === 'graph') {
+                graphBtn.classList.add('active');
+                graphContent.classList.remove('hidden');
+                renderCieLabGraph();
+                renderIntervalRows();
+            } else if (tab === 'vault') {
+                vaultBtn.classList.add('active');
+                vaultContent.classList.remove('hidden');
+                updateVaultSynthesizer();
+                renderVaultPresets();
+            }
+        }
+
+        /* DROPDOWN NAVIGATION LOGIC */
         function toggleNavDropdown(event) {
             event.stopPropagation();
-            document.getElementById('nav-dropdown-container').classList.toggle('open');
+            const container = document.getElementById('nav-dropdown-container');
+            if (container) container.classList.toggle('open');
         }
-        document.addEventListener('click', (e) => {
-            const c = document.getElementById('nav-dropdown-container');
-            if (c && !c.contains(e.target)) c.classList.remove('open');
+
+        document.addEventListener('click', function(e) {
+            const container = document.getElementById('nav-dropdown-container');
+            if (container && !container.contains(e.target)) {
+                container.classList.remove('open');
+            }
         });
 
-        // Tabs Logic
-        function switchTab(e, tabId) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            e.currentTarget.classList.add('active');
-            const target = document.getElementById(tabId);
-            if (target) target.classList.add('active');
-        }
+        /* NCS / HUE CIRCLE CONSTANTS & ENDPOINTS */
+        const NCS_PRIMARIES = {
+            Y: [255, 213, 0],   // Yellow
+            R: [227, 0, 34],    // Red
+            B: [0, 135, 202],   // Blue
+            G: [0, 158, 96]     // Green
+        };
 
-        // Data Cleaning Utilities
-        function cleanHex(h) {
-            if (!h || h === '[Blank]' || h === 'Blank') return null;
-            let val = h.replace(/[^A-Fa-f0-9]/g, '');
-            if (val.length === 3) val = val.split('').map(x => x+x).join('');
-            return val.length === 6 ? `#${val.toUpperCase()}` : null;
-        }
+        const HUE_STEPS = [];
 
-        function cmykToHex(cmykStr) {
-            if (!cmykStr || cmykStr === '[Blank]' || cmykStr === 'Blank') return null;
-            
-            const extract = (regex) => {
-                const match = cmykStr.match(regex);
-                return match ? parseInt(match[1]) : 0;
-            };
+        function buildHueCircle() {
+            const quadrants = [
+                { start: 'Y', end: 'R' },
+                { start: 'R', end: 'B' },
+                { start: 'B', end: 'G' },
+                { start: 'G', end: 'Y' }
+            ];
 
-            const c = extract(/C(\d+)/);
-            const m = extract(/M(\d+)/);
-            const y = extract(/Y(\d+)/);
-            const k = extract(/K(\d+)/);
+            quadrants.forEach(q => {
+                const c1 = NCS_PRIMARIES[q.start];
+                const c2 = NCS_PRIMARIES[q.end];
 
-            const r = Math.round(255 * (1 - c/100) * (1 - k/100));
-            const g = Math.round(255 * (1 - m/100) * (1 - k/100));
-            const b = Math.round(255 * (1 - y/100) * (1 - k/100));
-            
-            return "#" + [r, g, b].map(x => {
-                const hex = x.toString(16);
-                return hex.length === 1 ? '0' + hex : hex;
-            }).join('').toUpperCase();
-        }
+                for (let i = 0; i < 10; i++) {
+                    let name = (i === 0) ? `-${q.start}` : `-${q.start}${i * 10}${q.end}`;
+                    const t = i / 10;
+                    const r = Math.round(c1[0] * (1 - t) + c2[0] * t);
+                    const g = Math.round(c1[1] * (1 - t) + c2[1] * t);
+                    const b = Math.round(c1[2] * (1 - t) + c2[2] * t);
 
-        function getVal(hex) {
-            if (!hex) return 0;
-            const rgb = parseInt(hex.substring(1), 16);
-            if (isNaN(rgb)) return 0;
-            const r = (rgb >> 16) & 0xff, g = (rgb >>  8) & 0xff, b = (rgb >>  0) & 0xff;
-            return Math.round((0.2126 * r + 0.7152 * g + 0.0722 * b) / 2.55);
-        }
-
-        function renderSwatchGrid(containerId, dataArray, isColumnBased, isCMYK = false) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            container.innerHTML = '';
-            const isHexTab = (containerId === 'tab-hex');
-            
-            // Hexagon specific Math
-            const HEX_W = 32;
-            const HEX_H = 28;
-            const HEX_GAP = 2;
-            const STEP_H = HEX_H + HEX_GAP;
-            
-            const maxItems = Math.max(...dataArray.map(col => col.length));
-            
-            dataArray.forEach((group, colIndex) => {
-                const groupDiv = document.createElement('div');
-                
-                if (isHexTab) {
-                    groupDiv.className = 'flex flex-col';
-                    groupDiv.style.marginLeft = colIndex === 0 ? '0' : '-8px'; 
-                    
-                    const idealTopItems = (maxItems - group.length) / 2;
-                    let topOffsetPx = 0;
-                    
-                    if (colIndex % 2 === 0) {
-                        topOffsetPx = Math.round(idealTopItems) * STEP_H;
-                    } else {
-                        topOffsetPx = (Math.round(idealTopItems - 0.5) + 0.5) * STEP_H;
-                    }
-                    groupDiv.style.marginTop = `${topOffsetPx}px`;
-                    
-                } else {
-                    groupDiv.className = isColumnBased ? 'flex flex-col gap-1' : 'flex flex-row gap-1';
+                    HUE_STEPS.push({
+                        name: name,
+                        cleanName: name.replace('-', ''),
+                        rgb: [r, g, b]
+                    });
                 }
-                
-                group.forEach(val => {
-                    const box = document.createElement('div');
-                    const hexCode = isCMYK ? cmykToHex(val) : cleanHex(val);
-
-                    if (isHexTab) {
-                        box.style.width = `${HEX_W}px`;
-                        box.style.height = `${HEX_H}px`;
-                        box.style.clipPath = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)';
-                        box.style.marginBottom = `${HEX_GAP}px`;
-                        
-                        if (hexCode) {
-                            box.className = 'hex-swatch relative transition-all duration-150';
-                            box.style.backgroundColor = hexCode;
-                        } else {
-                            box.style.backgroundColor = 'transparent';
-                            box.style.cursor = 'default';
-                        }
-                    } else {
-                        box.className = 'w-6 h-6 sm:w-8 sm:h-8 rounded-sm relative transition-all duration-150';
-                        if (hexCode) {
-                            box.classList.add('matrix-swatch', 'border-white', 'hover:border-2');
-                            box.style.backgroundColor = hexCode;
-                        } else {
-                            box.style.backgroundColor = 'transparent';
-                            box.style.cursor = 'default';
-                        }
-                    }
-
-                    if (hexCode) {
-                        box.title = hexCode + (isCMYK ? ` (${val})` : '');
-                        box.onclick = () => openModal(hexCode);
-                    }
-                    
-                    groupDiv.appendChild(box);
-                });
-                container.appendChild(groupDiv);
             });
         }
 
-        // --- RAW DATA ---
-        
-        // 1. Hexagon 1
-        const hexCols = [
-            ["99FF00", "66FF00", "33FF00", "66FF33", "33CC00", "00CC33", "33FF66", "00FF33", "00FF66"],
-            ["CCFF00", "99FF33", "99FF66", "66CC33", "339900", "009933", "33CC66", "66FF99", "33FF99", "00FF99"],
-            ["CCFF33", "CCFF66", "66CC00", "00FF00", "00CC00", "009900", "006600", "003300", "00CC66", "66FFCC", "00FFCC"],
-            ["99CC00", "99CC33", "333300", "336600", "33FF33", "33CC33", "339933", "336633", "006633", "00FFFF", "33CC99", "33FFCC"],
-            ["CC9900", "669900", "666600", "666633", "669933", "66FF66", "66CC66", "669966", "339966", "33FFFF", "00CCCC", "009966", "00CC99"],
-            ["FFCC33", "996600", "999900", "999933", "999966", "99CC66", "99FF99", "99CC99", "66CC99", "66FFFF", "33CCCC", "009999", "006699", "0099CC"],
-            ["FFCC00", "CC9933", "CCCC00", "CCCC33", "CCCC66", "CCCC99", "CCFF99", "CCFFCC", "99FFCC", "99FFFF", "66CCCC", "339999", "006666", "3399CC", "33CCFF"],
-            ["FF9900", "FFCC66", "FFFF00", "FFFF33", "FFFF66", "FFFF99", "FFFFCC", "999999", "666666", "CCFFFF", "99CCCC", "669999", "336666", "003333", "66CCFF", "00CCFF"],
-            ["FF6600", "FF9933", "CC6600", "663300", "996633", "CC9966", "FFCC99", "CCCCCC", "FFFFFF", "333333", "99CCFF", "6699CC", "336699", "003366", "0066CC", "3399FF", "0099FF"],
-            ["FF3300", "FF9966", "330000", "663333", "996666", "CC9999", "FFCCCC", "FFFFFF", "000000", "CCCCFF", "9999FF", "6666FF", "3333FF", "0000FF", "6699FF", "0066FF"],
-            ["FF6633", "CC6633", "660000", "993333", "CC6666", "FF9999", "FF99CC", "FFCCFF", "CC99FF", "9999CC", "6666CC", "3333CC", "0000CC", "3366CC", "0033FF"],
-            ["CC3300", "993300", "990000", "CC3333", "FF6666", "CC6699", "CC99CC", "FF99FF", "9966CC", "666699", "333399", "000099", "003399", "3366FF"],
-            ["CC0033", "990033", "CC0000", "FF3333", "993366", "996699", "CC66CC", "FF66FF", "663399", "333366", "000066", "330099", "0033CC"],
-            ["FF3366", "CC3366", "FF0000", "660033", "663366", "993399", "CC33CC", "FF33FF", "330066", "000033", "6633CC", "3300CC"],
-            ["FF0033", "FF6699", "CC0066", "330033", "660066", "990099", "CC00CC", "FF00FF", "6600CC", "9966FF", "6633FF"],
-            ["FF0066", "FF3399", "FF66CC", "CC3399", "990066", "660099", "9933CC", "CC66FF", "9933FF", "3300FF"],
-            ["FF0099", "FF00CC", "FF33CC", "CC0099", "9900CC", "CC33FF", "CC00FF", "9900FF", "6600FF"]
+        buildHueCircle();
+
+        /* RENDER 40-STEP HUE WHEEL SVG */
+        function renderWheel() {
+            const svg = document.getElementById('hue-wheel-svg');
+            const cx = 250, cy = 250;
+            const rOuter = 195, rInner = 135;
+            const total = HUE_STEPS.length;
+            const anglePerStep = 360 / total;
+
+            let html = '';
+
+            HUE_STEPS.forEach((hueObj, idx) => {
+                const startAngle = idx * anglePerStep - 90 - (anglePerStep / 2);
+                const endAngle = startAngle + anglePerStep;
+
+                const x1 = cx + rOuter * Math.cos(Math.PI * startAngle / 180);
+                const y1 = cy + rOuter * Math.sin(Math.PI * startAngle / 180);
+                const x2 = cx + rOuter * Math.cos(Math.PI * endAngle / 180);
+                const y2 = cy + rOuter * Math.sin(Math.PI * endAngle / 180);
+
+                const x3 = cx + rInner * Math.cos(Math.PI * endAngle / 180);
+                const y3 = cy + rInner * Math.sin(Math.PI * endAngle / 180);
+                const x4 = cx + rInner * Math.cos(Math.PI * startAngle / 180);
+                const y4 = cy + rInner * Math.sin(Math.PI * startAngle / 180);
+
+                const pathData = `M ${x1} ${y1} A ${rOuter} ${rOuter} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${rInner} ${rInner} 0 0 0 ${x4} ${y4} Z`;
+                const fillColor = `rgb(${hueObj.rgb[0]}, ${hueObj.rgb[1]}, ${hueObj.rgb[2]})`;
+
+                html += `<path class="hue-wedge" d="${pathData}" fill="${fillColor}" stroke="#ffffff" stroke-width="1.5" onclick="openHueModal(${idx})">
+                            <title>${hueObj.name}</title>
+                         </path>`;
+
+                const midAngle = (startAngle + endAngle) / 2;
+                const rText = rOuter + 18;
+                const tx = cx + rText * Math.cos(Math.PI * midAngle / 180);
+                const ty = cy + rText * Math.sin(Math.PI * midAngle / 180);
+
+                if (idx % 2 === 0) {
+                    html += `<text x="${tx}" y="${ty}" class="hue-text-label" onclick="openHueModal(${idx})">${hueObj.name}</text>`;
+                }
+            });
+
+            const cardinals = [
+                { label: '-Y', x: cx, y: cy - rOuter - 38 },
+                { label: '-R', x: cx + rOuter + 38, y: cy },
+                { label: '-B', x: cx, y: cy + rOuter + 38 },
+                { label: '-G', x: cx - rOuter - 38, y: cy }
+            ];
+
+            cardinals.forEach(c => {
+                html += `<text x="${c.x}" y="${c.y}" class="cardinal-label">${c.label}</text>`;
+            });
+
+            html += `<circle cx="${cx}" cy="${cy}" r="${rInner - 6}" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5" />`;
+            html += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="15" font-weight="800" fill="#0369a1">Colour Wheel</text>`;
+            html += `<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">Click wedge to inspect</text>`;
+
+            svg.innerHTML = html;
+        }
+
+        /* PERCEIVED VALUE GRAPH RENDERER */
+        function renderPerceivedValueGraph() {
+            const svg = document.getElementById('perceived-value-graph-svg');
+            if (!svg) return;
+
+            const margin = { top: 30, right: 40, bottom: 50, left: 60 };
+            const width = 800 - margin.left - margin.right;
+            const height = 320 - margin.top - margin.bottom;
+
+            const nodes = [
+                { name: "Red", val: 4.5, deg: 0, color: "#FF0000", textColor: "#be123c" },
+                { name: "Yellow", val: 9.2, deg: 60, color: "#FFFF00", textColor: "#854d0e" },
+                { name: "Green", val: 7.1, deg: 120, color: "#00FF00", textColor: "#15803d" },
+                { name: "Cyan", val: 7.8, deg: 180, color: "#00FFFF", textColor: "#0369a1" },
+                { name: "Blue", val: 1.8, deg: 240, color: "#0000FF", textColor: "#1d4ed8" },
+                { name: "Magenta", val: 3.8, deg: 300, color: "#FF00FF", textColor: "#a21caf" },
+                { name: "Red", val: 4.5, deg: 360, color: "#FF0000", textColor: "#be123c" }
+            ];
+
+            function mapX(deg) { return margin.left + (deg / 360) * width; }
+            function mapY(val) { return margin.top + height - (val / 10) * height; }
+
+            let html = '';
+
+            for (let v = 0; v <= 10; v += 2) {
+                const y = mapY(v);
+                html += `<line x1="${margin.left}" y1="${y}" x2="${margin.left + width}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>`;
+                html += `<text x="${margin.left - 12}" y="${y + 4}" font-family="JetBrains Mono" font-size="10" font-weight="600" fill="#64748b" text-anchor="end">${v * 10}%</text>`;
+            }
+
+            let pathD = `M ${mapX(nodes[0].deg)} ${mapY(nodes[0].val)}`;
+            for (let i = 0; i < nodes.length - 1; i++) {
+                const p0 = nodes[i];
+                const p1 = nodes[i + 1];
+                const x0 = mapX(p0.deg);
+                const y0 = mapY(p0.val);
+                const x1 = mapX(p1.deg);
+                const y1 = mapY(p1.val);
+                const cx = (x0 + x1) / 2;
+                pathD += ` C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}`;
+            }
+
+            html += `<defs>
+                <linearGradient id="pv-curve-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FF0000"/>
+                    <stop offset="16.6%" stop-color="#FFFF00"/>
+                    <stop offset="33.3%" stop-color="#00FF00"/>
+                    <stop offset="50%" stop-color="#00FFFF"/>
+                    <stop offset="66.6%" stop-color="#0000FF"/>
+                    <stop offset="83.3%" stop-color="#FF00FF"/>
+                    <stop offset="100%" stop-color="#FF0000"/>
+                </linearGradient>
+            </defs>`;
+
+            html += `<path d="${pathD}" fill="none" stroke="url(#pv-curve-grad)" stroke-width="4" stroke-linecap="round"/>`;
+
+            nodes.forEach((n, idx) => {
+                if (idx === nodes.length - 1) return;
+                const x = mapX(n.deg);
+                const y = mapY(n.val);
+
+                html += `<circle cx="${x}" cy="${y}" r="7" fill="${n.color}" stroke="#0f172a" stroke-width="2"/>`;
+                html += `<text x="${x}" y="${y - 12}" font-family="Inter" font-size="11" font-weight="800" fill="${n.textColor}" text-anchor="middle">${n.name} (${n.val})</text>`;
+                html += `<text x="${x}" y="${margin.top + height + 20}" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">${n.deg}°</text>`;
+            });
+
+            html += `<line x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${margin.top + height}" stroke="#0f172a" stroke-width="1.5"/>`;
+            html += `<line x1="${margin.left}" y1="${margin.top + height}" x2="${margin.left + width}" y2="${margin.top + height}" stroke="#0f172a" stroke-width="1.5"/>`;
+
+            svg.innerHTML = html;
+        }
+
+        /* MUNSELL SPECTRUM & SWATCH RECTANGLES */
+        const MUNSELL_FULL_SPECTRUM_DATA = [
+            {
+                groupTitle: "Red Hue Family (R)",
+                swatches: [
+                    { hue: "2.5R", munsell: "2.5R 5/14", hex: "#F52222", rgb: "245, 34, 34" },
+                    { hue: "5R", munsell: "5R 4/14", hex: "#E60000", rgb: "230, 0, 0" },
+                    { hue: "7.5R", munsell: "7.5R 5/14", hex: "#E03800", rgb: "224, 56, 0" },
+                    { hue: "10R", munsell: "10R 5/12", hex: "#DC4C00", rgb: "220, 76, 0" }
+                ]
+            },
+            {
+                groupTitle: "Yellow-Red / Orange Family (YR)",
+                swatches: [
+                    { hue: "2.5YR", munsell: "2.5YR 6/12", hex: "#D95300", rgb: "217, 83, 0" },
+                    { hue: "5YR", munsell: "5YR 6/12", hex: "#D95300", rgb: "217, 83, 0" },
+                    { hue: "7.5YR", munsell: "7.5YR 6/12", hex: "#CE6B00", rgb: "206, 107, 0" },
+                    { hue: "10YR", munsell: "10YR 7/10", hex: "#C27B00", rgb: "194, 123, 0" }
+                ]
+            },
+            {
+                groupTitle: "Yellow Hue Family (Y)",
+                swatches: [
+                    { hue: "2.5Y", munsell: "2.5Y 7/10", hex: "#BC8200", rgb: "188, 130, 0" },
+                    { hue: "5Y", munsell: "5Y 8/12", hex: "#B88600", rgb: "184, 134, 0" },
+                    { hue: "7.5Y", munsell: "7.5Y 8/10", hex: "#A38E00", rgb: "163, 142, 0" },
+                    { hue: "10Y", munsell: "10Y 7/10", hex: "#8F9300", rgb: "143, 147, 0" }
+                ]
+            },
+            {
+                groupTitle: "Green-Yellow Family (GY)",
+                swatches: [
+                    { hue: "2.5GY", munsell: "2.5GY 7/10", hex: "#7B9800", rgb: "123, 152, 0" },
+                    { hue: "5GY", munsell: "5GY 7/10", hex: "#709B00", rgb: "112, 155, 0" },
+                    { hue: "7.5GY", munsell: "7.5GY 6/10", hex: "#539E1B", rgb: "83, 158, 27" },
+                    { hue: "10GY", munsell: "10GY 6/10", hex: "#2FA033", rgb: "47, 160, 51" }
+                ]
+            },
+            {
+                groupTitle: "Green Hue Family (G)",
+                swatches: [
+                    { hue: "2.5G", munsell: "2.5G 5/10", hex: "#009C3B", rgb: "0, 156, 59" },
+                    { hue: "5G", munsell: "5G 5/10", hex: "#009944", rgb: "0, 153, 68" },
+                    { hue: "7.5G", munsell: "7.5G 5/10", hex: "#009A5A", rgb: "0, 154, 90" },
+                    { hue: "10G", munsell: "10G 5/8", hex: "#009B70", rgb: "0, 155, 112" }
+                ]
+            },
+            {
+                groupTitle: "Blue-Green / Teal Family (BG)",
+                swatches: [
+                    { hue: "2.5BG", munsell: "2.5BG 5/8", hex: "#009B7D", rgb: "0, 155, 125" },
+                    { hue: "5BG", munsell: "5BG 5/8", hex: "#009B85", rgb: "0, 155, 133" },
+                    { hue: "7.5BG", munsell: "7.5BG 5/8", hex: "#009A94", rgb: "0, 154, 148" },
+                    { hue: "10BG", munsell: "10BG 5/8", hex: "#0096A4", rgb: "0, 150, 164" }
+                ]
+            },
+            {
+                groupTitle: "Blue Hue Family (B)",
+                swatches: [
+                    { hue: "2.5B", munsell: "2.5B 5/8", hex: "#008EB8", rgb: "0, 142, 184" },
+                    { hue: "5B", munsell: "5B 5/10", hex: "#0080C8", rgb: "0, 128, 200" },
+                    { hue: "7.5B", munsell: "7.5B 5/10", hex: "#0072D0", rgb: "0, 114, 208" },
+                    { hue: "10B", munsell: "10B 4/10", hex: "#0062D0", rgb: "0, 98, 208" }
+                ]
+            },
+            {
+                groupTitle: "Purple-Blue / Cobalt Family (PB)",
+                swatches: [
+                    { hue: "2.5PB", munsell: "2.5PB 4/10", hex: "#005BCE", rgb: "0, 91, 206" },
+                    { hue: "5PB", munsell: "5PB 4/12", hex: "#2A52BE", rgb: "42, 82, 190" },
+                    { hue: "7.5PB", munsell: "7.5PB 4/12", hex: "#4848B8", rgb: "72, 72, 184" },
+                    { hue: "10PB", munsell: "10PB 4/10", hex: "#5E3FB2", rgb: "94, 63, 178" }
+                ]
+            },
+            {
+                groupTitle: "Purple Hue Family (P)",
+                swatches: [
+                    { hue: "2.5P", munsell: "2.5P 4/10", hex: "#6E38AD", rgb: "110, 56, 173" },
+                    { hue: "5P", munsell: "5P 4/10", hex: "#7A30A5", rgb: "122, 48, 165" },
+                    { hue: "7.5P", munsell: "7.5P 4/10", hex: "#8E299C", rgb: "142, 41, 156" },
+                    { hue: "10P", munsell: "10P 4/10", hex: "#A12192", rgb: "161, 33, 146" }
+                ]
+            },
+            {
+                groupTitle: "Red-Purple Family (RP)",
+                swatches: [
+                    { hue: "2.5RP", munsell: "2.5RP 4/10", hex: "#B61A8C", rgb: "182, 26, 140" },
+                    { hue: "5RP", munsell: "5RP 5/12", hex: "#C71585", rgb: "199, 21, 133" },
+                    { hue: "7.5RP", munsell: "7.5RP 5/12", hex: "#D31376", rgb: "211, 19, 118" },
+                    { hue: "10RP", munsell: "10RP 5/12", hex: "#E21262", rgb: "226, 18, 98" }
+                ]
+            },
+            {
+                groupTitle: "Neutral Gray Scale (N0 to N10)",
+                swatches: [
+                    { hue: "N0 Black", munsell: "N 0/", hex: "#000000", rgb: "0, 0, 0" },
+                    { hue: "N2", munsell: "N 2/", hex: "#333333", rgb: "51, 51, 51" },
+                    { hue: "N4", munsell: "N 4/", hex: "#666666", rgb: "102, 102, 102" },
+                    { hue: "N5 Mid Gray", munsell: "N 5/", hex: "#808080", rgb: "128, 128, 128" },
+                    { hue: "N6", munsell: "N 6/", hex: "#999999", rgb: "153, 153, 153" },
+                    { hue: "N8", munsell: "N 8/", hex: "#CCCCCC", rgb: "204, 204, 204" },
+                    { hue: "N10 White", munsell: "N 10/", hex: "#FFFFFF", rgb: "255, 255, 255" }
+                ]
+            }
         ];
 
-        // 2. Hexagon 2
-        const arr2Rows = [
-            ["003333", "336699", "3366CC", "003399", "009999", "0000CC", "000066"],
-            ["006666", "006699", "0099CC", "0066CC", "0033CC", "00FFFF", "3333FF", "333399"],
-            ["669999", "009999", "33CCCC", "00CCFF", "0099FF", "0066FF", "3366FF", "3333CC", "666699"],
-            ["339966", "00CC99", "00FFCC", "00FFFF", "33CCFF", "3399FF", "6699FF", "6666FF", "6600FF", "6600CC"],
-            ["339933", "00CC66", "00FF99", "66FFCC", "66FFFF", "66CCFF", "99FFCC", "9999FF", "9966FF", "9933FF", "9900FF"],
-            ["006600", "00CC00", "00FF00", "66FF99", "99FFCC", "CCFFFF", "CCCCFF", "CC99FF", "CC66FF", "CC33FF", "CC00FF", "9900CC"],
-            ["003300", "009933", "33CC33", "66FF66", "99FF99", "CCFFCC", "FFFFFF", "FFCCFF", "FF99FF", "FF66FF", "FF00FF", "CC00CC", "660066"],
-            ["336600", "009900", "66FF33", "99FF66", "CCFF99", "FFFFCC", "FFCCCC", "FF99CC", "FF66CC", "FF33CC", "CC0099", "993399"],
-            ["333300", "669900", "99FF33", "CCFF66", "FFFF99", "FFCC99", "FF9999", "FF6699", "FF3399", "CC3399", "990099"],
-            ["666633", "99CC00", "CCFF33", "FFFF66", "FFCC66", "FF9966", "FF6666", "FF0066", "CC6699", "993366"],
-            ["999966", "CCCC00", "FFFF00", "FFCC00", "FF9933", "FF6600", "FF5050", "CC0066", "660033"],
-            ["996633", "CC9900", "FF9900", "CC6600", "FF3300", "FF0000", "CC0000", "990033"],
-            ["663300", "996600", "CC3300", "993300", "990000", "800000", "993333"],
-            ["FFFFFF", "CCCCCC", "999999", "666666", "C0C0C0", "808080", "333333", "000000"]
+        function renderMunsellPalettesList() {
+            const container = document.getElementById('munsell-palettes-container');
+            if (!container) return;
+
+            let html = '';
+
+            MUNSELL_FULL_SPECTRUM_DATA.forEach(fam => {
+                html += `<div class="space-y-3">
+                    <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider font-mono bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">${fam.groupTitle}</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">`;
+
+                fam.swatches.forEach(sw => {
+                    const textColor = getContrastTextColor(sw.hex);
+                    html += `
+                    <div onclick="addToPalette('${sw.hex}'); copyToClipboard('${sw.hex}');" 
+                         class="bg-white border border-slate-200 hover:border-sky-400 rounded-2xl p-3 flex items-center gap-3 cursor-pointer shadow-xs transition-all hover:shadow-md group">
+                        
+                        <!-- RECTANGLE COLOR SWATCH -->
+                        <div class="w-12 h-12 rounded-xl border border-black/10 shadow-inner flex-shrink-0 flex items-center justify-center transition-transform group-hover:scale-105" 
+                             style="background-color: ${sw.hex};">
+                        </div>
+
+                        <!-- DETAILS TEXT -->
+                        <div class="space-y-0.5 overflow-hidden">
+                            <div class="font-extrabold text-xs text-slate-900 font-mono flex items-center justify-between">
+                                <span>${sw.hue}</span>
+                                <span class="text-[10px] text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-100">${sw.hex}</span>
+                            </div>
+                            <div class="text-[11px] font-semibold text-slate-600 font-mono truncate">${sw.munsell}</div>
+                            <div class="text-[10px] text-slate-400 font-mono">RGB: ${sw.rgb}</div>
+                        </div>
+                    </div>`;
+                });
+
+                html += `</div></div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function copyAllMunsellCodes() {
+            let allCodes = [];
+            MUNSELL_FULL_SPECTRUM_DATA.forEach(group => {
+                group.swatches.forEach(sw => allCodes.push(`${sw.hue} (${sw.munsell}): ${sw.hex}`));
+            });
+            copyToClipboard(allCodes.join(',\n'));
+            showToast("Copied all Munsell Spectrum Notation Codes!");
+        }
+
+        /* STANDARDIZED CIE L*a*b* COLOR SPACE PLANE RENDERER WITH DRAGGABLE NODES */
+        let labPoints = [
+            { id: 0, name: "Yellow", l: 89, a: -5, b: 93, color: "#FFFF00", textColor: "#0f172a", align: "left", offsetX: 18, offsetY: -10 },
+            { id: 1, name: "Red", l: 47, a: 68, b: 48, color: "#FF0000", textColor: "#ffffff", align: "left", offsetX: 18, offsetY: 0 },
+            { id: 2, name: "Magenta", l: 48, a: 74, b: -3, color: "#FF00FF", textColor: "#ffffff", align: "left", offsetX: 18, offsetY: 18 },
+            { id: 3, name: "Blue", l: 24, a: 17, b: -46, color: "#0000FF", textColor: "#ffffff", align: "right", offsetX: -18, offsetY: 25 },
+            { id: 4, name: "Cyan", l: 55, a: -37, b: -50, color: "#00FFFF", textColor: "#ffffff", align: "right", offsetX: -18, offsetY: 25 },
+            { id: 5, name: "Green", l: 50, a: -68, b: 25, color: "#00FF00", textColor: "#ffffff", align: "right", offsetX: -18, offsetY: 0 }
         ];
 
-        // 3. Hexagon 3
-        const arr3Rows = [
-            ["1E00FF", "3C00FF", "5E00FF", "7F00FF", "A200FF", "C300FF", "E100FF"],
-            ["0011FF", "1105FA", "3A0BF4", "5E11EE", "7F12ED", "A111EE", "C50BF4", "EE05FA", "FF00EE"],
-            ["0040FF", "0B2EF4", "1418EB", "381DE2", "5A22DD", "7F24DB", "A522DD", "C71DE2", "EB14E7", "F40BD1", "FF00BF"],
-            ["006EFF", "0B5DF4", "184CE7", "2439DB", "362ED1", "5C34CB", "7F37C8", "A334CB", "C92ED1", "DB24C6", "E718B3", "F40BA2", "FF0091"],
-            ["009DFF", "058CFA", "147CEB", "246ADB", "3259CD", "3E47C1", "5B46B9", "7F49B6", "A446B9", "C13EB8", "CD32A6", "DB2495", "EB1483", "FA0573", "FF0062"],
-            ["00BBFF", "0BAEF4", "1D9AE2", "2E88D1", "3E77C1", "4D66B3", "5B57A8", "7F5BA4", "A457A8", "B34D99", "C13E88", "D12E77", "E21D65", "F40B51", "FF0044"],
-            ["00DDFF", "11C9EE", "22BADD", "34A8CB", "4696B9", "5784A8", "667399", "7F6C93", "99668C", "AB577B", "B94669", "CB3457", "DD2245", "EE1136", "FF0022"],
-            ["00FFFF", "12EDED", "24DBDB", "37C8C8", "49B6B6", "5BA4A4", "6C9393", "808080", "936C6C", "A45B5B", "B64949", "C83737", "DB2424", "ED1212", "FF0000"],
-            ["00FFDD", "11EEC9", "22DDBA", "34CBA8", "46B996", "57A884", "669973", "80936C", "998C66", "A87B57", "B96946", "CB5734", "DD4522", "EE3611", "FF2200"],
-            ["00FFBB", "0BF4AE", "1DE29A", "2ED188", "3EC177", "4DB366", "5BA857", "80A45B", "A4A857", "B3994D", "C1883E", "D1772E", "E2651D", "F4510B", "FF4400"],
-            ["00FF9D", "05FA8C", "14EB7C", "24DB6A", "32CD59", "3EC147", "5BB946", "80B649", "A4B946", "C1B83E", "CDA632", "DB9524", "EB8314", "FA7305", "FF6200"],
-            ["00FF6F", "0BF45D", "18E74C", "24DB39", "36D12E", "5CCB34", "80C837", "A3CB34", "C9D12E", "DBC624", "E7B318", "F4A20B", "FF9100"],
-            ["00FF40", "0BF42E", "14EB18", "38E210", "5ADD22", "80DB24", "A5DD22", "C7E21D", "EBE714", "F4D10B", "FFBF00"],
-            ["00FF11", "11FA05", "3AF40B", "5EEE11", "80ED12", "A1EE11", "C5F40B", "EEFA05", "FFEE00"],
-            ["1EFF00", "3BFF00", "5EFF00", "80FF00", "A1FF00", "C3FF00", "E1FF00"]
+        let selectedNodeIndex = 0;
+        let isDraggingNode = false;
+        let activeDraggedIndex = null;
+
+        function renderCieLabGraph() {
+            const svg = document.getElementById('opponency-graph-svg');
+            if (!svg) return;
+
+            const cx = 400, cy = 400;
+            const rCircle = 340;
+            const scale = 3.2;
+
+            let html = `
+            <defs>
+                <radialGradient id="lab-bg-gradient" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="70%" stop-color="#f1f5f9" stop-opacity="0.2" />
+                    <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.8" />
+                </radialGradient>
+            </defs>`;
+
+            html += `<circle cx="${cx}" cy="${cy}" r="${rCircle}" fill="url(#lab-bg-gradient)" stroke="#0f172a" stroke-width="1.5" />`;
+
+            const totalSlices = 120;
+            for (let i = 0; i < totalSlices; i++) {
+                const a1 = (i * 360 / totalSlices) * Math.PI / 180;
+                const a2 = ((i + 1) * 360 / totalSlices) * Math.PI / 180;
+
+                const x1 = cx + rCircle * Math.cos(a1);
+                const y1 = cy - rCircle * Math.sin(a1);
+                const x2 = cx + rCircle * Math.cos(a2);
+                const y2 = cy - rCircle * Math.sin(a2);
+
+                const deg = i * 360 / totalSlices;
+                let color = `hsl(${deg}, 85%, 52%)`;
+
+                html += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${rCircle} ${rCircle} 0 0 0 ${x2} ${y2} Z" fill="${color}" opacity="0.85" />`;
+            }
+
+            html += `<circle cx="${cx}" cy="${cy}" r="${rCircle - 8}" fill="none" stroke="#ffffff" stroke-width="2" />`;
+
+            html += `<line x1="40" y1="${cy}" x2="760" y2="${cy}" stroke="#0f172a" stroke-width="1.5" />`;
+            html += `<line x1="${cx}" y1="40" x2="${cx}" y2="760" stroke="#0f172a" stroke-width="1.5" />`;
+
+            const tickVals = [-90, -80, -70, -60, -50, -40, -30, -20, -10, 10, 20, 30, 40, 50, 60, 70, 80, 90];
+            tickVals.forEach(v => {
+                const tx = cx + v * scale;
+                html += `<line x1="${tx}" y1="${cy - 4}" x2="${tx}" y2="${cy + 4}" stroke="#0f172a" stroke-width="1.2" />`;
+                html += `<text x="${tx}" y="${cy + 15}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">${v}</text>`;
+
+                const ty = cy - v * scale;
+                html += `<line x1="${cx - 4}" y1="${ty}" x2="${cx + 4}" y2="${ty}" stroke="#0f172a" stroke-width="1.2" />`;
+                html += `<text x="${cx - 14}" y="${ty + 3}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">${v}</text>`;
+            });
+
+            html += `<text x="778" y="${cy + 4}" font-family="Serif, Times New Roman" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="start">a*</text>`;
+            html += `<text x="22" y="${cy + 4}" font-family="Serif, Times New Roman" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="end">-a*</text>`;
+            html += `<text x="${cx}" y="24" font-family="Serif, Times New Roman" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">b*</text>`;
+            html += `<text x="${cx}" y="785" font-family="Serif, Times New Roman" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">-b*</text>`;
+
+            labPoints.forEach((p, idx) => {
+                const pos = { x: cx + p.a * scale, y: cy - p.b * scale };
+                const rNode = 16;
+                const isSelected = selectedNodeIndex === idx;
+
+                html += `<g class="draggable-node" onmousedown="startNodeDrag(event, ${idx})" onclick="selectNode(${idx})">`;
+                
+                if (isSelected) {
+                    html += `<circle cx="${pos.x}" cy="${pos.y}" r="${rNode + 6}" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="4 2" />`;
+                }
+
+                html += `<circle cx="${pos.x}" cy="${pos.y}" r="${rNode + 2}" fill="#ffffff" />`;
+                html += `<circle cx="${pos.x}" cy="${pos.y}" r="${rNode}" fill="${p.color}" stroke="#0f172a" stroke-width="1.5" />`;
+
+                const textX = pos.x + p.offsetX;
+                const textY = pos.y + p.offsetY;
+                const textAnchor = p.align === "right" ? "end" : "start";
+
+                html += `<text x="${textX}" y="${textY - 24}" font-family="Serif, Times New Roman" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="${textAnchor}">${p.name}</text>`;
+                html += `<text x="${textX}" y="${textY - 8}" font-family="Serif, Times New Roman" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="${textAnchor}">L* &nbsp;${p.l}</text>`;
+                html += `<text x="${textX}" y="${textY + 7}" font-family="Serif, Times New Roman" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="${textAnchor}">a* &nbsp;${p.a}</text>`;
+                html += `<text x="${textX}" y="${textY + 22}" font-family="Serif, Times New Roman" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="${textAnchor}">b* &nbsp;${p.b}</text>`;
+
+                html += `</g>`;
+            });
+
+            svg.innerHTML = html;
+            updateCustomNodeControl();
+        }
+
+        /* NODE DRAGGING INTERACTION */
+        function selectNode(index) {
+            selectedNodeIndex = index;
+            renderCieLabGraph();
+        }
+
+        function startNodeDrag(e, index) {
+            e.preventDefault();
+            isDraggingNode = true;
+            activeDraggedIndex = index;
+            selectedNodeIndex = index;
+
+            document.addEventListener('mousemove', onNodeDrag);
+            document.addEventListener('mouseup', stopNodeDrag);
+        }
+
+        function onNodeDrag(e) {
+            if (!isDraggingNode || activeDraggedIndex === null) return;
+
+            const svg = document.getElementById('opponency-graph-svg');
+            const rect = svg.getBoundingClientRect();
+            
+            const mouseX = ((e.clientX - rect.left) / rect.width) * 800;
+            const mouseY = ((e.clientY - rect.top) / rect.height) * 800;
+
+            const cx = 400, cy = 400;
+            const scale = 3.2;
+
+            let newA = Math.round((mouseX - cx) / scale);
+            let newB = Math.round((cy - mouseY) / scale);
+
+            newA = Math.max(-100, Math.min(100, newA));
+            newB = Math.max(-100, Math.min(100, newB));
+
+            labPoints[activeDraggedIndex].a = newA;
+            labPoints[activeDraggedIndex].b = newB;
+
+            const angleDeg = (Math.atan2(newB, newA) * 180 / Math.PI + 360) % 360;
+            labPoints[activeDraggedIndex].color = `hsl(${angleDeg}, 85%, 52%)`;
+
+            renderCieLabGraph();
+        }
+
+        function stopNodeDrag() {
+            isDraggingNode = false;
+            activeDraggedIndex = null;
+            document.removeEventListener('mousemove', onNodeDrag);
+            document.removeEventListener('mouseup', stopNodeDrag);
+        }
+
+        function updateCustomNodeControl() {
+            const p = labPoints[selectedNodeIndex];
+            if (!p) return;
+
+            const preview = document.getElementById('custom-node-preview');
+            const label = document.getElementById('custom-node-label');
+            const coords = document.getElementById('custom-node-coords');
+
+            if (preview) preview.style.backgroundColor = p.color;
+            if (label) label.innerText = `${p.name} Node`;
+            if (coords) coords.innerText = `a*: ${p.a}, b*: ${p.b} | L*: ${p.l}`;
+        }
+
+        function addCustomNode() {
+            const newId = labPoints.length;
+            const newPoint = {
+                id: newId,
+                name: `Custom ${newId}`,
+                l: 60,
+                a: Math.round((Math.random() - 0.5) * 120),
+                b: Math.round((Math.random() - 0.5) * 120),
+                color: "#0284c7",
+                textColor: "#ffffff",
+                align: "left",
+                offsetX: 18,
+                offsetY: 0
+            };
+
+            const angleDeg = (Math.atan2(newPoint.b, newPoint.a) * 180 / Math.PI + 360) % 360;
+            newPoint.color = `hsl(${angleDeg}, 85%, 52%)`;
+
+            labPoints.push(newPoint);
+            selectedNodeIndex = newId;
+            renderCieLabGraph();
+            showToast(`Added ${newPoint.name} Draggable Node!`);
+        }
+
+        function addSelectedNodeToPalette() {
+            const p = labPoints[selectedNodeIndex];
+            if (!p) return;
+
+            const tempDiv = document.createElement('div');
+            tempDiv.style.color = p.color;
+            document.body.appendChild(tempDiv);
+            const computedRGB = window.getComputedStyle(tempDiv).color;
+            document.body.removeChild(tempDiv);
+
+            const rgbMatch = computedRGB.match(/\d+/g);
+            if (rgbMatch && rgbMatch.length >= 3) {
+                const hex = rgbToHex(parseInt(rgbMatch[0]), parseInt(rgbMatch[1]), parseInt(rgbMatch[2]));
+                addToPalette(hex);
+                copyToClipboard(hex);
+            }
+        }
+
+        /* INTERVAL ROWS SPLITTER GENERATOR */
+        const SPECTRUM_NODES = [
+            { name: "Cyan", rgb: [0, 255, 255] },
+            { name: "Green", rgb: [0, 255, 0] },
+            { name: "Yellow", rgb: [255, 255, 0] },
+            { name: "Orange", rgb: [255, 139, 0] },
+            { name: "Red", rgb: [255, 0, 0] },
+            { name: "Magenta", rgb: [255, 0, 255] },
+            { name: "Blue", rgb: [0, 0, 255] },
+            { name: "Cyan", rgb: [0, 255, 255] }
         ];
 
-        // 4. Square 1
-        const arr4Rows = [
-            ["FFF", "EEEEEE", "999", "888", "777", "666", "555", "444", "333", "222", "111", "000", "FFCC00", "FF9900", "FF6600"],
-            ["99CC00", "[Blank]", "BBBBBB", "CCCCCC", "DDDDDD", "CC9900", "FFCC33", "FFCC66", "FF9966", "FF6633", "AA3300", "BB3300", "CC3300", "DD3300", "EE3300"],
-            ["CCFF00", "CCFF33", "333300", "666600", "999900", "CCCC00", "FFFF00", "CC9933", "CC6633", "330000", "660000", "990000", "CC0000", "FF0000", "FF3366"],
-            ["99FF00", "CCFF66", "99CC33", "666633", "999933", "CCCC33", "FFFF33", "996600", "993300", "663333", "993333", "CC3333", "FF3333", "CC3366", "FF6699"],
-            ["66FF00", "99FF66", "66CC33", "669900", "999966", "CCCC66", "FFFF66", "996633", "663300", "996666", "CC6666", "FF6666", "990033", "CC3399", "FF66CC"],
-            ["33FF00", "66FF33", "339900", "66CC00", "99FF33", "CCCC99", "FFFF99", "CC9966", "CC6600", "CC9999", "FF9999", "FF3399", "CC0066", "990066", "FF33CC"],
-            ["00CC00", "33CC00", "336600", "669933", "99CC66", "CCFF99", "FFFFCC", "FFCC99", "FF9933", "FFCCCC", "FF99CC", "CC6699", "993366", "660033", "CC0099"],
-            ["33CC33", "66CC66", "00FF00", "33FF33", "66FF66", "99FF99", "CCFFCC", "[Blank]", "[Blank]", "[Blank]", "CC99CC", "996699", "993399", "990099", "663366"],
-            ["006600", "336633", "009900", "339933", "669966", "99CC99", "[Blank]", "[Blank]", "[Blank]", "FFCCFF", "FF99FF", "FF66FF", "FF33FF", "FF00FF", "CC66CC"],
-            ["003300", "00CC33", "006633", "339966", "66CC99", "99FFCC", "CCFFFF", "3399FF", "99CCFF", "CCCCFF", "CC99FF", "9966CC", "663399", "330066", "9900CC"],
-            ["00FF33", "33FF66", "009933", "00CC66", "33FF99", "99FFFF", "99CCCC", "0066CC", "6699CC", "9999FF", "9999CC", "9933FF", "6600CC", "660099", "CC33FF"],
-            ["00FF66", "66FF99", "33CC66", "009966", "66FFFF", "66CCCC", "669999", "003366", "336699", "6666FF", "6666CC", "666699", "330099", "9933CC", "CC66FF"],
-            ["00FF99", "66FFCC", "33CC99", "33FFFF", "33CCCC", "339999", "336666", "006699", "003399", "3333FF", "3333CC", "333399", "333366", "6633CC", "9966FF"],
-            ["00FFCC", "33FFCC", "00FFFF", "00CCCC", "009999", "006666", "003333", "3399CC", "3366CC", "0000FF", "0000CC", "000099", "000066", "000033", "6633FF"],
-            ["00AA99", "00BB99", "00CC99", "00CCFF", "0099FF", "0099CC", "33CCFF", "66CCFF", "6699FF", "3366FF", "0033CC", "0033FF", "0066FF", "3300AA", "3300BB"]
+        function renderIntervalRows() {
+            const container = document.getElementById('interval-rows-container');
+            const input = document.getElementById('interval-steps-input');
+            if (!container || !input) return;
+
+            let numIntervals = parseInt(input.value) || 1;
+            if (numIntervals < 1) numIntervals = 1;
+            if (numIntervals > 30) numIntervals = 30;
+
+            let html = '';
+
+            for (let i = 0; i < SPECTRUM_NODES.length - 1; i++) {
+                const startNode = SPECTRUM_NODES[i];
+                const endNode = SPECTRUM_NODES[i + 1];
+
+                html += `<div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-3">
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full border border-black/10" style="background-color: rgb(${startNode.rgb.join(',')})"></span>
+                                    ${startNode.name}
+                                </span>
+                                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                                <span class="flex items-center gap-2">
+                                    ${endNode.name}
+                                    <span class="w-3 h-3 rounded-full border border-black/10" style="background-color: rgb(${endNode.rgb.join(',')})"></span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 overflow-x-auto py-1">`;
+
+                for (let step = 0; step <= numIntervals; step++) {
+                    const t = step / numIntervals;
+                    const r = Math.round(startNode.rgb[0] * (1 - t) + endNode.rgb[0] * t);
+                    const g = Math.round(startNode.rgb[1] * (1 - t) + endNode.rgb[1] * t);
+                    const b = Math.round(startNode.rgb[2] * (1 - t) + endNode.rgb[2] * t);
+                    const hex = rgbToHex(r, g, b);
+                    const textColor = getContrastTextColor(hex);
+
+                    html += `<div onclick="addToPalette('${hex}'); copyToClipboard('${hex}');" 
+                                  class="interval-swatch flex-1 min-w-[48px] h-12 rounded-xl border border-black/10 flex flex-col items-center justify-center shadow-sm relative group"
+                                  style="background-color: ${hex}" title="${hex} (Click to copy & add to palette)">
+                                <span class="text-[9px] font-mono font-bold" style="color: ${textColor}">${hex}</span>
+                             </div>`;
+                }
+
+                html += `    </div>
+                        </div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        /* TAB 3: PALETTE VAULT & SYNTHESIZER LOGIC */
+        function updateVaultSynthesizer() {
+            const h = document.getElementById('vault-hue-range').value;
+            const s = document.getElementById('vault-sat-range').value;
+            const l = document.getElementById('vault-light-range').value;
+
+            document.getElementById('vault-hue-val').innerText = `${h}°`;
+            document.getElementById('vault-sat-val').innerText = `${s}%`;
+            document.getElementById('vault-light-val').innerText = `${l}%`;
+
+            const hslColor = `hsl(${h}, ${s}%, ${l}%)`;
+            const tempDiv = document.createElement('div');
+            tempDiv.style.color = hslColor;
+            document.body.appendChild(tempDiv);
+            const computedRGB = window.getComputedStyle(tempDiv).color;
+            document.body.removeChild(tempDiv);
+
+            const match = computedRGB.match(/\d+/g);
+            if (match && match.length >= 3) {
+                const hex = rgbToHex(parseInt(match[0]), parseInt(match[1]), parseInt(match[2]));
+                document.getElementById('vault-active-swatch-preview').style.backgroundColor = hex;
+                document.getElementById('vault-active-hex').innerText = hex;
+                document.getElementById('vault-active-specs').innerText = `H:${h}° S:${s}% L:${l}%`;
+            }
+        }
+
+        function addSynthesizerToPalette() {
+            const hex = document.getElementById('vault-active-hex').innerText;
+            addToPalette(hex);
+            copyToClipboard(hex);
+        }
+
+        const VAULT_PRESETS = [
+            { name: "Oceanic Rockies", colors: ["#0284c7", "#38bdf8", "#7dd3fc", "#e0f2fe", "#0369a1"] },
+            { name: "Autumn Forest", colors: ["#b45309", "#d97706", "#f59e0b", "#fef3c7", "#78350f"] },
+            { name: "Neon Cyberpunk", colors: ["#d946ef", "#8b5cf6", "#06b6d4", "#10b981", "#f43f5e"] },
+            { name: "Pastel Meadow", colors: ["#fbcfe8", "#fef08a", "#bbf7d0", "#bae6fd", "#e9d5ff"] },
+            { name: "Monochrome Slate", colors: ["#0f172a", "#334155", "#64748b", "#cbd5e1", "#f8fafc"] },
+            { name: "Sunset Horizon", colors: ["#be123c", "#fb923c", "#facc15", "#4c1d95", "#881337"] }
         ];
 
-        // 5. Square 2
-        const arr5Rows = [
-            ["FFFFFF", "CCCCCC", "999999", "666666", "333333", "000000", "FFCC00", "FF9900", "FF6600", "FF3300", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "[Blank]"],
-            ["99CC00", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "CC9900", "FFCC33", "FFCC66", "FF9966", "FF6633", "CC3300", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "CC0033"],
-            ["CCFF00", "CCFF33", "333300", "666600", "999900", "CCCC00", "FFFF00", "CC9933", "CC6633", "330000", "660000", "990000", "CC0000", "FF0000", "FF3366", "FF0033"],
-            ["99FF00", "CCFF66", "99CC33", "666633", "999933", "CCCC33", "FFFF33", "996600", "993300", "663333", "993333", "CC3333", "FF3333", "CC3366", "FF6699", "FF0066"],
-            ["66FF00", "99FF66", "66CC33", "669900", "999966", "CCCC66", "FFFF66", "996633", "663300", "996666", "CC6666", "FF6666", "990033", "CC3399", "FF66CC", "FF0099"],
-            ["33FF00", "66FF33", "339900", "66CC00", "99FF33", "CCCC99", "FFFF99", "CC9966", "CC6600", "CC9999", "FF9999", "FF3399", "CC0066", "990066", "FF33CC", "FF00CC"],
-            ["00CC00", "33CC00", "336600", "669933", "99CC66", "CCFF99", "FFFFCC", "FFCC99", "FF9933", "FFCCCC", "FF99CC", "CC6699", "993366", "660033", "CC0099", "330033"],
-            ["33CC33", "66CC66", "00FF00", "33FF33", "66FF66", "99FF99", "CCFFCC", "[Blank]", "[Blank]",  "[Blank]", "CC99CC", "996699", "993399", "990099", "663366", "660066"],
-            ["006600", "336633", "009900", "339933", "669966", "99CC99", "[Blank]", "[Blank]", "[Blank]", "FFCCFF", "FF99FF", "FF66FF", "FF33FF", "FF00FF", "CC66CC", "CC33CC"],
-            ["003300", "00CC33", "006633", "339966", "66CC99", "99FFCC", "CCFFFF", "3399FF", "99CCFF", "CCCCFF", "CC99FF", "9966CC", "663399", "330066", "9900CC", "CC00CC"],
-            ["00FF33", "33FF66", "009933", "00CC66", "33FF99", "99FFFF", "99CCCC", "0066CC", "6699CC", "9999FF", "9999CC", "9933FF", "6600CC", "660099", "CC33FF", "CC00FF"],
-            ["00FF66", "66FF99", "33CC66", "009966", "66FFFF", "66CCCC", "669999", "003366", "336699", "6666FF", "6666CC", "666699", "330099", "9933CC", "CC66FF", "9900FF"],
-            ["00FF99", "66FFCC", "33CC99", "33FFFF", "33CCCC", "339999", "336666", "006699", "003399", "3333FF", "3333CC", "333399", "333366", "6633CC", "9966FF", "6600FF"],
-            ["00FFCC", "33FFCC", "00FFFF", "00CCCC", "009999", "006666", "003333", "3399CC", "3366CC", "0000FF", "0000CC", "000099", "000066", "000033", "6633FF", "3300FF"],
-            ["00CC99", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "0099CC", "33CCFF", "66CCFF", "6699FF", "3366FF", "0033CC", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "3300CC"],
-            ["[Blank]", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "00CCFF", "0099FF", "0066FF", "0033FF", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "[Blank]", "[Blank]"]
-        ];
+        function renderVaultPresets() {
+            const container = document.getElementById('vault-presets-container');
+            if (!container) return;
 
-        // 6. CMYK Star (Rows)
-        const starCMYK = [
-            ["M100 Y100"],
-            ["M100 Y90", "M90 Y100"],
-            ["M100 Y70", "M80 Y80", "M70 Y100"],
-            ["M100 Y50", "M80 Y60", "M60 Y70", "M50 Y90"],
-            ["M100", "M100 Y10", "M90 Y20", "M80 Y30", "M70 Y40", "M60 Y50", "M50 Y60", "M40 Y70", "M30 Y80", "M20 Y90", "M10 Y100", "Y100"],
-            ["C10 M90 Y10", "C10 M80 Y20", "C10 M70 Y30", "C10 M60 Y40", "C10 M50 Y50", "C10 M40 Y60", "C10 M30 Y70", "C10 M20 Y80", "C10 M10 Y90"],
-            ["C20 M80 Y10", "C20 M70 Y20", "C20 M60 Y30", "C20 M50 Y40", "C20 M40 Y50", "C20 M30 Y60", "C20 M20 Y70", "C20 M10 Y80"],
-            ["C30 M70 Y10", "C30 M60 Y20", "C30 M50 Y30", "C30 M40 Y40", "C30 M30 Y50", "C30 M20 Y60", "C30 M10 Y70"],
-            ["C40 M70", "C40 M50 Y10", "C40 M40 Y20", "C40 M30 Y30", "C40 M20 Y40", "C40 M10 Y50", "C40 Y70"],
-            ["C50 M90", "C50 M80", "C50 M50 Y10", "C50 M40 Y20", "C50 M30 Y30", "C50 M20 Y40", "C50 M10 Y50", "C50 Y70", "C50 Y90"],
-            ["C70 M90", "C60 M80", "C60 M50 Y10", "C60 M40 Y20", "C60 M30 Y30", "C60 M20 Y40", "C60 M10 Y50", "C60 Y70", "C70 Y90"],
-            ["C100 M100", "C100 M90", "C90 M70", "C80 M40", "C70 M30 Y10", "C70 M20 Y20", "C70 M10 Y30", "C70 Y40", "C80 Y70", "C90 Y90", "C100 Y100"],
-            ["C80 M30", "C80 M20 Y10", "C80 M10 Y20", "C80 Y30"],
-            ["C80 M20", "C90 M10 Y10", "C90 Y20"],
-            ["C100 M10", "C100 Y10"],
-            ["C100"]
-        ];
+            let html = '';
+            VAULT_PRESETS.forEach(p => {
+                html += `<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-xs text-slate-800">${p.name}</span>
+                        <button onclick="addPresetPalette('${p.colors.join(',')}')" class="text-[11px] font-bold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                            <i class="fa-solid fa-plus text-[10px]"></i> Add All
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5 h-10">`;
 
-        // MODAL & PALETTE LOGIC
-        let activeModalHex = "";
+                p.colors.forEach(hex => {
+                    html += `<div onclick="addToPalette('${hex}'); copyToClipboard('${hex}');" class="swatch-card rounded-lg h-full cursor-pointer shadow-sm relative group" style="background-color: ${hex};" title="${hex} (Click to copy & add)">
+                        <span class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/30 rounded-lg text-white font-mono text-[8px] font-bold transition-opacity">Copy</span>
+                    </div>`;
+                });
 
-        function openModal(hex) {
-            activeModalHex = hex;
-            document.getElementById('inspector-swatch').style.backgroundColor = hex;
-            document.getElementById('inspector-hex').innerText = hex;
-            document.getElementById('inspector-val').innerText = `Perceived Value: ${getVal(hex)}%`;
+                html += `</div></div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function addPresetPalette(csvHex) {
+            const colors = csvHex.split(',');
+            colors.forEach(hex => addToPalette(hex));
+            showToast("Added preset palette to global drawer!");
+        }
+
+        /* COLOR MATH UTILITIES */
+        function calculateNuanceRGB(pureRGB, sPct, cPct) {
+            const s = sPct / 100;
+            const c = cPct / 100;
+            const w = 1 - s - c;
+
+            const W_RGB = [255, 255, 255];
+            const S_RGB = [25, 20, 15];
+
+            const r = Math.round(w * W_RGB[0] + s * S_RGB[0] + c * pureRGB[0]);
+            const g = Math.round(w * W_RGB[1] + s * S_RGB[1] + c * pureRGB[1]);
+            const b = Math.round(w * W_RGB[2] + s * S_RGB[2] + c * pureRGB[2]);
+
+            return [Math.max(0, Math.min(255, r)), Math.max(0, Math.min(255, g)), Math.max(0, Math.min(255, b))];
+        }
+
+        function rgbToHex(r, g, b) {
+            return "#" + [r, g, b].map(x => Math.round(x).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function hexToRgb(hex) {
+            let cleanHex = hex.replace('#','');
+            if(cleanHex.length === 3) cleanHex = cleanHex.split('').map(x => x+x).join('');
+            const match = cleanHex.match(/.{1,2}/g);
+            if(!match || match.length < 3) return { r: 0, g: 0, b: 0 };
+            return { r: parseInt(match[0], 16) || 0, g: parseInt(match[1], 16) || 0, b: parseInt(match[2], 16) || 0 };
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            if(max === min) { h = s = 0; } 
+            else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch(max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+        }
+
+        function getPerceivedValue(r, g, b) {
+            return Math.round((0.2126 * r + 0.7152 * g + 0.0722 * b) / 2.55);
+        }
+
+        function getPerceivedLuminance(r, g, b) {
+            return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        }
+
+        function getContrastTextColor(hex) {
+            const rgb = hexToRgb(hex);
+            return (((rgb.r * 299) + (rgb.g * 587) + (rgb.b * 114)) / 1000 >= 128) ? '#0f172a' : '#ffffff';
+        }
+
+        /* MODAL DIALOG & BARYCENTRIC ATLAS PAGE */
+        let activeHueIndex = 0;
+        let currentModalSwatchHex = "#FFE600";
+
+        function openHueModal(hueIndex) {
+            activeHueIndex = hueIndex;
+            const hueObj = HUE_STEPS[hueIndex];
+            document.getElementById('modal-bar-title').innerText = `${hueObj.name}`;
             document.getElementById('modal-overlay').classList.add('active');
+
+            renderAtlasPage(hueIndex);
         }
 
-        function closeModal() { document.getElementById('modal-overlay').classList.remove('active'); }
-
-        function addInspectorSwatch() {
-            addToPalette(activeModalHex);
-            copyToClipboard(activeModalHex);
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('active');
         }
 
-        const MAX_PALETTE = 16;
+        function renderAtlasPage(hueIndex) {
+            const svg = document.getElementById('atlas-svg');
+            const hueObj = HUE_STEPS[hueIndex];
+            svg.innerHTML = '';
+
+            const W_pos = { x: 80, y: 40 };
+            const S_pos = { x: 80, y: 720 };
+            const C_pos = { x: 820, y: 420 };
+
+            function getCoord(s, c) {
+                const w = 100 - s - c;
+                const normW = w / 100;
+                const normS = s / 100;
+                const normC = c / 100;
+
+                const x = normW * W_pos.x + normS * S_pos.x + normC * C_pos.x;
+                const y = normW * W_pos.y + normS * S_pos.y + normC * C_pos.y;
+                return { x, y };
+            }
+
+            let html = '';
+
+            const titleX = 760, titleY = 55;
+            html += `<text x="${titleX}" y="${titleY}" font-family="Inter, sans-serif" font-size="32" font-weight="800" fill="#0369a1" text-anchor="middle">${hueObj.name}</text>`;
+
+            const mcx = 760, mcy = 145, mrOuter = 40, mrInner = 28;
+            HUE_STEPS.forEach((hStep, idx) => {
+                const startA = idx * 9 - 90 - 4.5;
+                const endA = startA + 9;
+
+                const mx1 = mcx + mrOuter * Math.cos(Math.PI * startA / 180);
+                const my1 = mcy + mrOuter * Math.sin(Math.PI * startA / 180);
+                const mx2 = mcx + mrOuter * Math.cos(Math.PI * endA / 180);
+                const my2 = mcy + mrOuter * Math.sin(Math.PI * endA / 180);
+
+                const mx3 = mcx + mrInner * Math.cos(Math.PI * endA / 180);
+                const my3 = mcy + mrInner * Math.sin(Math.PI * endA / 180);
+                const mx4 = mcx + mrInner * Math.cos(Math.PI * startA / 180);
+                const my4 = mcy + mrInner * Math.sin(Math.PI * startA / 180);
+
+                const mPath = `M ${mx1} ${my1} A ${mrOuter} ${mrOuter} 0 0 1 ${mx2} ${my2} L ${mx3} ${my3} A ${mrInner} ${mrInner} 0 0 0 ${mx4} ${my4} Z`;
+                const mFill = `rgb(${hStep.rgb[0]}, ${hStep.rgb[1]}, ${hStep.rgb[2]})`;
+
+                html += `<path d="${mPath}" fill="${mFill}" stroke="#ffffff" stroke-width="0.5" />`;
+
+                if (idx === hueIndex) {
+                    const midA = (startA + endA) / 2;
+                    const px = mcx + (mrOuter + 7) * Math.cos(Math.PI * midA / 180);
+                    const py = mcy + (mrOuter + 7) * Math.sin(Math.PI * midA / 180);
+                    html += `<circle cx="${px}" cy="${py}" r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1" />`;
+                }
+            });
+
+            html += `<line x1="${mcx}" y1="${mcy - mrOuter - 2}" x2="${mcx}" y2="${mcy + mrOuter + 2}" stroke="#94a3b8" stroke-width="0.8" />`;
+            html += `<line x1="${mcx - mrOuter - 2}" y1="${mcy}" x2="${mcx + mrOuter + 2}" y2="${mcy}" stroke="#94a3b8" stroke-width="0.8" />`;
+
+            const sScaleVals = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90];
+            const cScaleVals = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90];
+
+            sScaleVals.forEach(s => {
+                const p1 = getCoord(s, 0);
+                const p2 = getCoord(s, 100 - s);
+                html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#cbd5e1" stroke-width="0.8" />`;
+            });
+
+            cScaleVals.forEach(c => {
+                const p1 = getCoord(0, c);
+                const p2 = getCoord(100 - c, c);
+                html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#cbd5e1" stroke-width="0.8" />`;
+            });
+
+            const standardSwatches = [
+                {s:5, c:5}, {s:5, c:10}, {s:5, c:20}, {s:5, c:30}, {s:5, c:40}, {s:5, c:50}, {s:5, c:60}, {s:5, c:70}, {s:5, c:80},
+                {s:10, c:5}, {s:10, c:10}, {s:10, c:20}, {s:10, c:30}, {s:10, c:40}, {s:10, c:50}, {s:10, c:60}, {s:10, c:70}, {s:10, c:80},
+                {s:20, c:5}, {s:20, c:10}, {s:20, c:20}, {s:20, c:30}, {s:20, c:40}, {s:20, c:50}, {s:20, c:60}, {s:20, c:70},
+                {s:30, c:5}, {s:30, c:10}, {s:30, c:20}, {s:30, c:30}, {s:30, c:40}, {s:30, c:50}, {s:30, c:60},
+                {s:40, c:10}, {s:40, c:20}, {s:40, c:30}, {s:40, c:40}, {s:40, c:50},
+                {s:50, c:10}, {s:50, c:20}, {s:50, c:30}, {s:50, c:40},
+                {s:60, c:10}, {s:60, c:20}, {s:60, c:30},
+                {s:70, c:10}, {s:70, c:20},
+                {s:80, c:10}
+            ];
+
+            const swatchWidth = 36;
+            const swatchHeight = 36;
+            let activeSwatchData = null;
+
+            standardSwatches.forEach((sw) => {
+                const p = getCoord(sw.s, sw.c);
+                const rgb = calculateNuanceRGB(hueObj.rgb, sw.s, sw.c);
+                const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
+
+                const sStr = sw.s < 10 ? `0${sw.s}` : `${sw.s}`;
+                const cStr = sw.c < 10 ? `0${sw.c}` : `${sw.c}`;
+                const codeStr = `S ${sStr}${cStr}${hueObj.name}`;
+
+                const rx = p.x - (swatchWidth / 2);
+                const ry = p.y - (swatchHeight / 2);
+
+                html += `<g onclick="selectAtlasSwatch('${codeStr}', ${sw.s}, ${sw.c}, ${100 - sw.s - sw.c}, '${hex}', ${rgb[0]}, ${rgb[1]}, ${rgb[2]})">
+                            <rect class="atlas-swatch-rect" x="${rx}" y="${ry}" width="${swatchWidth}" height="${swatchHeight}" rx="5" 
+                                  fill="${hex}" stroke="#cbd5e1" stroke-width="1">
+                                  <title>${codeStr}</title>
+                            </rect>
+                            <text x="${p.x}" y="${ry + swatchHeight + 10}" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#334155" text-anchor="middle">${codeStr}</text>
+                         </g>`;
+
+                if (sw.s === 5 && sw.c === 80) {
+                    activeSwatchData = { code: codeStr, s: sw.s, c: sw.c, w: 100 - sw.s - sw.c, hex: hex, r: rgb[0], g: rgb[1], b: rgb[2] };
+                }
+            });
+
+            svg.innerHTML = html;
+
+            if (!activeSwatchData) {
+                const defaultSw = standardSwatches[0];
+                const rgb = calculateNuanceRGB(hueObj.rgb, defaultSw.s, defaultSw.c);
+                const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
+                const sStr = defaultSw.s < 10 ? `0${defaultSw.s}` : `${defaultSw.s}`;
+                const cStr = defaultSw.c < 10 ? `0${defaultSw.c}` : `${defaultSw.c}`;
+                activeSwatchData = { code: `S ${sStr}${cStr}${hueObj.name}`, s: defaultSw.s, c: defaultSw.c, w: 100 - defaultSw.s - defaultSw.c, hex: hex, r: rgb[0], g: rgb[1], b: rgb[2] };
+            }
+
+            selectAtlasSwatch(activeSwatchData.code, activeSwatchData.s, activeSwatchData.c, activeSwatchData.w, activeSwatchData.hex, activeSwatchData.r, activeSwatchData.g, activeSwatchData.b);
+        }
+
+        function selectAtlasSwatch(code, s, c, w, hex, r, g, b) {
+            currentModalSwatchHex = hex;
+            document.getElementById('detail-code').innerText = code;
+            document.getElementById('detail-hex').innerText = `HEX: ${hex}`;
+            
+            const pv = getPerceivedValue(r, g, b);
+            document.getElementById('detail-pv').innerText = `Val: ${pv}%`;
+
+            const sFormatted = s < 10 ? `0${s}` : `${s}`;
+            const cFormatted = c < 10 ? `0${c}` : `${c}`;
+            const wFormatted = w < 10 ? `0${w}` : `${w}`;
+            document.getElementById('detail-metrics').innerText = `Blackness (s): ${sFormatted}% | Chromaticness (c): ${cFormatted}% | Whiteness (w): ${wFormatted}%`;
+            document.getElementById('preview-box').style.backgroundColor = hex;
+        }
+
+        function addCurrentModalSwatch() {
+            addToPalette(currentModalSwatchHex);
+            copyToClipboard(currentModalSwatchHex);
+        }
+
+        /* UNLIMITED GLOBAL COMPARISON PALETTE LOGIC */
         let paletteColors = [];
+        let draggedIndex = null;
 
         function initPalette() {
-            const container = document.getElementById('palette-slots-container');
-            container.innerHTML = '';
-            for (let i = 0; i < MAX_PALETTE; i++) {
-                let slot = document.createElement('div');
-                slot.id = 'p-slot-' + i;
-                slot.dataset.index = i;
-                slot.className = 'palette-slot w-11 h-9 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50';
-                
-                slot.addEventListener('dragstart', handleDragStart);
-                slot.addEventListener('dragover', handleDragOver);
-                slot.addEventListener('dragleave', handleDragLeave);
-                slot.addEventListener('drop', handleDrop);
-                slot.addEventListener('dragend', handleDragEnd);
-                
-                container.appendChild(slot);
-            }
             updatePaletteUI();
         }
 
         function addToPalette(hex) {
-            if (paletteColors.length < MAX_PALETTE) { paletteColors.push(hex); updatePaletteUI(); } 
-            else { showToast("Palette Bank is Full (16/16)"); }
+            paletteColors.push(hex);
+            updatePaletteUI();
         }
 
         function removeFromPalette(index, event) {
@@ -562,24 +1643,218 @@
             updatePaletteUI();
         }
 
-        function clearPalette() { paletteColors = []; updatePaletteUI(); showToast("Palette Cleared"); }
+        function clearPalette() {
+            paletteColors = [];
+            updatePaletteUI();
+            showToast("Palette Cleared");
+        }
 
         function copyAllPaletteHex() {
-            if (paletteColors.length === 0) return showToast("Palette is empty!");
+            if (paletteColors.length === 0) {
+                showToast("Palette is empty!");
+                return;
+            }
             copyToClipboard(paletteColors.join(', '));
         }
 
-        let draggedIndex = null;
+        /* MINIMALIST CARD GENERATION */
+        function downloadMinimalPaletteCard(fileType = 'jpeg') {
+            if (!paletteColors || paletteColors.length === 0) {
+                showToast("No active palette colors to download!");
+                return;
+            }
+            const activeExportPalette = { name: "rockie_palette", colors: paletteColors };
+            generateHighResCardDownload(activeExportPalette, fileType);
+        }
+
+        function generateHighResCardDownload(paletteObj, fileType = 'jpeg') {
+            const colors = paletteObj.colors;
+            if (!colors || colors.length === 0) return;
+
+            const cols = 8;
+            const swatchSize = 400;
+            const margin = 20;
+
+            const totalSwatches = colors.length;
+            const rows = Math.ceil(totalSwatches / cols);
+
+            const canvasWidth = cols * swatchSize + (cols + 1) * margin;
+            const canvasHeight = rows * swatchSize + (rows + 1) * margin;
+
+            const cardCanvas = document.createElement('canvas');
+            cardCanvas.width = canvasWidth;
+            cardCanvas.height = canvasHeight;
+
+            const ctx = cardCanvas.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            colors.forEach((hex, idx) => {
+                const colIndex = idx % cols;
+                const rowIndex = Math.floor(idx / cols);
+
+                const x = margin + colIndex * (swatchSize + margin);
+                const y = margin + rowIndex * (swatchSize + margin);
+
+                ctx.fillStyle = hex;
+                ctx.fillRect(x, y, swatchSize, swatchSize);
+            });
+
+            const mimeType = fileType === 'jpeg' ? 'image/jpeg' : 'image/png';
+            const fileExt = fileType === 'jpeg' ? 'jpg' : 'png';
+            const fileName = `${paletteObj.name.toLowerCase().replace(/\s+/g, '_')}_minimal.${fileExt}`;
+
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", cardCanvas.toDataURL(mimeType, 0.95));
+            downloadAnchor.setAttribute("download", fileName);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+
+            showToast(`Downloaded Minimal Swatch Card!`);
+        }
+
+        /* EXPANDED SPECIFICATION CARD GENERATION */
+        function downloadExpandedPaletteCard(fileType = 'jpeg') {
+            if (!paletteColors || paletteColors.length === 0) {
+                showToast("No active palette colors to download!");
+                return;
+            }
+            const activeExportPalette = { name: "rockie_palette", colors: paletteColors };
+            generateExpandedSpecCardDownload(activeExportPalette, fileType);
+        }
+
+        function generateExpandedSpecCardDownload(paletteObj, fileType = 'jpeg') {
+            const colors = paletteObj.colors;
+            if (!colors || colors.length === 0) return;
+
+            const cols = 3;
+            const cardW = 380;
+            const cardH = 140;
+            const gapX = 20;
+            const gapY = 20;
+            const padding = 30;
+            const headerH = 60;
+
+            const rows = Math.ceil(colors.length / cols);
+            const canvasW = padding * 2 + cols * cardW + (cols - 1) * gapX;
+            const canvasH = padding * 2 + headerH + rows * cardH + (rows - 1) * gapY;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = canvasW;
+            canvas.height = canvasH;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvasW, canvasH);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText('FULL SWATCH SPECIFICATIONS', padding, padding + 24);
+
+            colors.forEach((hex, idx) => {
+                const c = idx % cols;
+                const r = Math.floor(idx / cols);
+
+                const x = padding + c * (cardW + gapX);
+                const y = padding + headerH + r * (cardH + gapY);
+
+                ctx.fillStyle = '#F8FAFC';
+                ctx.strokeStyle = '#E2E8F0';
+                ctx.lineWidth = 2;
+                roundRect(ctx, x, y, cardW, cardH, 20, true, true);
+
+                const swatchS = 96;
+                const swatchX = x + 20;
+                const swatchY = y + 22;
+
+                ctx.fillStyle = hex;
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.lineWidth = 1;
+                roundRect(ctx, swatchX, swatchY, swatchS, swatchS, 16, true, true);
+
+                const rgbObj = hexToRgb(hex);
+                const rgbR = Math.round(rgbObj.r);
+                const rgbG = Math.round(rgbObj.g);
+                const rgbB = Math.round(rgbObj.b);
+
+                const hsl = rgbToHsl(rgbR, rgbG, rgbB);
+                const hslH = hsl.h;
+                const hslS = hsl.s;
+                const hslL = hsl.l;
+
+                const lumPct = (getPerceivedLuminance(rgbR, rgbG, rgbB) * 100).toFixed(1);
+
+                const textX = swatchX + swatchS + 20;
+
+                ctx.fillStyle = '#0F172A';
+                ctx.font = 'bold 22px "JetBrains Mono", monospace';
+                ctx.fillText(hex.toUpperCase(), textX, y + 46);
+
+                ctx.fillStyle = '#64748B';
+                ctx.font = '14px "JetBrains Mono", monospace';
+                ctx.fillText(`RGB: ${rgbR}, ${rgbG}, ${rgbB}`, textX, y + 74);
+
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = '13px "JetBrains Mono", monospace';
+                ctx.fillText(`HSL: ${hslH}°, ${hslS}%, ${hslL}% • Lum: ${lumPct}%`, textX, y + 98);
+            });
+
+            const mimeType = fileType === 'jpeg' ? 'image/jpeg' : 'image/png';
+            const fileExt = fileType === 'jpeg' ? 'jpg' : 'png';
+            const fileName = `${paletteObj.name.toLowerCase().replace(/\s+/g, '_')}_specifications.${fileExt}`;
+
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", canvas.toDataURL(mimeType, 0.95));
+            downloadAnchor.setAttribute("download", fileName);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+
+            showToast(`Downloaded Expanded Specification Card!`);
+        }
+
+        function roundRect(ctx, x, y, w, h, radius, fill, stroke) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + w - radius, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+            ctx.lineTo(x + w, y + h - radius);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            ctx.lineTo(x + radius, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            if (fill) ctx.fill();
+            if (stroke) ctx.stroke();
+        }
+
         function handleDragStart(e) {
-            draggedIndex = parseInt(this.dataset.index);
-            if (isNaN(draggedIndex) || draggedIndex >= paletteColors.length) { e.preventDefault(); return; }
+            const index = parseInt(this.dataset.index);
+            if (isNaN(index) || index >= paletteColors.length) {
+                e.preventDefault();
+                return;
+            }
+            draggedIndex = index;
             e.dataTransfer.effectAllowed = 'move';
             this.classList.add('dragging');
         }
-        function handleDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; this.classList.add('drag-over'); }
-        function handleDragLeave() { this.classList.remove('drag-over'); }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            this.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
         function handleDrop(e) {
-            e.preventDefault(); this.classList.remove('drag-over');
+            e.preventDefault();
+            this.classList.remove('drag-over');
             const targetIndex = parseInt(this.dataset.index);
             if (draggedIndex !== null && !isNaN(targetIndex) && targetIndex < paletteColors.length) {
                 const movedColor = paletteColors.splice(draggedIndex, 1)[0];
@@ -587,39 +1862,48 @@
                 updatePaletteUI();
             }
         }
-        function handleDragEnd() {
-            document.querySelectorAll('.palette-slot').forEach(slot => slot.classList.remove('dragging', 'drag-over'));
+
+        function handleDragEnd(e) {
+            document.querySelectorAll('.palette-slot').forEach(slot => {
+                slot.classList.remove('dragging', 'drag-over');
+            });
             draggedIndex = null;
         }
 
-        function getContrast(hex) {
-            if (!hex) return '#000000';
-            const rgb = parseInt(hex.substring(1), 16);
-            if (isNaN(rgb)) return '#000000';
-            const r = (rgb >> 16) & 0xff, g = (rgb >>  8) & 0xff, b = (rgb >>  0) & 0xff;
-            return (((r * 299) + (g * 587) + (b * 114)) / 1000 >= 128) ? '#0f172a' : '#ffffff';
-        }
-
         function updatePaletteUI() {
-            document.getElementById('palette-counter').innerText = `Global Comparison Palette (${paletteColors.length}/16)`;
-            for (let i = 0; i < MAX_PALETTE; i++) {
-                const slot = document.getElementById('p-slot-' + i);
-                if (i < paletteColors.length) {
-                    const hex = paletteColors[i];
-                    slot.style.backgroundColor = hex;
-                    slot.className = 'palette-slot w-11 h-9 rounded-xl border border-black/20 flex items-center justify-center cursor-grab transition-all shadow-sm hover:scale-105 relative group';
-                    slot.setAttribute('draggable', 'true');
-                    slot.innerHTML = `<span class="text-[8px] font-mono font-bold" style="color:${getContrast(hex)}">${hex.substring(1)}</span>
-                        <button class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 text-[10px] font-bold hidden group-hover:flex items-center justify-center shadow cursor-pointer border border-white" onclick="removeFromPalette(${i}, event)">×</button>`;
-                    slot.onclick = () => copyToClipboard(hex);
-                } else {
-                    slot.style.backgroundColor = 'transparent';
-                    slot.className = 'palette-slot w-11 h-9 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 flex items-center justify-center';
-                    slot.removeAttribute('draggable');
-                    slot.innerHTML = '';
-                    slot.onclick = null;
-                }
-            }
+            const counter = document.getElementById('palette-counter');
+            if (counter) counter.innerText = `Global Comparison Palette (${paletteColors.length})`;
+
+            const container = document.getElementById('palette-slots-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            paletteColors.forEach((hex, i) => {
+                const slot = document.createElement('div');
+                slot.id = 'p-slot-' + i;
+                slot.dataset.index = i;
+                slot.style.backgroundColor = hex;
+                slot.className = 'palette-slot w-11 h-9 rounded-xl border border-black/20 flex items-center justify-center cursor-grab transition-all shadow-sm hover:scale-105 relative group shrink-0';
+                slot.setAttribute('draggable', 'true');
+
+                slot.addEventListener('dragstart', handleDragStart);
+                slot.addEventListener('dragover', handleDragOver);
+                slot.addEventListener('dragleave', handleDragLeave);
+                slot.addEventListener('drop', handleDrop);
+                slot.addEventListener('dragend', handleDragEnd);
+
+                slot.innerHTML = `<span class="text-[8px] font-mono font-bold" style="color:${getContrastTextColor(hex)}">${hex.substring(1)}</span>`;
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 text-[10px] font-bold hidden group-hover:flex items-center justify-center shadow cursor-pointer border border-white';
+                removeBtn.innerHTML = '×';
+                removeBtn.title = 'Remove color';
+                removeBtn.onclick = (e) => removeFromPalette(i, e);
+                slot.appendChild(removeBtn);
+
+                slot.onclick = () => copyToClipboard(hex);
+                container.appendChild(slot);
+            });
         }
 
         function copyToClipboard(text) {
@@ -629,6 +1913,7 @@
             el.select();
             document.execCommand('copy');
             document.body.removeChild(el);
+
             showToast(`Copied ${text}`);
         }
 
@@ -636,22 +1921,22 @@
             const toast = document.getElementById('toast');
             document.getElementById('toast-text').innerText = msg;
             toast.style.opacity = '1';
-            setTimeout(() => toast.style.opacity = '0', 2200);
+            setTimeout(() => { toast.style.opacity = '0'; }, 2200);
         }
 
+        /* INITIALIZATION */
         window.onload = () => {
-            renderSwatchGrid('tab-hex', hexCols, true);
-            renderSwatchGrid('tab-arr2', arr2Rows, false);
-            renderSwatchGrid('tab-arr3', arr3Rows, false);
-            renderSwatchGrid('tab-arr4', arr4Rows, false);
-            renderSwatchGrid('tab-arr5', arr5Rows, false);
-            renderSwatchGrid('tab-star', starCMYK, false, true);
-
+            renderWheel();
+            renderPerceivedValueGraph();
+            renderMunsellPalettesList();
             initPalette();
         };
 
-        window.onclick = function(e) {
-            if (e.target === document.getElementById('modal-overlay')) closeModal();
+        window.onclick = function(event) {
+            const overlay = document.getElementById('modal-overlay');
+            if (event.target === overlay) {
+                closeModal();
+            }
         };
     </script>
 </body>
