@@ -149,23 +149,6 @@
             z-index: 40;
         }
 
-        .mini-atlas-dot, .mini-atlas-square {
-            cursor: pointer;
-            transition: transform 0.12s ease, stroke-width 0.12s ease;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-        .mini-atlas-dot:hover {
-            transform: scale(1.32);
-            stroke: #0f172a !important;
-            stroke-width: 1.5px !important;
-        }
-        .mini-atlas-square:hover {
-            transform: scale(1.15);
-            stroke: #0f172a !important;
-            stroke-width: 1.5px !important;
-        }
-
         /* Draggable Nodes Styling */
         .draggable-node {
             cursor: grab;
@@ -382,7 +365,7 @@
     <!-- MAIN CONTENT AREA -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full space-y-6 flex flex-col items-center">
 
-        <!-- TAB 1: HUE WHEEL & COMPLETE 40-STEP NCS SPECTRUM -->
+        <!-- TAB 1: HUE WHEEL & COMPLETE 40-STEP SPECTRUM -->
         <div id="tab-wheel-content" class="w-full flex flex-col items-center space-y-8">
             
             <!-- Wheel Container -->
@@ -400,35 +383,24 @@
                 </div>
             </div>
 
-            <!-- COMPLETE 40-STEP NCS TRIANGLE REFERENCE GRID -->
-            <div class="w-full max-w-6xl glass-card rounded-3xl p-6 border border-slate-200 shadow-md space-y-6">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between border-b border-slate-200 pb-4 gap-3">
+            <!-- COMPLETE 40-STEP SPECTRUM GRID -->
+            <div class="w-full max-w-5xl glass-card rounded-3xl p-6 border border-slate-200 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-4 gap-2">
                     <div>
                         <h3 class="text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                            <i class="fa-solid fa-swatchbook text-sky-600"></i> Complete 40 Hue Triangle Reference
+                            <i class="fa-solid fa-swatchbook text-sky-600"></i> Complete 40 Hue Step Reference
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Click any swatch to copy its NCS notation & add to your Global Palette, or toggle between Dot Triangle and 2.2 Three-Group Square views.</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <!-- Reference Layout Toggle -->
-                        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                            <button id="ref-mode-dots" onclick="setReferenceTriangleMode('dots')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-sky-800 shadow-xs border border-slate-200/80 transition-all">
-                                <i class="fa-solid fa-circle-dot mr-1"></i> Dot Triangle
-                            </button>
-                            <button id="ref-mode-grouped" onclick="setReferenceTriangleMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
-                                <i class="fa-solid fa-table-cells-large mr-1"></i> 2.2 Square Groups
-                            </button>
-                        </div>
-
+                    <div class="flex items-center gap-2">
                         <button onclick="copyAllMunsellCodes()" class="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-copy"></i> Copy All Codes
+                            <i class="fa-solid fa-copy"></i> Copy All Notation Codes
                         </button>
                     </div>
                 </div>
 
-                <!-- 40 Hue Triangle Cards Grid -->
-                <div id="munsell-palettes-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Dynamic rendering of all 40 NCS Triangle Cards -->
+                <!-- 40 Hue Steps Container -->
+                <div id="munsell-palettes-container" class="space-y-6">
+                    <!-- Dynamic rendering of all 40 Spectrum Hue Steps -->
                 </div>
             </div>
 
@@ -516,7 +488,7 @@
                             <i class="fa-solid fa-circle-dot mr-1"></i> Dot Triangle
                         </button>
                         <button id="modal-mode-grouped" onclick="setModalTriangleMode('grouped')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition-all">
-                            <i class="fa-solid fa-table-cells-large mr-1"></i> 2.2 Three-Group Squares
+                            <i class="fa-solid fa-table-cells-large mr-1"></i> Three-Group Squares
                         </button>
                     </div>
 
@@ -647,7 +619,7 @@
             }
         });
 
-        /* EXACT 40-STEP NCS WHEEL PALETTE SAMPLED FROM REFERENCE IMAGE */
+        /* EXACT 40-STEP WHEEL PALETTE SAMPLED FROM REFERENCE IMAGE */
         const EXACT_NCS_WHEEL = [
             // Y -> R (Yellow to Red)
             { name: "-Y",     rgb: [243, 226, 27] },  // #F3E21B
@@ -704,7 +676,7 @@
             rgb: step.rgb
         }));
 
-        /* STANDARD NCS TRIANGLE NUANCE COORDINATES (DOT TRIANGLE) */
+        /* STANDARD TRIANGLE NUANCE COORDINATES (DOT TRIANGLE) */
         const STANDARD_NCS_NUANCES = [
             {s:5, c:5},  {s:5, c:10}, {s:5, c:15}, {s:5, c:20}, {s:5, c:30}, {s:5, c:40}, {s:5, c:50}, {s:5, c:60}, {s:5, c:70},
             {s:10, c:5}, {s:10, c:10}, {s:10, c:15}, {s:10, c:20}, {s:10, c:30}, {s:10, c:40}, {s:10, c:50}, {s:10, c:60}, {s:10, c:70}, {s:10, c:75},
@@ -723,7 +695,7 @@
             {s:65, c:0}, {s:70, c:0}, {s:75, c:0}, {s:80, c:0}, {s:85, c:0}, {s:90, c:0}
         ];
 
-        /* NCS 2.2 COLOUR TRIANGLE THREE-GROUP SQUARE ARRANGEMENT (24 SQUARES) */
+        /* THREE-GROUP SQUARE ARRANGEMENT (24 SQUARES) */
         const NCS_22_GROUPED_SQUARES = [
             // Group 1: Whiteness-dominant (Top-Left, 8 squares across cols 0, 1, 2)
             { col: 0, slot: 0, s: 10, c: 10, group: "Whiteness-dominant" },
@@ -892,16 +864,15 @@
             svg.innerHTML = html;
         }
 
-        /* SHARED SVG GENERATOR 1: NCS BARYCENTRIC DOT TRIANGLE */
+        /* POP-UP VIEW 1: BARYCENTRIC DOT TRIANGLE */
         function buildNcsTriangleSvgContent(hueIndex, options = {}) {
             const hueObj = HUE_STEPS[hueIndex];
-            const isMini = !!options.isMini;
             const selectedS = options.selectedS ?? 10;
             const selectedC = options.selectedC ?? 40;
 
-            const W_pos = isMini ? { x: 46, y: 32 }  : { x: 140, y: 80 };
-            const S_pos = isMini ? { x: 46, y: 274 } : { x: 140, y: 680 };
-            const C_pos = isMini ? { x: 288, y: 153 } : { x: 740, y: 380 };
+            const W_pos = { x: 140, y: 80 };
+            const S_pos = { x: 140, y: 680 };
+            const C_pos = { x: 740, y: 380 };
 
             function getCoord(s, c) {
                 const w = 100 - s - c;
@@ -914,21 +885,17 @@
             let html = '';
 
             // Hue Title in Top Right
-            if (isMini) {
-                html += `<text x="292" y="34" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
-            } else {
-                html += `<text x="765" y="72" font-family="Inter, sans-serif" font-size="38" font-weight="700" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
-            }
+            html += `<text x="765" y="72" font-family="Inter, sans-serif" font-size="38" font-weight="700" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
 
             // Outer Triangle Boundary
-            html += `<polygon points="${W_pos.x},${W_pos.y} ${S_pos.x},${S_pos.y} ${C_pos.x},${C_pos.y}" fill="none" stroke="#0f172a" stroke-width="${isMini ? 1 : 1.5}" />`;
+            html += `<polygon points="${W_pos.x},${W_pos.y} ${S_pos.x},${S_pos.y} ${C_pos.x},${C_pos.y}" fill="none" stroke="#0f172a" stroke-width="1.5" />`;
 
             // Internal Blackness (s) Grid Lines
             const sGridVals = [10, 20, 30, 40, 50, 60, 70, 80, 90];
             sGridVals.forEach(s => {
                 const p1 = getCoord(s, 0);
                 const p2 = getCoord(s, 100 - s);
-                html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#94a3b8" stroke-width="${isMini ? 0.5 : 0.8}" />`;
+                html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#94a3b8" stroke-width="0.8" />`;
             });
 
             // Internal Chromaticness (c) Grid Lines
@@ -936,11 +903,11 @@
             cGridVals.forEach(c => {
                 const p1 = getCoord(0, c);
                 const p2 = getCoord(100 - c, c);
-                html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#94a3b8" stroke-width="${isMini ? 0.5 : 0.8}" />`;
+                html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#94a3b8" stroke-width="0.8" />`;
             });
 
-            // Bold Selection Crosshair Lines in Modal Mode
-            if (!isMini && selectedC > 0) {
+            // Bold Selection Crosshair Lines
+            if (selectedC > 0) {
                 const sStart = getCoord(selectedS, 0);
                 const sEnd = getCoord(selectedS, selectedC);
                 const cBottom = getCoord(100 - selectedC, selectedC);
@@ -949,29 +916,24 @@
                 html += `<line x1="${sEnd.x}" y1="${sEnd.y}" x2="${cBottom.x}" y2="${cBottom.y}" stroke="#0f172a" stroke-width="2.5" />`;
             }
 
-            // Scale Labels & Ticks
-            if (!isMini) {
-                const leftLabels = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90];
-                leftLabels.forEach(s => {
-                    const p = getCoord(s, 0);
-                    const lbl = s < 10 ? `0${s}` : `${s}`;
-                    html += `<line x1="${p.x - 18}" y1="${p.y - 8}" x2="${p.x - 4}" y2="${p.y}" stroke="#0f172a" stroke-width="1" />`;
-                    html += `<text x="${p.x - 24}" y="${p.y - 6}" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#0f172a" text-anchor="end">${lbl}</text>`;
-                });
+            // Left Blackness labels (05, 10, 20 ... 90)
+            const leftLabels = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90];
+            leftLabels.forEach(s => {
+                const p = getCoord(s, 0);
+                const lbl = s < 10 ? `0${s}` : `${s}`;
+                html += `<line x1="${p.x - 18}" y1="${p.y - 8}" x2="${p.x - 4}" y2="${p.y}" stroke="#0f172a" stroke-width="1" />`;
+                html += `<text x="${p.x - 24}" y="${p.y - 6}" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#0f172a" text-anchor="end">${lbl}</text>`;
+            });
 
-                const bottomLabels = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90];
-                bottomLabels.forEach(c => {
-                    const p = getCoord(100 - c, c);
-                    const lbl = c < 10 ? `0${c}` : `${c}`;
-                    const tickLen = (c === 2) ? 26 : 16;
-                    html += `<line x1="${p.x}" y1="${p.y + 8}" x2="${p.x}" y2="${p.y + 8 + tickLen}" stroke="#0f172a" stroke-width="1" />`;
-                    html += `<text x="${p.x}" y="${p.y + 8 + tickLen + 16}" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">${lbl}</text>`;
-                });
-            } else {
-                html += `<text x="${W_pos.x - 8}" y="${W_pos.y - 8}" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">W</text>`;
-                html += `<text x="${S_pos.x - 8}" y="${S_pos.y + 14}" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">S</text>`;
-                html += `<text x="${C_pos.x + 12}" y="${C_pos.y + 4}" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">C</text>`;
-            }
+            // Bottom Chromaticness ticks & labels (02, 05, 10, 20 ... 90)
+            const bottomLabels = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90];
+            bottomLabels.forEach(c => {
+                const p = getCoord(100 - c, c);
+                const lbl = c < 10 ? `0${c}` : `${c}`;
+                const tickLen = (c === 2) ? 26 : 16;
+                html += `<line x1="${p.x}" y1="${p.y + 8}" x2="${p.x}" y2="${p.y + 8 + tickLen}" stroke="#0f172a" stroke-width="1" />`;
+                html += `<text x="${p.x}" y="${p.y + 8 + tickLen + 16}" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">${lbl}</text>`;
+            });
 
             // Achromatic Neutral Dots along Left W-S Edge
             ACHROMATIC_NEUTRALS.forEach(sw => {
@@ -980,21 +942,14 @@
                 const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
                 const sStr = sw.s < 10 ? `0${sw.s}` : `${sw.s}`;
                 const codeStr = `S ${sStr}00-N`;
-                const r = getDotRadius(0, isMini ? 0.42 : 1.0);
+                const r = getDotRadius(0, 1.0);
+                const isSel = (selectedS === sw.s && selectedC === 0);
 
-                if (isMini) {
-                    html += `<circle class="mini-atlas-dot" cx="${p.x}" cy="${p.y}" r="${r}" fill="${hex}" stroke="#ffffff" stroke-width="0.6"
-                                     onclick="addToPalette('${hex}'); copyToClipboard('${codeStr}');">
-                                <title>${codeStr} (${hex})</title>
-                             </circle>`;
-                } else {
-                    const isSel = (selectedS === sw.s && selectedC === 0);
-                    html += `<circle class="atlas-swatch-dot" cx="${p.x}" cy="${p.y}" r="${r}" fill="${hex}"
-                                     stroke="${isSel ? '#0f172a' : '#ffffff'}" stroke-width="${isSel ? 2.5 : 1}"
-                                     onclick="selectAtlasSwatch('${codeStr}', ${sw.s}, 0, ${100 - sw.s}, '${hex}', ${rgb[0]}, ${rgb[1]}, ${rgb[2]}, true)">
-                                <title>${codeStr} (${hex})</title>
-                             </circle>`;
-                }
+                html += `<circle class="atlas-swatch-dot" cx="${p.x}" cy="${p.y}" r="${r}" fill="${hex}"
+                                 stroke="${isSel ? '#0f172a' : '#ffffff'}" stroke-width="${isSel ? 2.5 : 1}"
+                                 onclick="selectAtlasSwatch('${codeStr}', ${sw.s}, 0, ${100 - sw.s}, '${hex}', ${rgb[0]}, ${rgb[1]}, ${rgb[2]}, true)">
+                            <title>${codeStr} (${hex})</title>
+                         </circle>`;
             });
 
             // Chromatic Nuance Dots inside the Triangle
@@ -1005,104 +960,75 @@
                 const sStr = sw.s < 10 ? `0${sw.s}` : `${sw.s}`;
                 const cStr = sw.c < 10 ? `0${sw.c}` : `${sw.c}`;
                 const codeStr = `S ${sStr}${cStr}${hueObj.name}`;
-                const r = getDotRadius(sw.c, isMini ? 0.44 : 1.05);
+                const r = getDotRadius(sw.c, 1.05);
+                const isSel = (selectedS === sw.s && selectedC === sw.c);
 
-                if (isMini) {
-                    html += `<circle class="mini-atlas-dot" cx="${p.x}" cy="${p.y}" r="${r}" fill="${hex}" stroke="rgba(0,0,0,0.08)" stroke-width="0.5"
-                                     onclick="addToPalette('${hex}'); copyToClipboard('${codeStr}');">
-                                <title>${codeStr} (${hex})</title>
-                             </circle>`;
-                } else {
-                    const isSel = (selectedS === sw.s && selectedC === sw.c);
-                    html += `<circle class="atlas-swatch-dot" cx="${p.x}" cy="${p.y}" r="${r}" fill="${hex}"
-                                     stroke="${isSel ? '#0f172a' : 'rgba(0,0,0,0.08)'}" stroke-width="${isSel ? 2.8 : 0.8}"
-                                     onclick="selectAtlasSwatch('${codeStr}', ${sw.s}, ${sw.c}, ${100 - sw.s - sw.c}, '${hex}', ${rgb[0]}, ${rgb[1]}, ${rgb[2]}, true)">
-                                <title>${codeStr} (${hex})</title>
-                             </circle>`;
-                }
+                html += `<circle class="atlas-swatch-dot" cx="${p.x}" cy="${p.y}" r="${r}" fill="${hex}"
+                                 stroke="${isSel ? '#0f172a' : 'rgba(0,0,0,0.08)'}" stroke-width="${isSel ? 2.8 : 0.8}"
+                                 onclick="selectAtlasSwatch('${codeStr}', ${sw.s}, ${sw.c}, ${100 - sw.s - sw.c}, '${hex}', ${rgb[0]}, ${rgb[1]}, ${rgb[2]}, true)">
+                            <title>${codeStr} (${hex})</title>
+                         </circle>`;
             });
 
             // Vertex Endpoint Markers: W, S, C
             const pureHex = rgbToHex(hueObj.rgb[0], hueObj.rgb[1], hueObj.rgb[2]);
-            const vRadius = isMini ? 4.2 : 9.5;
+            const vRadius = 9.5;
 
-            html += `<circle cx="${W_pos.x}" cy="${W_pos.y}" r="${vRadius}" fill="#FFFFFF" stroke="#0f172a" stroke-width="${isMini ? 1 : 1.5}" />`;
-            if (!isMini) {
-                html += `<text x="${W_pos.x - 16}" y="${W_pos.y - 18}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">W</text>`;
-            }
+            html += `<circle cx="${W_pos.x}" cy="${W_pos.y}" r="${vRadius}" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.5" />`;
+            html += `<text x="${W_pos.x - 16}" y="${W_pos.y - 18}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">W</text>`;
 
-            html += `<circle cx="${S_pos.x}" cy="${S_pos.y}" r="${vRadius}" fill="#000000" stroke="#0f172a" stroke-width="${isMini ? 1 : 1.5}" />`;
-            if (!isMini) {
-                html += `<text x="${S_pos.x - 24}" y="${S_pos.y + 22}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">S</text>`;
-            }
+            html += `<circle cx="${S_pos.x}" cy="${S_pos.y}" r="${vRadius}" fill="#000000" stroke="#0f172a" stroke-width="1.5" />`;
+            html += `<text x="${S_pos.x - 24}" y="${S_pos.y + 22}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">S</text>`;
 
-            if (isMini) {
-                html += `<circle class="mini-atlas-dot" cx="${C_pos.x}" cy="${C_pos.y}" r="${vRadius}" fill="${pureHex}" stroke="#0f172a" stroke-width="0.9"
-                                 onclick="addToPalette('${pureHex}'); copyToClipboard('S 0099${hueObj.name}');">
-                            <title>Pure Hue ${hueObj.name} (${pureHex})</title>
-                         </circle>`;
-            } else {
-                html += `<circle class="atlas-swatch-dot" cx="${C_pos.x}" cy="${C_pos.y}" r="${vRadius}" fill="${pureHex}" stroke="#0f172a" stroke-width="1.2"
-                                 onclick="selectAtlasSwatch('S 0099${hueObj.name}', 0, 99, 1, '${pureHex}', ${hueObj.rgb[0]}, ${hueObj.rgb[1]}, ${hueObj.rgb[2]}, true)">
-                            <title>Pure Hue ${hueObj.name} (${pureHex})</title>
-                         </circle>`;
-                html += `<text x="${C_pos.x + 28}" y="${C_pos.y + 11}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">C</text>`;
-            }
+            html += `<circle class="atlas-swatch-dot" cx="${C_pos.x}" cy="${C_pos.y}" r="${vRadius}" fill="${pureHex}" stroke="#0f172a" stroke-width="1.2"
+                             onclick="selectAtlasSwatch('S 0099${hueObj.name}', 0, 99, 1, '${pureHex}', ${hueObj.rgb[0]}, ${hueObj.rgb[1]}, ${hueObj.rgb[2]}, true)">
+                        <title>Pure Hue ${hueObj.name} (${pureHex})</title>
+                     </circle>`;
+            html += `<text x="${C_pos.x + 28}" y="${C_pos.y + 11}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">C</text>`;
 
             return html;
         }
 
-        /* SHARED SVG GENERATOR 2: NCS 2.2 THREE-GROUP SQUARE ARRANGEMENT (MATCHES SCREENSHOT 2026-11-28) */
+        /* POP-UP VIEW 2: THREE-GROUP SQUARE ARRANGEMENT (WITHOUT BADGE) */
         function buildNcs22GroupedTriangleSvgContent(hueIndex, options = {}) {
             const hueObj = HUE_STEPS[hueIndex];
-            const isMini = !!options.isMini;
             const selectedS = options.selectedS ?? 15;
             const selectedC = options.selectedC ?? 55;
 
-            const scale = isMini ? 0.365 : 1.0;
-            const ox = isMini ? 8 : 30;
-            const oy = isMini ? 10 : 25;
+            const ox = 30;
+            const oy = 25;
 
-            function tx(x) { return ox + x * scale; }
-            function ty(y) { return oy + y * scale; }
+            function tx(x) { return ox + x; }
+            function ty(y) { return oy + y; }
 
-            // Column X centers and square size in full 820x780 coordinate space
             const colX = [56, 152, 248, 376, 472, 568, 664];
             const sqSize = 84;
             const gap = 8;
             const stepY = sqSize + gap;
             const centerY = 385;
 
-            // Vertical positions for each slot in columns 0..6 matching the exact NCS 2.2 triangle layout
             function getSquareCenter(col, slot) {
                 const cx = colX[col];
                 let cy = centerY;
                 if (col === 0) {
-                    // Slots 0,1,2 top (Whiteness group), Slots 3,4,5 bottom (Blackness group)
                     const ys = [125, 125 + stepY, 125 + 2 * stepY, 465, 465 + stepY, 465 + 2 * stepY];
                     cy = ys[slot];
                 } else if (col === 1) {
-                    // Slots 0,1,2 top (shifted down 0.5 step), Slots 3,4,5 bottom (shifted up 0.5 step)
                     const ys = [165, 165 + stepY, 165 + 2 * stepY, 425, 425 + stepY, 425 + 2 * stepY];
                     cy = ys[slot];
                 } else if (col === 2) {
-                    // Slots 0,1 top, Slots 2,3 bottom
                     const ys = [208, 208 + stepY, 465, 465 + stepY];
                     cy = ys[slot];
                 } else if (col === 3) {
-                    // 2 chromatic squares straddling center line
                     const ys = [centerY - stepY / 2, centerY + stepY / 2];
                     cy = ys[slot];
                 } else if (col === 4) {
-                    // 3 chromatic squares centered vertically
                     const ys = [centerY - stepY, centerY, centerY + stepY];
                     cy = ys[slot];
                 } else if (col === 5) {
-                    // 2 chromatic squares straddling center line
                     const ys = [centerY - stepY / 2, centerY + stepY / 2];
                     cy = ys[slot];
                 } else if (col === 6) {
-                    // 1 pure chromatic square on center line
                     cy = centerY;
                 }
                 return { cx, cy };
@@ -1110,65 +1036,59 @@
 
             let html = '';
 
-            // 1. Outer Bounding Lines & Directional Arrows (Matches Screenshot 2026-11-28)
-            // Left vertical line
-            html += `<line x1="${tx(6)}" y1="${ty(78)}" x2="${tx(6)}" y2="${ty(692)}" stroke="#0f172a" stroke-width="${isMini ? 1 : 1.6}" />`;
-            // Top diagonal line
-            html += `<line x1="${tx(108)}" y1="${ty(76)}" x2="${tx(748)}" y2="${ty(344)}" stroke="#0f172a" stroke-width="${isMini ? 0.9 : 1.4}" />`;
-            // Bottom diagonal line
-            html += `<line x1="${tx(112)}" y1="${ty(694)}" x2="${tx(748)}" y2="${ty(426)}" stroke="#0f172a" stroke-width="${isMini ? 0.9 : 1.4}" />`;
+            // Clean Hue Title in Top-Right (No NCS badge)
+            html += `<text x="765" y="72" font-family="Inter, sans-serif" font-size="38" font-weight="700" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
+
+            // Outer Bounding Lines & Directional Arrows
+            html += `<line x1="${tx(6)}" y1="${ty(78)}" x2="${tx(6)}" y2="${ty(692)}" stroke="#0f172a" stroke-width="1.6" />`;
+            html += `<line x1="${tx(108)}" y1="${ty(76)}" x2="${tx(748)}" y2="${ty(344)}" stroke="#0f172a" stroke-width="1.4" />`;
+            html += `<line x1="${tx(112)}" y1="${ty(694)}" x2="${tx(748)}" y2="${ty(426)}" stroke="#0f172a" stroke-width="1.4" />`;
 
             // W and S Corner Labels
-            html += `<text x="${tx(26)}" y="${ty(36)}" font-family="Inter, sans-serif" font-size="${isMini ? 11 : 22}" font-weight="700" fill="#0f172a" text-anchor="middle">W</text>`;
-            html += `<text x="${tx(26)}" y="${ty(752)}" font-family="Inter, sans-serif" font-size="${isMini ? 11 : 22}" font-weight="700" fill="#0f172a" text-anchor="middle">S</text>`;
+            html += `<text x="${tx(26)}" y="${ty(36)}" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">W</text>`;
+            html += `<text x="${tx(26)}" y="${ty(752)}" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">S</text>`;
 
-            if (!isMini) {
-                // "Towards white" arrow & text
-                html += `<text x="${tx(56)}" y="${ty(60)}" transform="rotate(-24 ${tx(56)} ${ty(60)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards white</text>`;
-                html += `<polygon points="${tx(52)},${ty(72)} ${tx(62)},${ty(86)} ${tx(51)},${ty(89)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            // "Towards white" arrow & text
+            html += `<text x="${tx(56)}" y="${ty(60)}" transform="rotate(-24 ${tx(56)} ${ty(60)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards white</text>`;
+            html += `<polygon points="${tx(52)},${ty(72)} ${tx(62)},${ty(86)} ${tx(51)},${ty(89)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
 
-                // "Towards black" arrow & text
-                html += `<polygon points="${tx(52)},${ty(698)} ${tx(62)},${ty(684)} ${tx(51)},${ty(681)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<text x="${tx(56)}" y="${ty(722)}" transform="rotate(24 ${tx(56)} ${ty(722)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards black</text>`;
+            // "Towards black" arrow & text
+            html += `<polygon points="${tx(52)},${ty(698)} ${tx(62)},${ty(684)} ${tx(51)},${ty(681)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<text x="${tx(56)}" y="${ty(722)}" transform="rotate(24 ${tx(56)} ${ty(722)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards black</text>`;
 
-                // "Similar whiteness" diagonal arrow
-                html += `<line x1="${tx(455)}" y1="${ty(112)}" x2="${tx(322)}" y2="${ty(185)}" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<polygon points="${tx(312)},${ty(191)} ${tx(329)},${ty(188)} ${tx(323)},${ty(178)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<text x="${tx(396)}" y="${ty(138)}" transform="rotate(-29 ${tx(396)} ${ty(138)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar whiteness</text>`;
+            // "Similar whiteness" diagonal arrow
+            html += `<line x1="${tx(455)}" y1="${ty(112)}" x2="${tx(322)}" y2="${ty(185)}" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<polygon points="${tx(312)},${ty(191)} ${tx(329)},${ty(188)} ${tx(323)},${ty(178)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<text x="${tx(396)}" y="${ty(138)}" transform="rotate(-29 ${tx(396)} ${ty(138)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar whiteness</text>`;
 
-                // "Similar chromaticness" vertical arrow
-                html += `<line x1="${tx(502)}" y1="${ty(98)}" x2="${tx(502)}" y2="${ty(265)}" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<polygon points="${tx(502)},${ty(277)} ${tx(496)},${ty(261)} ${tx(508)},${ty(261)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<text x="${tx(492)}" y="${ty(175)}" transform="rotate(-90 ${tx(492)} ${ty(175)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar chromaticness</text>`;
+            // "Similar chromaticness" vertical arrow
+            html += `<line x1="${tx(502)}" y1="${ty(98)}" x2="${tx(502)}" y2="${ty(265)}" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<polygon points="${tx(502)},${ty(277)} ${tx(496)},${ty(261)} ${tx(508)},${ty(261)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<text x="${tx(492)}" y="${ty(175)}" transform="rotate(-90 ${tx(492)} ${ty(175)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar chromaticness</text>`;
 
-                // "Similar blackness" diagonal arrow
-                html += `<line x1="${tx(468)}" y1="${ty(674)}" x2="${tx(322)}" y2="${ty(588)}" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<polygon points="${tx(312)},${ty(582)} ${tx(329)},${ty(585)} ${tx(323)},${ty(595)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<text x="${tx(406)}" y="${ty(630)}" transform="rotate(30 ${tx(406)} ${ty(630)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar blackness</text>`;
+            // "Similar blackness" diagonal arrow
+            html += `<line x1="${tx(468)}" y1="${ty(674)}" x2="${tx(322)}" y2="${ty(588)}" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<polygon points="${tx(312)},${ty(582)} ${tx(329)},${ty(585)} ${tx(323)},${ty(595)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<text x="${tx(406)}" y="${ty(630)}" transform="rotate(30 ${tx(406)} ${ty(630)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar blackness</text>`;
 
-                // Center "Increasing whiteness / chromaticness / blackness" hub
-                html += `<text x="${tx(248)}" y="${ty(390)}" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Increasing</text>`;
-                // Arrow up-right (whiteness)
-                html += `<text x="${tx(242)}" y="${ty(344)}" transform="rotate(-34 ${tx(242)} ${ty(344)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">whiteness</text>`;
-                html += `<polygon points="${tx(254)},${ty(356)} ${tx(268)},${ty(366)} ${tx(258)},${ty(373)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-                // Arrow right (chromaticness)
-                html += `<polygon points="${tx(318)},${ty(385)} ${tx(302)},${ty(379)} ${tx(302)},${ty(391)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<text x="${tx(332)}" y="${ty(385)}" transform="rotate(-90 ${tx(332)} ${ty(385)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">chromaticness</text>`;
-                // Arrow down-right (blackness)
-                html += `<polygon points="${tx(254)},${ty(414)} ${tx(268)},${ty(404)} ${tx(258)},${ty(397)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<text x="${tx(242)}" y="${ty(432)}" transform="rotate(34 ${tx(242)} ${ty(432)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">blackness</text>`;
+            // Center "Increasing whiteness / chromaticness / blackness" hub
+            html += `<text x="${tx(248)}" y="${ty(390)}" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Increasing</text>`;
+            html += `<text x="${tx(242)}" y="${ty(344)}" transform="rotate(-34 ${tx(242)} ${ty(344)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">whiteness</text>`;
+            html += `<polygon points="${tx(254)},${ty(356)} ${tx(268)},${ty(366)} ${tx(258)},${ty(373)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<polygon points="${tx(318)},${ty(385)} ${tx(302)},${ty(379)} ${tx(302)},${ty(391)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<text x="${tx(332)}" y="${ty(385)}" transform="rotate(-90 ${tx(332)} ${ty(385)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">chromaticness</text>`;
+            html += `<polygon points="${tx(254)},${ty(414)} ${tx(268)},${ty(404)} ${tx(258)},${ty(397)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<text x="${tx(242)}" y="${ty(432)}" transform="rotate(34 ${tx(242)} ${ty(432)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">blackness</text>`;
 
-                // Right "Towards pure chromatic colour" arrow & vertical text
-                html += `<polygon points="${tx(766)},${ty(385)} ${tx(750)},${ty(379)} ${tx(750)},${ty(391)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-                html += `<text x="${tx(782)}" y="${ty(385)}" transform="rotate(-90 ${tx(782)} ${ty(385)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards pure chromatic colour</text>`;
-            }
+            // Right "Towards pure chromatic colour" arrow & vertical text
+            html += `<polygon points="${tx(766)},${ty(385)} ${tx(750)},${ty(379)} ${tx(750)},${ty(391)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
+            html += `<text x="${tx(782)}" y="${ty(385)}" transform="rotate(-90 ${tx(782)} ${ty(385)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards pure chromatic colour</text>`;
 
-            // 2. Render All 24 Grouped Swatch Squares
-            const wScaled = sqSize * scale;
+            // Render All 24 Grouped Swatch Squares
             NCS_22_GROUPED_SQUARES.forEach(sq => {
                 const pos = getSquareCenter(sq.col, sq.slot);
-                const rx = tx(pos.cx) - wScaled / 2;
-                const ry = ty(pos.cy) - wScaled / 2;
+                const rx = tx(pos.cx) - sqSize / 2;
+                const ry = ty(pos.cy) - sqSize / 2;
 
                 const rgb = calculateNuanceRGB(hueObj.rgb, sq.s, sq.c);
                 const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
@@ -1176,77 +1096,93 @@
                 const cStr = sq.c < 10 ? `0${sq.c}` : `${sq.c}`;
                 const codeStr = `S ${sStr}${cStr}${hueObj.name}`;
                 const textColor = getContrastTextColor(hex);
+                const isSel = (selectedS === sq.s && selectedC === sq.c);
 
-                if (isMini) {
-                    html += `<rect class="mini-atlas-square" x="${rx}" y="${ry}" width="${wScaled}" height="${wScaled}" rx="2"
-                                   fill="${hex}" stroke="rgba(0,0,0,0.08)" stroke-width="0.5"
-                                   onclick="addToPalette('${hex}'); copyToClipboard('${codeStr}');">
+                html += `<g class="atlas-swatch-square" onclick="selectAtlasSwatch('${codeStr}', ${sq.s}, ${sq.c}, ${100 - sq.s - sq.c}, '${hex}', ${rgb[0]}, ${rgb[1]}, ${rgb[2]}, true)">
+                            <rect x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="3"
+                                  fill="${hex}" stroke="${isSel ? '#0f172a' : 'rgba(0,0,0,0.08)'}" stroke-width="${isSel ? 3.2 : 0.8}">
                                 <title>${codeStr} • ${sq.group} (${hex})</title>
-                             </rect>`;
-                } else {
-                    const isSel = (selectedS === sq.s && selectedC === sq.c);
-                    html += `<g class="atlas-swatch-square" onclick="selectAtlasSwatch('${codeStr}', ${sq.s}, ${sq.c}, ${100 - sq.s - sq.c}, '${hex}', ${rgb[0]}, ${rgb[1]}, ${rgb[2]}, true)">
-                                <rect x="${rx}" y="${ry}" width="${wScaled}" height="${wScaled}" rx="3"
-                                      fill="${hex}" stroke="${isSel ? '#0f172a' : 'rgba(0,0,0,0.08)'}" stroke-width="${isSel ? 3.2 : 0.8}">
-                                    <title>${codeStr} • ${sq.group} (${hex})</title>
-                                </rect>
-                                <text x="${tx(pos.cx)}" y="${ty(pos.cy) + 3}" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="${textColor}" opacity="0.88" text-anchor="middle">${sStr}${cStr}</text>
-                             </g>`;
-                }
+                            </rect>
+                            <text x="${tx(pos.cx)}" y="${ty(pos.cy) + 3}" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="${textColor}" opacity="0.88" text-anchor="middle">${sStr}${cStr}</text>
+                         </g>`;
             });
 
             return html;
         }
 
-        /* REFERENCE GRID MODE SWITCHER (BOTTOM OF PAGE) */
-        let referenceTriangleMode = 'dots'; // 'dots' | 'grouped'
+        /* BOTTOM OF PAGE: 40-STEP GRID REFERENCE ARRANGEMENT */
+        function generateNcsSpectrumData() {
+            const standardNuances = [
+                ["0530", "0550", "0580", "2070", "3560"],
+                ["0510", "1030", "1070", "3050", "5040"],
+                ["0505", "2010", "2050", "4030", "6020"]
+            ];
 
-        function setReferenceTriangleMode(mode) {
-            referenceTriangleMode = mode;
-            const dotsBtn = document.getElementById('ref-mode-dots');
-            const groupedBtn = document.getElementById('ref-mode-grouped');
+            return HUE_STEPS.map((hueStep, idx) => {
+                const hueName = hueStep.cleanName;
+                const baseRgb = hueStep.rgb;
+                const rows = standardNuances.map(rowCodes => {
+                    return rowCodes.map(code => {
+                        const s = parseInt(code.substring(0, 2), 10);
+                        const c = parseInt(code.substring(2, 4), 10);
+                        const rgb = calculateNuanceRGB(baseRgb, s, c);
+                        const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
+                        return {
+                            code: `${code}-${hueName}`,
+                            hex: hex
+                        };
+                    });
+                });
 
-            if (mode === 'dots') {
-                dotsBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-sky-800 shadow-xs border border-slate-200/80 transition-all";
-                groupedBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
-            } else {
-                groupedBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-sky-800 shadow-xs border border-slate-200/80 transition-all";
-                dotsBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
-            }
-
-            renderMunsellPalettesList();
+                return {
+                    hueIndex: idx,
+                    hueLabel: `Palette ${hueStep.name}`,
+                    hueName: hueName,
+                    rows: rows
+                };
+            });
         }
 
-        /* RENDER ALL 40 NCS TRIANGLE REFERENCE CARDS AT BOTTOM OF PAGE */
         function renderMunsellPalettesList() {
             const container = document.getElementById('munsell-palettes-container');
             if (!container) return;
 
+            const spectrumData = generateNcsSpectrumData();
             let html = '';
 
-            HUE_STEPS.forEach((hueStep, idx) => {
-                const pureHex = rgbToHex(hueStep.rgb[0], hueStep.rgb[1], hueStep.rgb[2]);
-                const innerSvg = referenceTriangleMode === 'grouped'
-                    ? buildNcs22GroupedTriangleSvgContent(idx, { isMini: true })
-                    : buildNcsTriangleSvgContent(idx, { isMini: true });
-
+            spectrumData.forEach(pal => {
                 html += `
-                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-1">
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <span class="font-bold text-sm text-sky-800 font-mono tracking-tight">${pal.hueLabel}</span>
                         <div class="flex items-center gap-2">
-                            <span class="w-3.5 h-3.5 rounded-full border border-black/20 shadow-xs" style="background-color: ${pureHex};"></span>
-                            <span class="font-bold text-sm text-slate-900 font-mono tracking-tight">Palette ${hueStep.name}</span>
+                            <span class="text-[11px] font-mono font-semibold text-slate-400">15 Nuances</span>
+                            <button onclick="openHueModal(${pal.hueIndex})" class="text-[11px] font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-2.5 py-0.5 rounded-lg border border-sky-200 transition-colors">
+                                Triangle
+                            </button>
                         </div>
-                        <button onclick="openHueModal(${idx})" class="text-[11px] font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-2.5 py-1 rounded-lg border border-sky-200 transition-colors flex items-center gap-1">
-                            <span>Inspect</span>
-                            <i class="fa-solid fa-up-right-from-square text-[9px]"></i>
-                        </button>
                     </div>
                     
-                    <div class="w-full flex items-center justify-center">
-                        <svg viewBox="0 0 320 300" class="w-full h-auto max-w-[300px] select-none">
-                            ${innerSvg}
-                        </svg>
+                    <div class="space-y-2">`;
+
+                pal.rows.forEach(row => {
+                    html += `<div class="grid grid-cols-2 sm:grid-cols-5 gap-2">`;
+                    row.forEach(item => {
+                        const textColor = getContrastTextColor(item.hex);
+                        html += `
+                        <div onclick="addToPalette('${item.hex}'); copyToClipboard('${item.code}');" 
+                             class="flex items-center justify-center p-2.5 rounded-xl border border-black/10 shadow-xs cursor-pointer transition-all hover:scale-[1.03] hover:shadow-md active:scale-95 group relative h-11"
+                             style="background-color: ${item.hex};"
+                             title="${item.code} (${item.hex})">
+                            <span class="font-mono font-bold text-[10px] tracking-tight truncate px-1" style="color: ${textColor};">
+                                ${item.code}
+                            </span>
+                        </div>`;
+                    });
+                    html += `</div>`;
+                });
+
+                html += `
                     </div>
                 </div>`;
             });
@@ -1255,19 +1191,17 @@
         }
 
         function copyAllMunsellCodes() {
+            const spectrumData = generateNcsSpectrumData();
             let allCodes = [];
-            const sourceList = referenceTriangleMode === 'grouped' ? NCS_22_GROUPED_SQUARES : STANDARD_NCS_NUANCES;
-            HUE_STEPS.forEach(hueStep => {
-                sourceList.forEach(sw => {
-                    const rgb = calculateNuanceRGB(hueStep.rgb, sw.s, sw.c);
-                    const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
-                    const sStr = sw.s < 10 ? `0${sw.s}` : `${sw.s}`;
-                    const cStr = sw.c < 10 ? `0${sw.c}` : `${sw.c}`;
-                    allCodes.push(`S ${sStr}${cStr}${hueStep.name} (${hex})`);
+            spectrumData.forEach(pal => {
+                pal.rows.forEach(row => {
+                    row.forEach(item => {
+                        allCodes.push(`${item.code} (${item.hex})`);
+                    });
                 });
             });
             copyToClipboard(allCodes.join(',\n'));
-            showToast(`Copied all ${allCodes.length} NCS Triangle Notation Codes!`);
+            showToast(`Copied all ${allCodes.length} Notation Codes!`);
         }
 
         /* MODAL DIALOG & INTERACTIVE BARYCENTRIC ATLAS PAGE */
@@ -1299,7 +1233,7 @@
             modalSelectedC = 40;
 
             const hueObj = HUE_STEPS[hueIndex];
-            document.getElementById('modal-bar-title').innerText = `NCS Triangle • ${hueObj.name}`;
+            document.getElementById('modal-bar-title').innerText = `Colour Triangle • ${hueObj.name}`;
             document.getElementById('modal-overlay').classList.add('active');
 
             const rgb = calculateNuanceRGB(hueObj.rgb, modalSelectedS, modalSelectedC);
@@ -1316,13 +1250,11 @@
             if (!svg) return;
             if (modalTriangleMode === 'grouped') {
                 svg.innerHTML = buildNcs22GroupedTriangleSvgContent(hueIndex, {
-                    isMini: false,
                     selectedS: modalSelectedS,
                     selectedC: modalSelectedC
                 });
             } else {
                 svg.innerHTML = buildNcsTriangleSvgContent(hueIndex, {
-                    isMini: false,
                     selectedS: modalSelectedS,
                     selectedC: modalSelectedC
                 });
