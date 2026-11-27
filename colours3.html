@@ -1110,22 +1110,7 @@
 
             let html = '';
 
-            // 1. Top-Right Header Badge ("2.2 COLOUR TRIANGLE" + Hue Code)
-            if (!isMini) {
-                html += `<g transform="translate(${tx(630)}, ${ty(12)})">
-                            <rect x="0" y="0" width="145" height="72" fill="#0f172a" />
-                            <text x="72.5" y="42" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">NCS</text>
-                            <text x="72.5" y="58" font-family="Inter, sans-serif" font-size="7" font-weight="600" fill="#cbd5e1" text-anchor="middle" letter-spacing="0.8">NATURAL COLOUR SYSTEM®</text>
-                            <text x="0" y="98" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#0f172a">2.2</text>
-                            <text x="0" y="120" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#0f172a">COLOUR</text>
-                            <text x="0" y="142" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#0f172a">TRIANGLE</text>
-                            <text x="0" y="170" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#0369a1">${hueObj.name}</text>
-                         </g>`;
-            } else {
-                html += `<text x="${tx(760)}" y="${ty(48)}" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
-            }
-
-            // 2. Outer Bounding Lines & Directional Arrows (Matches Screenshot 2026-11-28)
+            // 1. Outer Bounding Lines & Directional Arrows (Matches Screenshot 2026-11-28)
             // Left vertical line
             html += `<line x1="${tx(6)}" y1="${ty(78)}" x2="${tx(6)}" y2="${ty(692)}" stroke="#0f172a" stroke-width="${isMini ? 1 : 1.6}" />`;
             // Top diagonal line
@@ -1178,7 +1163,7 @@
                 html += `<text x="${tx(782)}" y="${ty(385)}" transform="rotate(-90 ${tx(782)} ${ty(385)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards pure chromatic colour</text>`;
             }
 
-            // 3. Render All 24 Grouped Swatch Squares
+            // 2. Render All 24 Grouped Swatch Squares
             const wScaled = sqSize * scale;
             NCS_22_GROUPED_SQUARES.forEach(sq => {
                 const pos = getSquareCenter(sq.col, sq.slot);
