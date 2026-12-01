@@ -92,6 +92,23 @@
             box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.35) !important;
             background-color: #faf5ff;
         }
+        .grad-preview-badge {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            right: 6px;
+            background: rgba(109, 40, 217, 0.92);
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 6px;
+            text-align: center;
+            pointer-events: none;
+            z-index: 20;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
 
         /* Global Drawer Slots */
         .drawer-slot {
@@ -291,94 +308,42 @@
                             <span class="w-4 font-mono text-xs font-bold text-emerald-600">G</span>
                             <input type="range" id="slider-g" min="0" max="255" value="172" oninput="onEditorRgbChange('slider')" class="flex-1">
                             <input type="number" id="num-g" min="0" max="255" value="172" oninput="onEditorRgbChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 focus:outline-none focus:border-[#0284c7]">
-                        </div>
-
-                        <!-- Blue -->
-                        <div class="flex items-center gap-2">
-                            <span class="w-4 font-mono text-xs font-bold text-sky-600">B</span>
-                            <input type="range" id="slider-b" min="0" max="255" value="236" oninput="onEditorRgbChange('slider')" class="flex-1">
-                            <input type="number" id="num-b" min="0" max="255" value="236" oninput="onEditorRgbChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 focus:outline-none focus:border-[#0284c7]">
-                        </div>
-                    </div>
-
-                    <!-- HSL Sliders & Inputs (5 cols) -->
-                    <div class="md:col-span-5 bg-slate-50/70 border border-slate-200/70 rounded-2xl p-3.5 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-slate-700 tracking-wide">HSL Channels</span>
-                            <span id="editor-hsl-string" class="font-mono text-[10px] text-slate-500">hsl(199°, 84%, 53%)</span>
-                        </div>
-
-                        <!-- Hue -->
-                        <div class="flex items-center gap-2">
-                            <span class="w-4 font-mono text-xs font-bold text-indigo-600" title="Hue (0-360°)">H</span>
-                            <input type="range" id="slider-h" min="0" max="360" value="199" oninput="onEditorHslChange('slider')" class="flex-1" style="background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);">
-                            <div class="relative flex items-center">
-                                <input type="number" id="num-h" min="0" max="360" value="199" oninput="onEditorHslChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 pr-2 focus:outline-none focus:border-[#0284c7]">
-                                <span class="text-[9px] text-slate-400 font-mono -ml-2.5 pointer-events-none">°</span>
-                            </div>
-                        </div>
-
-                        <!-- Saturation -->
-                        <div class="flex items-center gap-2">
-                            <span class="w-4 font-mono text-xs font-bold text-amber-600" title="Saturation (0-100%)">S</span>
-                            <input type="range" id="slider-s" min="0" max="100" value="84" oninput="onEditorHslChange('slider')" class="flex-1">
-                            <div class="relative flex items-center">
-                                <input type="number" id="num-s" min="0" max="100" value="84" oninput="onEditorHslChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 pr-2 focus:outline-none focus:border-[#0284c7]">
-                                <span class="text-[9px] text-slate-400 font-mono -ml-2.5 pointer-events-none">%</span>
-                            </div>
-                        </div>
-
-                        <!-- Lightness -->
-                        <div class="flex items-center gap-2">
-                            <span class="w-4 font-mono text-xs font-bold text-slate-600" title="Lightness (0-100%)">L</span>
-                            <input type="range" id="slider-l" min="0" max="100" value="53" oninput="onEditorHslChange('slider')" class="flex-1">
-                            <div class="relative flex items-center">
-                                <input type="number" id="num-l" min="0" max="100" value="53" oninput="onEditorHslChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 pr-2 focus:outline-none focus:border-[#0284c7]">
-                                <span class="text-[9px] text-slate-400 font-mono -ml-2.5 pointer-events-none">%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- 2. "DRAG TO MAKE GRADIENT" & INTERACTION MODE CARD -->
-            <div class="xl:col-span-4 bg-gradient-to-br from-[#E6F4FA] to-white border border-[#22ACEC] rounded-3xl p-5 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#22ACEC]/30">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-7 h-7 rounded-lg bg-[#B4E3F8] text-[#0369a1] border border-[#22ACEC] flex items-center justify-center text-xs font-bold">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            </span>
-                            <h2 class="text-sm font-bold text-slate-900">Drag-to-Gradient Tool</h2>
-                        </div>
-                        <span id="mode-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#0369a1] border border-[#22ACEC]">
-                            Reorder Mode
-                        </span>
-                    </div>
-
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                        Toggle <strong>Gradient Drag Mode</strong> below (or hold <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-300 rounded shadow-2xs">Shift</kbd> while dragging) and drag from one color swatch to another to automatically generate an <strong>equal-stepped gradient</strong> across every cell in between!
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Enable <strong>Gradient Drag Mode</strong> (or hold <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-300 rounded shadow-2xs">Shift</kbd> while dragging) to blend <strong>horizontally</strong> across rows, <strong>vertically</strong> down columns, or <strong>diagonally / 2D</strong> across blocks!
                     </p>
                 </div>
 
-                <div class="space-y-3">
+                <div class="space-y-2.5">
                     <!-- Main Mode Toggle Button -->
                     <button id="btn-toggle-gradient-mode" onclick="toggleGradientMode()" class="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-[#B4E3F8]/40 text-[#0369a1] border-2 border-[#22ACEC] font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2">
                         <i id="icon-gradient-mode" class="fa-solid fa-fill-drip"></i>
                         <span id="text-gradient-mode">Enable "Drag to Make Gradient" Mode</span>
                     </button>
 
-                    <!-- Interpolation Space Selector -->
-                    <div class="flex items-center justify-between bg-white/80 border border-slate-200 rounded-xl px-3 py-2">
-                        <span class="text-[11px] font-semibold text-slate-600">Gradient Blend Space:</span>
-                        <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg">
-                            <button id="blend-rgb-btn" onclick="setBlendSpace('RGB')" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all">
-                                Linear RGB
-                            </button>
-                            <button id="blend-hsl-btn" onclick="setBlendSpace('HSL')" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-500 hover:text-slate-800 transition-all">
-                                Smooth HSL
-                            </button>
+                    <!-- Interpolation Space & Span Mode Selectors -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="flex items-center justify-between bg-white/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                            <span class="text-[10px] font-semibold text-slate-600">Space:</span>
+                            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg">
+                                <button id="blend-rgb-btn" onclick="setBlendSpace('RGB')" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all">
+                                    RGB
+                                </button>
+                                <button id="blend-hsl-btn" onclick="setBlendSpace('HSL')" class="px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-500 hover:text-slate-800 transition-all">
+                                    HSL
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                            <span class="text-[10px] font-semibold text-slate-600">Diagonal:</span>
+                            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg">
+                                <button id="span-auto-btn" onclick="setSpanMode('AUTO')" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all" title="Auto: Row, Column, Diagonal Line, or 2D Area">
+                                    Auto
+                                </button>
+                                <button id="span-box-btn" onclick="setSpanMode('BOX')" class="px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-500 hover:text-slate-800 transition-all" title="Always fill full 2D rectangular block">
+                                    2D Box
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -391,15 +356,67 @@
             <!-- Section Subheader -->
             <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                 <div class="flex items-center gap-2">
-                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider">Planner Rows</h3>
+                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider">Planner Grid</h3>
                     <span id="grid-stats-badge" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#B4E3F8]/60 text-[#0369a1] border border-[#22ACEC]/50">
-                        2 Rows • 16 Swatches
+                        4 Rows • 32 Swatches
                     </span>
                 </div>
-                <div class="text-xs text-slate-500 flex items-center gap-3">
+                <div class="text-xs text-slate-500 flex flex-wrap items-center gap-3">
                     <span><i class="fa-solid fa-grip-vertical text-slate-400 mr-1"></i>Drag cards to reorder</span>
                     <span class="hidden sm:inline">•</span>
-                    <span class="hidden sm:inline"><i class="fa-solid fa-wand-magic-sparkles text-purple-500 mr-1"></i>Shift+Drag for instant gradient</span>
+                    <span><i class="fa-solid fa-arrows-up-down-left-right text-purple-500 mr-1"></i>Shift+Drag (Horizontal, Vertical, or 2D) for gradient</span>
+                </div>
+            </div>
+
+            <!-- Column Quick-Action Header Bar (Desktop 8-Col Alignment) -->
+            <div class="hidden lg:grid grid-cols-8 gap-3 px-4">
+                <div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                    <span class="font-mono text-[11px] font-bold text-slate-600">Col 1</span>
+                    <button onclick="gradientDownColumn(0)" class="text-[10px] font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1" title="Blend vertical gradient down Column 1 (Top → Bottom)">
+                        <i class="fa-solid fa-arrow-down-long"></i> Blend
+                    </button>
+                </div>
+                <div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                    <span class="font-mono text-[11px] font-bold text-slate-600">Col 2</span>
+                    <button onclick="gradientDownColumn(1)" class="text-[10px] font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1" title="Blend vertical gradient down Column 2 (Top → Bottom)">
+                        <i class="fa-solid fa-arrow-down-long"></i> Blend
+                    </button>
+                </div>
+                <div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                    <span class="font-mono text-[11px] font-bold text-slate-600">Col 3</span>
+                    <button onclick="gradientDownColumn(2)" class="text-[10px] font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1" title="Blend vertical gradient down Column 3 (Top → Bottom)">
+                        <i class="fa-solid fa-arrow-down-long"></i> Blend
+                    </button>
+                </div>
+                <div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                    <span class="font-mono text-[11px] font-bold text-slate-600">Col 4</span>
+                    <button onclick="gradientDownColumn(3)" class="text-[10px] font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1" title="Blend vertical gradient down Column 4 (Top → Bottom)">
+                        <i class="fa-solid fa-arrow-down-long"></i> Blend
+                    </button>
+                </div>
+                <div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                    <span class="font-mono text-[11px] font-bold text-slate-600">Col 5</span>
+                    <button onclick="gradientDownColumn(4)" class="text-[10px] font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1" title="Blend vertical gradient down Column 5 (Top → Bottom)">
+                        <i class="fa-solid fa-arrow-down-long"></i> Blend
+                    </button>
+                </div>
+                <div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                    <span class="font-mono text-[11px] font-bold text-slate-600">Col 6</span>
+                    <button onclick="gradientDownColumn(5)" class="text-[10px] font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1" title="Blend vertical gradient down Column 6 (Top → Bottom)">
+                        <i class="fa-solid fa-arrow-down-long"></i> Blend
+                    </button>
+                </div>
+                <div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                    <span class="font-mono text-[11px] font-bold text-slate-600">Col 7</span>
+                    <button onclick="gradientDownColumn(6)" class="text-[10px] font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1" title="Blend vertical gradient down Column 7 (Top → Bottom)">
+                        <i class="fa-solid fa-arrow-down-long"></i> Blend
+                    </button>
+                </div>
+                <div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                    <span class="font-mono text-[11px] font-bold text-slate-600">Col 8</span>
+                    <button onclick="gradientDownColumn(7)" class="text-[10px] font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1" title="Blend vertical gradient down Column 8 (Top → Bottom)">
+                        <i class="fa-solid fa-arrow-down-long"></i> Blend
+                    </button>
                 </div>
             </div>
 
@@ -469,24 +486,35 @@
         /* =========================================================
          * APPLICATION STATE
          * ========================================================= */
-        // Flat array of hex strings; every 8 items form 1 row
+        // Flat array of hex strings; every 8 items form 1 row (4 rows default for vertical & 2D testing)
         let plannerColors = [
             // Row 1: Vibrant Ocean-to-Sunset Spectrum
             "#0369A1", "#0284C7", "#22ACEC", "#7DD3FC",
             "#FDE047", "#FB923C", "#F43F5E", "#BE123C",
-            // Row 2: Pastel & Earth Harmonies
-            "#B4E3F8", "#A7F3D0", "#FDE68A", "#FECDD3",
-            "#DDD6FE", "#C7D2FE", "#CBD5E1", "#334155"
+            // Row 2: Mid-Tone Harmonies
+            "#0EA5E9", "#14B8A6", "#22C55E", "#A3E635",
+            "#FACC15", "#F97316", "#EC4899", "#8B5CF6",
+            // Row 3: Pastel Tints
+            "#B4E3F8", "#A7F3D0", "#BBF7D0", "#ECFCCB",
+            "#FEF08A", "#FED7AA", "#FBCFE8", "#DDD6FE",
+            // Row 4: Deep Anchor Shades
+            "#0F172A", "#1E293B", "#134E4A", "#14532D",
+            "#713F12", "#7C2D12", "#831843", "#3B0764"
         ];
 
         let selectedIndex = 2; // Default selected slot (#22ACEC)
         let isGradientMode = false;
         let blendSpace = 'RGB'; // 'RGB' or 'HSL'
+        let spanMode = 'AUTO';  // 'AUTO' (Horizontal / Vertical / Diagonal / 2D Area) or 'BOX' (Always 2D Area)
 
-        // Drag & Drop State
+        // Standard HTML5 Reorder Drag State
         let dragStartIndex = null;
         let dragHoverIndex = null;
-        let activeDragIsGradient = false;
+
+        // Pointer-based Multi-Directional Gradient Drag State
+        let isPointerGradientDragging = false;
+        let pointerGradStartIdx = null;
+        let pointerGradEndIdx = null;
 
         // Global Comparison Drawer State
         let globalDrawerColors = ["#0369A1", "#22ACEC", "#B4E3F8", "#F43F5E", "#FDE047"];
@@ -582,26 +610,22 @@
         }
 
         /* =========================================================
-         * GRADIENT INTERPOLATION ENGINE
+         * GRADIENT INTERPOLATION ENGINE (1D & 2D)
          * ========================================================= */
-        function generateEqualGradient(startHex, endHex, steps, space = 'RGB') {
-            if (steps <= 1) return [startHex];
-            const result = [];
+        function interpolateTwoColors(hexA, hexB, t, space = 'RGB') {
+            if (t <= 0) return normalizeHex(hexA);
+            if (t >= 1) return normalizeHex(hexB);
 
             if (space === 'RGB') {
-                const c1 = hexToRgb(startHex);
-                const c2 = hexToRgb(endHex);
-                for (let i = 0; i < steps; i++) {
-                    const t = i / (steps - 1);
-                    const r = c1.r + (c2.r - c1.r) * t;
-                    const g = c1.g + (c2.g - c1.g) * t;
-                    const b = c1.b + (c2.b - c1.b) * t;
-                    result.push(rgbToHex(r, g, b));
-                }
+                const c1 = hexToRgb(hexA);
+                const c2 = hexToRgb(hexB);
+                const r = c1.r + (c2.r - c1.r) * t;
+                const g = c1.g + (c2.g - c1.g) * t;
+                const b = c1.b + (c2.b - c1.b) * t;
+                return rgbToHex(r, g, b);
             } else {
-                // HSL Shortest-Arc Hue Interpolation
-                const rgb1 = hexToRgb(startHex);
-                const rgb2 = hexToRgb(endHex);
+                const rgb1 = hexToRgb(hexA);
+                const rgb2 = hexToRgb(hexB);
                 const h1 = rgbToHsl(rgb1.r, rgb1.g, rgb1.b);
                 const h2 = rgbToHsl(rgb2.r, rgb2.g, rgb2.b);
 
@@ -609,16 +633,117 @@
                 if (deltaH > 180) deltaH -= 360;
                 if (deltaH < -180) deltaH += 360;
 
-                for (let i = 0; i < steps; i++) {
-                    const t = i / (steps - 1);
-                    const h = (h1.h + deltaH * t + 360) % 360;
-                    const s = h1.s + (h2.s - h1.s) * t;
-                    const l = h1.l + (h2.l - h1.l) * t;
-                    const rgb = hslToRgb(h, s, l);
-                    result.push(rgbToHex(rgb.r, rgb.g, rgb.b));
-                }
+                const h = (h1.h + deltaH * t + 360) % 360;
+                const s = h1.s + (h2.s - h1.s) * t;
+                const l = h1.l + (h2.l - h1.l) * t;
+                const rgb = hslToRgb(h, s, l);
+                return rgbToHex(rgb.r, rgb.g, rgb.b);
+            }
+        }
+
+        function generateEqualGradient(startHex, endHex, steps, space = 'RGB') {
+            if (steps <= 1) return [startHex];
+            const result = [];
+            for (let i = 0; i < steps; i++) {
+                const t = i / (steps - 1);
+                result.push(interpolateTwoColors(startHex, endHex, t, space));
             }
             return result;
+        }
+
+        /**
+         * Computes the ordered list of target cells and interpolated colors
+         * between startIdx and endIdx across Horizontal, Vertical, Diagonal, or 2D Area spans.
+         */
+        function computeMultiDirectionalGradient(startIdx, endIdx) {
+            const r1 = Math.floor(startIdx / 8);
+            const c1 = startIdx % 8;
+            const r2 = Math.floor(endIdx / 8);
+            const c2 = endIdx % 8;
+
+            const startColor = plannerColors[startIdx];
+            const endColor = plannerColors[endIdx];
+
+            const rowDiff = r2 - r1;
+            const colDiff = c2 - c1;
+            const absRowDiff = Math.abs(rowDiff);
+            const absColDiff = Math.abs(colDiff);
+
+            // 1. Strictly Horizontal (Same Row)
+            if (r1 === r2 && c1 !== c2) {
+                const steps = absColDiff + 1;
+                const stepDir = colDiff > 0 ? 1 : -1;
+                const colors = generateEqualGradient(startColor, endColor, steps, blendSpace);
+                const cells = [];
+                for (let i = 0; i < steps; i++) {
+                    const col = c1 + i * stepDir;
+                    cells.push({
+                        idx: r1 * 8 + col,
+                        hex: colors[i],
+                        label: `Row ${i + 1}/${steps}`
+                    });
+                }
+                return { type: 'Horizontal', cells };
+            }
+
+            // 2. Strictly Vertical (Same Column)
+            if (c1 === c2 && r1 !== r2) {
+                const steps = absRowDiff + 1;
+                const stepDir = rowDiff > 0 ? 1 : -1;
+                const colors = generateEqualGradient(startColor, endColor, steps, blendSpace);
+                const cells = [];
+                for (let i = 0; i < steps; i++) {
+                    const row = r1 + i * stepDir;
+                    cells.push({
+                        idx: row * 8 + c1,
+                        hex: colors[i],
+                        label: `Col ${i + 1}/${steps}`
+                    });
+                }
+                return { type: 'Vertical', cells };
+            }
+
+            // 3. Exact 45-degree Diagonal Line (when spanMode === 'AUTO' and absRowDiff === absColDiff)
+            if (spanMode === 'AUTO' && absRowDiff === absColDiff && absRowDiff > 0) {
+                const steps = absRowDiff + 1;
+                const rStep = rowDiff > 0 ? 1 : -1;
+                const cStep = colDiff > 0 ? 1 : -1;
+                const colors = generateEqualGradient(startColor, endColor, steps, blendSpace);
+                const cells = [];
+                for (let i = 0; i < steps; i++) {
+                    const row = r1 + i * rStep;
+                    const col = c1 + i * cStep;
+                    cells.push({
+                        idx: row * 8 + col,
+                        hex: colors[i],
+                        label: `Diag ${i + 1}/${steps}`
+                    });
+                }
+                return { type: 'Diagonal', cells };
+            }
+
+            // 4. 2D Rectangular Area Gradient (Directional projection from start corner to end corner)
+            const minR = Math.min(r1, r2);
+            const maxR = Math.max(r1, r2);
+            const minC = Math.min(c1, c2);
+            const maxC = Math.max(c1, c2);
+            const cells = [];
+
+            const normDenom = (absRowDiff + absColDiff) || 1;
+            for (let r = minR; r <= maxR; r++) {
+                for (let c = minC; c <= maxC; c++) {
+                    const dr = Math.abs(r - r1);
+                    const dc = Math.abs(c - c1);
+                    const t = (dr + dc) / normDenom;
+                    const hex = interpolateTwoColors(startColor, endColor, t, blendSpace);
+                    cells.push({
+                        idx: r * 8 + c,
+                        hex,
+                        label: `2D ${Math.round(t * 100)}%`
+                    });
+                }
+            }
+            return { type: '2D Area', cells };
         }
 
         /* =========================================================
@@ -684,8 +809,8 @@
                     const card = document.createElement('div');
                     card.id = `planner-card-${idx}`;
                     card.dataset.index = idx;
-                    card.setAttribute('draggable', 'true');
-                    card.className = `planner-card bg-white border-2 ${isSelected ? 'selected-card' : 'border-slate-200'} rounded-2xl overflow-hidden flex flex-col cursor-pointer relative group`;
+                    card.setAttribute('draggable', isGradientMode ? 'false' : 'true');
+                    card.className = `planner-card bg-white border-2 ${isSelected ? 'selected-card' : 'border-slate-200'} rounded-2xl overflow-hidden flex flex-col ${isGradientMode ? 'cursor-crosshair' : 'cursor-pointer'} relative group`;
 
                     // Click to select in Editor
                     card.onclick = (e) => {
@@ -693,7 +818,16 @@
                         selectPlannerSlot(idx);
                     };
 
-                    // Drag & Drop Listeners (Both Reorder & Drag-to-Gradient)
+                    // PointerDown intercepts Gradient Drag Mode OR Shift+Drag for rock-solid vertical/horizontal/2D dragging
+                    card.addEventListener('pointerdown', (e) => {
+                        if (e.target.tagName === 'INPUT' || e.target.closest('button')) return;
+                        if (isGradientMode || e.shiftKey || e.altKey) {
+                            e.preventDefault();
+                            startPointerGradientDrag(idx);
+                        }
+                    });
+
+                    // Standard HTML5 Drag & Drop Listeners (for Reordering swatches when Gradient Mode is OFF)
                     card.addEventListener('dragstart', handleCardDragStart);
                     card.addEventListener('dragenter', handleCardDragEnter);
                     card.addEventListener('dragover', handleCardDragOver);
@@ -703,10 +837,10 @@
 
                     card.innerHTML = `
                         <!-- Swatch Color Area -->
-                        <div class="h-24 w-full relative flex flex-col justify-between p-2.5 transition-colors" style="background-color: ${hex};">
+                        <div class="swatch-color-box h-24 w-full relative flex flex-col justify-between p-2.5 transition-colors" style="background-color: ${hex};">
                             <div class="flex items-center justify-between">
                                 <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/15 backdrop-blur-2xs" style="color: ${contrastText};">
-                                    #${idx + 1}
+                                    R${rowIdx + 1}:C${colOffset + 1}
                                 </span>
                                 <span class="text-[10px] font-mono font-semibold opacity-90" style="color: ${contrastText};" title="Perceived Luminance">
                                     L:${pv}%
@@ -731,7 +865,7 @@
                                     onchange="updateSlotFromInlineHex(${idx}, this.value)"
                                     onkeydown="if(event.key==='Enter'){this.blur();}"
                                     class="w-full font-mono text-xs font-bold text-slate-800 uppercase bg-transparent focus:outline-none">
-                                <i class="fa-solid fa-grip-vertical text-[10px] text-slate-300 group-hover:text-slate-400 cursor-grab" title="Drag to reorder or create gradient"></i>
+                                <i class="fa-solid ${isGradientMode ? 'fa-wand-magic-sparkles text-purple-400' : 'fa-grip-vertical text-slate-300 group-hover:text-slate-400'} text-[10px]" title="${isGradientMode ? 'Drag across rows or columns for gradient' : 'Drag to reorder'}"></i>
                             </div>
 
                             <div class="text-[10px] font-mono text-slate-500 leading-tight space-y-0.5">
@@ -750,50 +884,152 @@
         }
 
         /* =========================================================
-         * DRAG & DROP: REORDER OR "DRAG TO MAKE GRADIENT"
+         * POINTER-BASED MULTI-DIRECTIONAL GRADIENT DRAG HANDLERS
+         * ========================================================= */
+        function startPointerGradientDrag(startIdx) {
+            isPointerGradientDragging = true;
+            pointerGradStartIdx = startIdx;
+            pointerGradEndIdx = startIdx;
+            updatePointerGradientPreview();
+        }
+
+        window.addEventListener('pointermove', (e) => {
+            if (!isPointerGradientDragging || pointerGradStartIdx === null) return;
+            const el = document.elementFromPoint(e.clientX, e.clientY);
+            const card = el ? el.closest('.planner-card') : null;
+            if (card && card.dataset.index !== undefined) {
+                const hoverIdx = parseInt(card.dataset.index);
+                if (!isNaN(hoverIdx) && hoverIdx !== pointerGradEndIdx) {
+                    pointerGradEndIdx = hoverIdx;
+                    updatePointerGradientPreview();
+                }
+            }
+        });
+
+        window.addEventListener('pointerup', () => {
+            if (!isPointerGradientDragging) return;
+            const sIdx = pointerGradStartIdx;
+            const eIdx = pointerGradEndIdx;
+
+            clearPointerGradientPreview();
+            isPointerGradientDragging = false;
+            pointerGradStartIdx = null;
+            pointerGradEndIdx = null;
+
+            if (sIdx !== null && eIdx !== null && sIdx !== eIdx) {
+                applyMultiDirectionalGradient(sIdx, eIdx);
+            }
+        });
+
+        function clearPointerGradientPreview() {
+            document.querySelectorAll('.planner-card').forEach(card => {
+                card.classList.remove('grad-anchor', 'grad-span');
+                const badge = card.querySelector('.grad-preview-badge');
+                if (badge) badge.remove();
+            });
+        }
+
+        function updatePointerGradientPreview() {
+            clearPointerGradientPreview();
+            if (pointerGradStartIdx === null || pointerGradEndIdx === null) return;
+
+            const plan = computeMultiDirectionalGradient(pointerGradStartIdx, pointerGradEndIdx);
+            const cellMap = new Map(plan.cells.map(c => [c.idx, c]));
+
+            document.querySelectorAll('.planner-card').forEach(card => {
+                const idx = parseInt(card.dataset.index);
+                if (!cellMap.has(idx)) return;
+
+                const cellData = cellMap.get(idx);
+                if (idx === pointerGradStartIdx || idx === pointerGradEndIdx) {
+                    card.classList.add('grad-anchor');
+                } else {
+                    card.classList.add('grad-span');
+                }
+
+                const swatchBox = card.querySelector('.swatch-color-box');
+                if (swatchBox && pointerGradStartIdx !== pointerGradEndIdx) {
+                    const badge = document.createElement('div');
+                    badge.className = 'grad-preview-badge';
+                    badge.innerText = idx === pointerGradStartIdx
+                        ? `START (${plan.type})`
+                        : idx === pointerGradEndIdx
+                            ? `END (${plan.cells.length} steps)`
+                            : cellData.label;
+                    swatchBox.appendChild(badge);
+                }
+            });
+        }
+
+        function applyMultiDirectionalGradient(startIdx, endIdx) {
+            const plan = computeMultiDirectionalGradient(startIdx, endIdx);
+            plan.cells.forEach(cell => {
+                plannerColors[cell.idx] = cell.hex;
+            });
+
+            selectedIndex = endIdx;
+            renderPlannerGrid();
+            syncEditorFromSelected();
+
+            const r1 = Math.floor(startIdx / 8) + 1;
+            const c1 = (startIdx % 8) + 1;
+            const r2 = Math.floor(endIdx / 8) + 1;
+            const c2 = (endIdx % 8) + 1;
+            showToast(`Created ${plan.type} ${blendSpace} gradient (R${r1}:C${c1} → R${r2}:C${c2}, ${plan.cells.length} cells)`);
+        }
+
+        function gradientAcrossRow(rowIdx) {
+            const startIdx = rowIdx * 8;
+            const endIdx = startIdx + 7;
+            applyMultiDirectionalGradient(startIdx, endIdx);
+        }
+
+        function gradientDownColumn(colIdx) {
+            const totalRows = Math.ceil(plannerColors.length / 8);
+            if (totalRows <= 1) {
+                showToast("Add at least 2 rows to blend vertically down a column!");
+                return;
+            }
+            const startIdx = colIdx;
+            const endIdx = (totalRows - 1) * 8 + colIdx;
+            applyMultiDirectionalGradient(startIdx, endIdx);
+        }
+
+        /* =========================================================
+         * STANDARD HTML5 DRAG & DROP: REORDER SWATCHES
          * ========================================================= */
         function handleCardDragStart(e) {
+            if (isGradientMode || e.shiftKey || e.altKey) {
+                e.preventDefault();
+                return;
+            }
             const idx = parseInt(this.dataset.index);
             if (isNaN(idx)) return;
 
             dragStartIndex = idx;
             dragHoverIndex = idx;
-            // Activate gradient mode if toggle button is ON OR user holds Shift/Alt
-            activeDragIsGradient = isGradientMode || e.shiftKey || e.altKey;
-
-            e.dataTransfer.effectAllowed = activeDragIsGradient ? 'copy' : 'move';
+            e.dataTransfer.effectAllowed = 'move';
             e.dataTransfer.setData('text/plain', idx.toString());
-
-            if (activeDragIsGradient) {
-                this.classList.add('grad-anchor');
-            } else {
-                this.classList.add('dragging-source');
-            }
+            this.classList.add('dragging-source');
         }
 
         function handleCardDragEnter(e) {
             e.preventDefault();
             const targetIdx = parseInt(this.dataset.index);
             if (isNaN(targetIdx) || dragStartIndex === null) return;
-
             dragHoverIndex = targetIdx;
-
-            if (activeDragIsGradient) {
-                highlightGradientSpan(dragStartIndex, targetIdx);
-            } else if (targetIdx !== dragStartIndex) {
+            if (targetIdx !== dragStartIndex) {
                 this.classList.add('drag-target-swap');
             }
         }
 
         function handleCardDragOver(e) {
             e.preventDefault();
-            e.dataTransfer.dropEffect = activeDragIsGradient ? 'copy' : 'move';
+            e.dataTransfer.dropEffect = 'move';
         }
 
-        function handleCardDragLeave(e) {
-            if (!activeDragIsGradient) {
-                this.classList.remove('drag-target-swap');
-            }
+        function handleCardDragLeave() {
+            this.classList.remove('drag-target-swap');
         }
 
         function handleCardDrop(e) {
@@ -801,72 +1037,23 @@
             const targetIdx = parseInt(this.dataset.index);
             if (dragStartIndex === null || isNaN(targetIdx)) return;
 
-            if (activeDragIsGradient) {
-                if (dragStartIndex !== targetIdx) {
-                    applyGradientBetweenSlots(dragStartIndex, targetIdx);
-                }
-            } else {
-                if (dragStartIndex !== targetIdx) {
-                    // Swap / Reorder colors
-                    const temp = plannerColors[dragStartIndex];
-                    plannerColors[dragStartIndex] = plannerColors[targetIdx];
-                    plannerColors[targetIdx] = temp;
-                    selectedIndex = targetIdx;
-                    renderPlannerGrid();
-                    syncEditorFromSelected();
-                    showToast(`Swapped Slot #${dragStartIndex + 1} and Slot #${targetIdx + 1}`);
-                }
+            if (dragStartIndex !== targetIdx) {
+                const temp = plannerColors[dragStartIndex];
+                plannerColors[dragStartIndex] = plannerColors[targetIdx];
+                plannerColors[targetIdx] = temp;
+                selectedIndex = targetIdx;
+                renderPlannerGrid();
+                syncEditorFromSelected();
+                showToast(`Swapped Slot #${dragStartIndex + 1} and Slot #${targetIdx + 1}`);
             }
         }
 
         function handleCardDragEnd() {
             document.querySelectorAll('.planner-card').forEach(card => {
-                card.classList.remove('dragging-source', 'drag-target-swap', 'grad-anchor', 'grad-span');
+                card.classList.remove('dragging-source', 'drag-target-swap');
             });
             dragStartIndex = null;
             dragHoverIndex = null;
-            activeDragIsGradient = false;
-        }
-
-        function highlightGradientSpan(startIdx, endIdx) {
-            const minIdx = Math.min(startIdx, endIdx);
-            const maxIdx = Math.max(startIdx, endIdx);
-
-            document.querySelectorAll('.planner-card').forEach(card => {
-                const idx = parseInt(card.dataset.index);
-                card.classList.remove('grad-anchor', 'grad-span');
-                if (idx === startIdx || idx === endIdx) {
-                    card.classList.add('grad-anchor');
-                } else if (idx > minIdx && idx < maxIdx) {
-                    card.classList.add('grad-span');
-                }
-            });
-        }
-
-        function applyGradientBetweenSlots(startIdx, endIdx) {
-            const minIdx = Math.min(startIdx, endIdx);
-            const maxIdx = Math.max(startIdx, endIdx);
-            const steps = (maxIdx - minIdx) + 1;
-
-            const startColor = plannerColors[minIdx];
-            const endColor = plannerColors[maxIdx];
-
-            const gradientSteps = generateEqualGradient(startColor, endColor, steps, blendSpace);
-
-            for (let i = 0; i < steps; i++) {
-                plannerColors[minIdx + i] = gradientSteps[i];
-            }
-
-            selectedIndex = endIdx;
-            renderPlannerGrid();
-            syncEditorFromSelected();
-            showToast(`Created ${steps}-step ${blendSpace} gradient (#${minIdx + 1} → #${maxIdx + 1})`);
-        }
-
-        function gradientAcrossRow(rowIdx) {
-            const startIdx = rowIdx * 8;
-            const endIdx = startIdx + 7;
-            applyGradientBetweenSlots(startIdx, endIdx);
         }
 
         /* =========================================================
@@ -1044,16 +1231,17 @@
 
             if (isGradientMode) {
                 btn.className = 'w-full py-2.5 px-4 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white border-2 border-purple-700 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2';
-                text.innerText = 'Gradient Drag Mode ACTIVE (Drag A → B)';
+                text.innerText = 'Gradient Drag Mode ACTIVE (Row / Col / 2D)';
                 pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-300';
                 pill.innerText = 'Gradient Mode ON';
-                showToast("Drag from one color card to another to build an equal gradient!");
+                showToast("Drag horizontally, vertically, or diagonally between any two cards!");
             } else {
                 btn.className = 'w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-[#B4E3F8]/40 text-[#0369a1] border-2 border-[#22ACEC] font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2';
                 text.innerText = 'Enable "Drag to Make Gradient" Mode';
                 pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#0369a1] border border-[#22ACEC]';
                 pill.innerText = 'Reorder Mode';
             }
+            renderPlannerGrid();
         }
 
         function setBlendSpace(space) {
@@ -1062,11 +1250,25 @@
             const hslBtn = document.getElementById('blend-hsl-btn');
 
             if (space === 'RGB') {
-                rgbBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all';
-                hslBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-500 hover:text-slate-800 transition-all';
+                rgbBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all';
+                hslBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-500 hover:text-slate-800 transition-all';
             } else {
-                hslBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all';
-                rgbBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-500 hover:text-slate-800 transition-all';
+                hslBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all';
+                rgbBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-500 hover:text-slate-800 transition-all';
+            }
+        }
+
+        function setSpanMode(mode) {
+            spanMode = mode;
+            const autoBtn = document.getElementById('span-auto-btn');
+            const boxBtn = document.getElementById('span-box-btn');
+
+            if (mode === 'AUTO') {
+                autoBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all';
+                boxBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-500 hover:text-slate-800 transition-all';
+            } else {
+                boxBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all';
+                autoBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-500 hover:text-slate-800 transition-all';
             }
         }
 
