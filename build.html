@@ -1,1 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palette Vault — 8-Column Palette Planner</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --pastel-blue: #B4E3F8;
+            --pastel-blue-light: #E6F4FA;
+            --accent-blue: #22ACEC;
+            --deep-blue: #0369a1;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: #0f172a;
+            padding-bottom: 130px; /* Space for fixed global palette drawer */
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #0284c7;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #0369a1;
+        }
+
+        /* Swatch Card States */
+        .planner-card {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            user-select: none;
+        }
+        .planner-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -4px rgba(2, 132, 199, 0.12);
+        }
+        .planner-card.selected-card {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(34, 172, 236, 0.35);
+        }
+        .planner-card.dragging-source {
+            opacity: 0.45;
+            transform: scale(0.96);
+        }
+        .planner-card.drag-target-swap {
+            border-color: #0284c7;
+            border-style: dashed;
+            background-color: #f0f9ff;
+            transform: scale(1.03);
+        }
+
+        /* Gradient Drag Highlighting */
+        .planner-card.grad-anchor {
+            border-color: #8b5cf6 !important;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.45) !important;
+            transform: scale(1.03);
+            z-index: 10;
+        }
+        .planner-card.grad-span {
+            border-color: #a78bfa !important;
+            box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.35) !important;
+            background-color: #faf5ff;
+        }
+
+        /* Global Drawer Slots */
+        .drawer-slot {
+            transition: all 0.15s ease;
+        }
+        .drawer-slot.dragging {
+            opacity: 0.4;
+            transform: scale(0.92);
+        }
+        .drawer-slot.drag-over {
+            border-color: #0284c7;
+            transform: scale(1.08);
+        }
+
+        /* Navigation Dropdown */
+        .nav-dropdown-content {
+            display: none;
+        }
+        .nav-dropdown-container.open .nav-dropdown-content {
+            display: block;
+        }
+
+        /* Custom Scrollbar for Global Drawer */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- TOP NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                
+                <!-- Left: Navigation & Branding -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Rockie Navigation Dropdown -->
+                    <div id="nav-dropdown-container" class="nav-dropdown-container relative">
+                        <button onclick="toggleNavDropdown(event)" class="px-3 py-2 rounded-xl bg-[#B4E3F8]/60 hover:bg-[#B4E3F8] text-[#0369a1] border border-[#22ACEC] font-semibold text-xs flex items-center gap-2 transition-colors shadow-sm">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Rockie Navigation</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div class="nav-dropdown-content absolute left-0 mt-2 w-52 bg-white border border-[#22ACEC] rounded-2xl shadow-xl py-1.5 z-50 overflow-hidden">
+                            <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
+                                <span>🪨</span> rockie home
+                            </a>
+                            <a href="colours1.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
+                                <span>📏</span> line rockies
+                            </a>
+                            <a href="colours2.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
+                                <span>🍀</span> square rockies
+                            </a>
+                            <a href="colours3.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
+                                <span>🍁</span> circle rockies
+                            </a>
+                            <a href="colours4.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
+                                <span>🌼</span> cube rockies
+                            </a>
+                            <a href="colours5.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
+                                <span>🌸</span> collected rockies
+                            </a>
+                            <div class="border-t border-slate-100 my-1"></div>
+                            <div class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-bold bg-[#B4E3F8]/40 text-[#0369a1]">
+                                <span>🎨</span> 8-column planner (Active)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hidden sm:block h-6 w-px bg-slate-200"></div>
+
+                    <!-- App Logo & Title -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#B4E3F8] flex items-center justify-center text-[#0369a1] border border-[#22ACEC] shadow-inner font-bold text-lg">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
+                                8-Column Palette Planner
+                                <span class="hidden md:inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-[#B4E3F8] text-[#0369a1] font-semibold border border-[#22ACEC]">Studio Grid</span>
+                            </h1>
+                            <p class="text-xs text-slate-500 hidden sm:block">HEX / RGB / HSL Precision Editor &amp; Drag-to-Gradient Builder</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Quick Grid & Export Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="addPlannerRow()" class="px-3.5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Row (+8)</span>
+                    </button>
+
+                    <button onclick="importFromGlobalDrawer()" class="px-3 py-2 rounded-xl bg-white hover:bg-[#E6F4FA] text-[#0369a1] border border-[#22ACEC] font-semibold text-xs shadow-sm transition-all flex items-center gap-1.5" title="Load colors from bottom drawer into planner">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span class="hidden sm:inline">Import Drawer</span>
+                    </button>
+
+                    <button onclick="exportPlannerPNG()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs shadow-sm transition-all flex items-center gap-1.5" title="Download high-resolution PNG card of your planner">
+                        <i class="fa-solid fa-image text-[#0284c7]"></i>
+                        <span class="hidden sm:inline">Export PNG</span>
+                    </button>
+
+                    <button onclick="resetPlannerDefault()" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 hover:border-red-200 font-semibold text-xs transition-colors flex items-center gap-1.5" title="Reset grid to 1 default row">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span class="hidden md:inline">Reset</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full space-y-6">
+
+        <!-- TOP WORKSPACE: COLOR INSPECTOR / EDITOR + DRAG-TO-GRADIENT TOOLBAR -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            
+            <!-- 1. INDIVIDUAL COLOR EDITOR (HEX, RGB, HSL) -->
+            <div class="xl:col-span-8 bg-white border border-slate-200 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-[#B4E3F8] text-[#0369a1] border border-[#22ACEC] flex items-center justify-center text-xs font-bold">
+                            <i class="fa-solid fa-sliders"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-bold text-slate-900">Selected Swatch Editor</h2>
+                            <p class="text-[11px] text-slate-500">Editing <span id="editor-slot-label" class="font-mono font-bold text-[#0369a1]">Row 1, Col 1 (Slot #1)</span> — Live synced across HEX, RGB &amp; HSL</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Swatch Utilities -->
+                    <div class="flex items-center gap-2">
+                        <span id="editor-pv-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold">
+                            Luminance: 50%
+                        </span>
+                        <button onclick="sendSelectedToDrawer()" class="px-2.5 py-1.5 rounded-xl bg-[#E6F4FA] hover:bg-[#B4E3F8] text-[#0369a1] border border-[#22ACEC] text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-down"></i>
+                            <span>Add to Drawer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Editor Controls Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                    
+                    <!-- Preview Box & HEX Input (3 cols) -->
+                    <div class="md:col-span-3 flex flex-col items-center justify-center bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 space-y-3">
+                        <div class="relative w-full h-20 rounded-xl border border-black/15 shadow-inner overflow-hidden group cursor-pointer" id="editor-preview-box" style="background-color: #22ACEC;" onclick="document.getElementById('editor-native-picker').click()">
+                            <input type="color" id="editor-native-picker" value="#22ACEC" oninput="onEditorPickerChange(this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer">
+                            <span id="editor-preview-overlay" class="absolute inset-0 flex items-center justify-center font-mono text-xs font-bold tracking-wider pointer-events-none">
+                                #22ACEC
+                            </span>
+                        </div>
+                        
+                        <div class="w-full">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">HEX Code</label>
+                            <div class="flex items-center bg-white border border-slate-300 focus-within:border-[#0284c7] focus-within:ring-2 focus-within:ring-[#B4E3F8] rounded-xl px-2.5 py-1.5 transition-all">
+                                <span class="font-mono text-xs font-bold text-slate-400 mr-1">#</span>
+                                <input type="text" id="editor-hex-input" value="22ACEC" maxlength="7" oninput="onEditorHexInput(this.value)" onblur="normalizeEditorHex()" class="w-full font-mono text-xs font-bold text-slate-800 uppercase focus:outline-none">
+                                <button onclick="copyEditorHex()" class="text-slate-400 hover:text-[#0284c7] ml-1" title="Copy HEX">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RGB Sliders & Inputs (4.5 cols -> 4 cols) -->
+                    <div class="md:col-span-4 bg-slate-50/70 border border-slate-200/70 rounded-2xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-slate-700 tracking-wide">RGB Channels</span>
+                            <span id="editor-rgb-string" class="font-mono text-[10px] text-slate-500">rgb(34, 172, 236)</span>
+                        </div>
+
+                        <!-- Red -->
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 font-mono text-xs font-bold text-rose-600">R</span>
+                            <input type="range" id="slider-r" min="0" max="255" value="34" oninput="onEditorRgbChange('slider')" class="flex-1">
+                            <input type="number" id="num-r" min="0" max="255" value="34" oninput="onEditorRgbChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 focus:outline-none focus:border-[#0284c7]">
+                        </div>
+
+                        <!-- Green -->
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 font-mono text-xs font-bold text-emerald-600">G</span>
+                            <input type="range" id="slider-g" min="0" max="255" value="172" oninput="onEditorRgbChange('slider')" class="flex-1">
+                            <input type="number" id="num-g" min="0" max="255" value="172" oninput="onEditorRgbChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 focus:outline-none focus:border-[#0284c7]">
+                        </div>
+
+                        <!-- Blue -->
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 font-mono text-xs font-bold text-sky-600">B</span>
+                            <input type="range" id="slider-b" min="0" max="255" value="236" oninput="onEditorRgbChange('slider')" class="flex-1">
+                            <input type="number" id="num-b" min="0" max="255" value="236" oninput="onEditorRgbChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 focus:outline-none focus:border-[#0284c7]">
+                        </div>
+                    </div>
+
+                    <!-- HSL Sliders & Inputs (5 cols) -->
+                    <div class="md:col-span-5 bg-slate-50/70 border border-slate-200/70 rounded-2xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-slate-700 tracking-wide">HSL Channels</span>
+                            <span id="editor-hsl-string" class="font-mono text-[10px] text-slate-500">hsl(199°, 84%, 53%)</span>
+                        </div>
+
+                        <!-- Hue -->
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 font-mono text-xs font-bold text-indigo-600" title="Hue (0-360°)">H</span>
+                            <input type="range" id="slider-h" min="0" max="360" value="199" oninput="onEditorHslChange('slider')" class="flex-1" style="background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);">
+                            <div class="relative flex items-center">
+                                <input type="number" id="num-h" min="0" max="360" value="199" oninput="onEditorHslChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 pr-2 focus:outline-none focus:border-[#0284c7]">
+                                <span class="text-[9px] text-slate-400 font-mono -ml-2.5 pointer-events-none">°</span>
+                            </div>
+                        </div>
+
+                        <!-- Saturation -->
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 font-mono text-xs font-bold text-amber-600" title="Saturation (0-100%)">S</span>
+                            <input type="range" id="slider-s" min="0" max="100" value="84" oninput="onEditorHslChange('slider')" class="flex-1">
+                            <div class="relative flex items-center">
+                                <input type="number" id="num-s" min="0" max="100" value="84" oninput="onEditorHslChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 pr-2 focus:outline-none focus:border-[#0284c7]">
+                                <span class="text-[9px] text-slate-400 font-mono -ml-2.5 pointer-events-none">%</span>
+                            </div>
+                        </div>
+
+                        <!-- Lightness -->
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 font-mono text-xs font-bold text-slate-600" title="Lightness (0-100%)">L</span>
+                            <input type="range" id="slider-l" min="0" max="100" value="53" oninput="onEditorHslChange('slider')" class="flex-1">
+                            <div class="relative flex items-center">
+                                <input type="number" id="num-l" min="0" max="100" value="53" oninput="onEditorHslChange('num')" class="w-14 font-mono text-xs font-bold text-center bg-white border border-slate-300 rounded-lg py-1 pr-2 focus:outline-none focus:border-[#0284c7]">
+                                <span class="text-[9px] text-slate-400 font-mono -ml-2.5 pointer-events-none">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 2. "DRAG TO MAKE GRADIENT" & INTERACTION MODE CARD -->
+            <div class="xl:col-span-4 bg-gradient-to-br from-[#E6F4FA] to-white border border-[#22ACEC] rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#22ACEC]/30">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-[#B4E3F8] text-[#0369a1] border border-[#22ACEC] flex items-center justify-center text-xs font-bold">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </span>
+                            <h2 class="text-sm font-bold text-slate-900">Drag-to-Gradient Tool</h2>
+                        </div>
+                        <span id="mode-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#0369a1] border border-[#22ACEC]">
+                            Reorder Mode
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        Toggle <strong>Gradient Drag Mode</strong> below (or hold <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-300 rounded shadow-2xs">Shift</kbd> while dragging) and drag from one color swatch to another to automatically generate an <strong>equal-stepped gradient</strong> across every cell in between!
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Main Mode Toggle Button -->
+                    <button id="btn-toggle-gradient-mode" onclick="toggleGradientMode()" class="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-[#B4E3F8]/40 text-[#0369a1] border-2 border-[#22ACEC] font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2">
+                        <i id="icon-gradient-mode" class="fa-solid fa-fill-drip"></i>
+                        <span id="text-gradient-mode">Enable "Drag to Make Gradient" Mode</span>
+                    </button>
+
+                    <!-- Interpolation Space Selector -->
+                    <div class="flex items-center justify-between bg-white/80 border border-slate-200 rounded-xl px-3 py-2">
+                        <span class="text-[11px] font-semibold text-slate-600">Gradient Blend Space:</span>
+                        <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg">
+                            <button id="blend-rgb-btn" onclick="setBlendSpace('RGB')" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all">
+                                Linear RGB
+                            </button>
+                            <button id="blend-hsl-btn" onclick="setBlendSpace('HSL')" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-500 hover:text-slate-800 transition-all">
+                                Smooth HSL
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 8-COLUMN PALETTE PLANNER GRID SECTION -->
+        <section class="space-y-4">
+            <!-- Section Subheader -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider">Planner Rows</h3>
+                    <span id="grid-stats-badge" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#B4E3F8]/60 text-[#0369a1] border border-[#22ACEC]/50">
+                        2 Rows • 16 Swatches
+                    </span>
+                </div>
+                <div class="text-xs text-slate-500 flex items-center gap-3">
+                    <span><i class="fa-solid fa-grip-vertical text-slate-400 mr-1"></i>Drag cards to reorder</span>
+                    <span class="hidden sm:inline">•</span>
+                    <span class="hidden sm:inline"><i class="fa-solid fa-wand-magic-sparkles text-purple-500 mr-1"></i>Shift+Drag for instant gradient</span>
+                </div>
+            </div>
+
+            <!-- Rows Container -->
+            <div id="planner-rows-container" class="space-y-5">
+                <!-- Rows dynamically rendered by JS -->
+            </div>
+
+            <!-- Bottom Add Row CTA -->
+            <div class="pt-2 flex justify-center">
+                <button onclick="addPlannerRow()" class="px-6 py-3 rounded-2xl bg-[#B4E3F8]/50 hover:bg-[#B4E3F8] text-[#0369a1] border-2 border-dashed border-[#22ACEC] font-bold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-2xs">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>Add Another 8-Column Row</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FIXED GLOBAL COMPARISON PALETTE DRAWER (BOTTOM) -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-6px_20px_rgba(0,0,0,0.06)] px-4 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+            
+            <!-- Left Controls -->
+            <div class="flex items-center justify-between md:justify-start space-x-3 shrink-0">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-[#B4E3F8] flex items-center justify-center text-[#0369a1] border border-[#22ACEC] shadow-sm">
+                        <i class="fa-solid fa-swatchbook text-sm"></i>
+                    </div>
+                    <div>
+                        <span id="drawer-counter" class="font-bold text-slate-900 text-xs sm:text-sm block leading-tight">Global Comparison Palette (0)</span>
+                        <span class="text-[10px] text-slate-400 hidden sm:block">Unlimited slots • Click to copy • Drag to sort</span>
+                    </div>
+                </div>
+                <button onclick="clearGlobalDrawer()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 hover:border-red-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-2xs">
+                    <i class="fa-solid fa-trash-can text-[11px]"></i>
+                    <span>Clear</span>
+                </button>
+            </div>
+
+            <!-- Middle: Unlimited Scrollable Swatch Strip -->
+            <div id="global-drawer-slots" class="flex items-center gap-2 overflow-x-auto py-1 px-1 flex-1 custom-scrollbar min-h-[46px]">
+                <!-- Swatches injected via JS -->
+            </div>
+
+            <!-- Right: Copy All HEX Action -->
+            <div class="flex items-center justify-end gap-2 shrink-0">
+                <button onclick="copyAllDrawerHex()" class="px-3.5 py-2 bg-[#B4E3F8] hover:bg-[#93d5f5] text-[#0369a1] border border-[#22ACEC] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy All HEX</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-20 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-200">
+        <i class="fa-solid fa-circle-check text-[#22ACEC]"></i>
+        <span id="toast-text">Copied to clipboard!</span>
+    </div>
+
+    <!-- HIDDEN CANVAS FOR PNG EXPORT -->
+    <canvas id="export-canvas" class="hidden"></canvas>
+
+    <script>
+        /* =========================================================
+         * APPLICATION STATE
+         * ========================================================= */
+        // Flat array of hex strings; every 8 items form 1 row
+        let plannerColors = [
+            // Row 1: Vibrant Ocean-to-Sunset Spectrum
+            "#0369A1", "#0284C7", "#22ACEC", "#7DD3FC",
+            "#FDE047", "#FB923C", "#F43F5E", "#BE123C",
+            // Row 2: Pastel & Earth Harmonies
+            "#B4E3F8", "#A7F3D0", "#FDE68A", "#FECDD3",
+            "#DDD6FE", "#C7D2FE", "#CBD5E1", "#334155"
+        ];
+
+        let selectedIndex = 2; // Default selected slot (#22ACEC)
+        let isGradientMode = false;
+        let blendSpace = 'RGB'; // 'RGB' or 'HSL'
+
+        // Drag & Drop State
+        let dragStartIndex = null;
+        let dragHoverIndex = null;
+        let activeDragIsGradient = false;
+
+        // Global Comparison Drawer State
+        let globalDrawerColors = ["#0369A1", "#22ACEC", "#B4E3F8", "#F43F5E", "#FDE047"];
+        let drawerDragIndex = null;
+
+        /* =========================================================
+         * COLOR MATH UTILITIES
+         * ========================================================= */
+        function normalizeHex(hex) {
+            if (!hex) return null;
+            let clean = hex.trim().replace(/^#/, '');
+            if (clean.length === 3 && /^[0-9A-Fa-f]{3}$/.test(clean)) {
+                clean = clean.split('').map(c => c + c).join('');
+            }
+            if (/^[0-9A-Fa-f]{6}$/.test(clean)) {
+                return '#' + clean.toUpperCase();
+            }
+            return null;
+        }
+
+        function hexToRgb(hex) {
+            const valid = normalizeHex(hex) || "#000000";
+            const num = parseInt(valid.slice(1), 16);
+            return {
+                r: (num >> 16) & 255,
+                g: (num >> 8) & 255,
+                b: num & 255
+            };
+        }
+
+        function rgbToHex(r, g, b) {
+            const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+            return "#" + [clamp(r), clamp(g), clamp(b)]
+                .map(x => x.toString(16).padStart(2, '0'))
+                .join('')
+                .toUpperCase();
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h = 0, s = 0, l = (max + min) / 2;
+
+            if (max !== min) {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            return {
+                h: Math.round(h * 360),
+                s: Math.round(s * 100),
+                l: Math.round(l * 100)
+            };
+        }
+
+        function hslToRgb(h, s, l) {
+            h = ((h % 360) + 360) % 360;
+            s = Math.max(0, Math.min(100, s)) / 100;
+            l = Math.max(0, Math.min(100, l)) / 100;
+
+            const c = (1 - Math.abs(2 * l - 1)) * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = l - c / 2;
+            let rPrime = 0, gPrime = 0, bPrime = 0;
+
+            if (h >= 0 && h < 60) { rPrime = c; gPrime = x; bPrime = 0; }
+            else if (h >= 60 && h < 120) { rPrime = x; gPrime = c; bPrime = 0; }
+            else if (h >= 120 && h < 180) { rPrime = 0; gPrime = c; bPrime = x; }
+            else if (h >= 180 && h < 240) { rPrime = 0; gPrime = x; bPrime = c; }
+            else if (h >= 240 && h < 300) { rPrime = x; gPrime = 0; bPrime = c; }
+            else { rPrime = c; gPrime = 0; bPrime = x; }
+
+            return {
+                r: Math.round((rPrime + m) * 255),
+                g: Math.round((gPrime + m) * 255),
+                b: Math.round((bPrime + m) * 255)
+            };
+        }
+
+        function getPerceivedLuminance(r, g, b) {
+            return Math.round(((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255) * 100);
+        }
+
+        function getContrastTextColor(hex) {
+            const { r, g, b } = hexToRgb(hex);
+            const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+            return yiq >= 128 ? '#0f172a' : '#ffffff';
+        }
+
+        /* =========================================================
+         * GRADIENT INTERPOLATION ENGINE
+         * ========================================================= */
+        function generateEqualGradient(startHex, endHex, steps, space = 'RGB') {
+            if (steps <= 1) return [startHex];
+            const result = [];
+
+            if (space === 'RGB') {
+                const c1 = hexToRgb(startHex);
+                const c2 = hexToRgb(endHex);
+                for (let i = 0; i < steps; i++) {
+                    const t = i / (steps - 1);
+                    const r = c1.r + (c2.r - c1.r) * t;
+                    const g = c1.g + (c2.g - c1.g) * t;
+                    const b = c1.b + (c2.b - c1.b) * t;
+                    result.push(rgbToHex(r, g, b));
+                }
+            } else {
+                // HSL Shortest-Arc Hue Interpolation
+                const rgb1 = hexToRgb(startHex);
+                const rgb2 = hexToRgb(endHex);
+                const h1 = rgbToHsl(rgb1.r, rgb1.g, rgb1.b);
+                const h2 = rgbToHsl(rgb2.r, rgb2.g, rgb2.b);
+
+                let deltaH = h2.h - h1.h;
+                if (deltaH > 180) deltaH -= 360;
+                if (deltaH < -180) deltaH += 360;
+
+                for (let i = 0; i < steps; i++) {
+                    const t = i / (steps - 1);
+                    const h = (h1.h + deltaH * t + 360) % 360;
+                    const s = h1.s + (h2.s - h1.s) * t;
+                    const l = h1.l + (h2.l - h1.l) * t;
+                    const rgb = hslToRgb(h, s, l);
+                    result.push(rgbToHex(rgb.r, rgb.g, rgb.b));
+                }
+            }
+            return result;
+        }
+
+        /* =========================================================
+         * RENDER 8-COLUMN PLANNER GRID
+         * ========================================================= */
+        function renderPlannerGrid() {
+            const container = document.getElementById('planner-rows-container');
+            container.innerHTML = '';
+
+            const totalRows = Math.ceil(plannerColors.length / 8);
+            document.getElementById('grid-stats-badge').innerText = `${totalRows} ${totalRows === 1 ? 'Row' : 'Rows'} • ${plannerColors.length} Swatches`;
+
+            for (let rowIdx = 0; rowIdx < totalRows; rowIdx++) {
+                const startIdx = rowIdx * 8;
+                const rowColors = plannerColors.slice(startIdx, startIdx + 8);
+
+                const rowWrapper = document.createElement('div');
+                rowWrapper.className = 'bg-slate-50/60 border border-slate-200/80 rounded-3xl p-4 shadow-2xs space-y-3';
+
+                // Row Header Bar
+                const rowHeader = document.createElement('div');
+                rowHeader.className = 'flex flex-wrap items-center justify-between gap-2 px-1';
+                rowHeader.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 font-mono text-xs font-bold text-slate-700 shadow-2xs">
+                            Row ${rowIdx + 1}
+                        </span>
+                        <span class="text-[11px] text-slate-400 hidden sm:inline">Slots ${startIdx + 1} – ${startIdx + 8}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="gradientAcrossRow(${rowIdx})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-50 text-slate-600 hover:text-purple-700 border border-slate-200 hover:border-purple-200 text-[11px] font-semibold transition-colors flex items-center gap-1" title="Blend an equal gradient from Slot 1 to Slot 8 of this row">
+                            <i class="fa-solid fa-wand-magic-sparkles text-purple-500 text-[10px]"></i>
+                            <span>Blend Row (1→8)</span>
+                        </button>
+                        <button onclick="copyRowHex(${rowIdx})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#E6F4FA] text-slate-600 hover:text-[#0369a1] border border-slate-200 text-[11px] font-semibold transition-colors flex items-center gap-1" title="Copy all 8 HEX codes in this row">
+                            <i class="fa-regular fa-copy text-[10px]"></i>
+                            <span>Copy Row</span>
+                        </button>
+                        <button onclick="sendRowToDrawer(${rowIdx})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#E6F4FA] text-slate-600 hover:text-[#0369a1] border border-slate-200 text-[11px] font-semibold transition-colors flex items-center gap-1" title="Send all 8 colors to bottom drawer">
+                            <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                            <span class="hidden sm:inline">To Drawer</span>
+                        </button>
+                        ${totalRows > 1 ? `
+                        <button onclick="deletePlannerRow(${rowIdx})" class="px-2 py-1 rounded-lg bg-white hover:bg-red-50 text-slate-400 hover:text-red-600 border border-slate-200 hover:border-red-200 text-[11px] font-semibold transition-colors" title="Delete Row ${rowIdx + 1}">
+                            <i class="fa-solid fa-trash-can text-[10px]"></i>
+                        </button>` : ''}
+                    </div>
+                `;
+                rowWrapper.appendChild(rowHeader);
+
+                // 8-Column Grid
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3';
+
+                rowColors.forEach((hex, colOffset) => {
+                    const idx = startIdx + colOffset;
+                    const rgb = hexToRgb(hex);
+                    const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+                    const pv = getPerceivedLuminance(rgb.r, rgb.g, rgb.b);
+                    const contrastText = getContrastTextColor(hex);
+                    const isSelected = idx === selectedIndex;
+
+                    const card = document.createElement('div');
+                    card.id = `planner-card-${idx}`;
+                    card.dataset.index = idx;
+                    card.setAttribute('draggable', 'true');
+                    card.className = `planner-card bg-white border-2 ${isSelected ? 'selected-card' : 'border-slate-200'} rounded-2xl overflow-hidden flex flex-col cursor-pointer relative group`;
+
+                    // Click to select in Editor
+                    card.onclick = (e) => {
+                        if (e.target.tagName === 'INPUT' || e.target.closest('button')) return;
+                        selectPlannerSlot(idx);
+                    };
+
+                    // Drag & Drop Listeners (Both Reorder & Drag-to-Gradient)
+                    card.addEventListener('dragstart', handleCardDragStart);
+                    card.addEventListener('dragenter', handleCardDragEnter);
+                    card.addEventListener('dragover', handleCardDragOver);
+                    card.addEventListener('dragleave', handleCardDragLeave);
+                    card.addEventListener('drop', handleCardDrop);
+                    card.addEventListener('dragend', handleCardDragEnd);
+
+                    card.innerHTML = `
+                        <!-- Swatch Color Area -->
+                        <div class="h-24 w-full relative flex flex-col justify-between p-2.5 transition-colors" style="background-color: ${hex};">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/15 backdrop-blur-2xs" style="color: ${contrastText};">
+                                    #${idx + 1}
+                                </span>
+                                <span class="text-[10px] font-mono font-semibold opacity-90" style="color: ${contrastText};" title="Perceived Luminance">
+                                    L:${pv}%
+                                </span>
+                            </div>
+
+                            <!-- Quick Hover Action Pill -->
+                            <div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button onclick="copyToClipboard('${hex}')" class="w-6 h-6 rounded-lg bg-white/90 hover:bg-white text-slate-800 shadow-sm flex items-center justify-center text-[10px]" title="Copy ${hex}">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <button onclick="addToGlobalDrawer('${hex}')" class="w-6 h-6 rounded-lg bg-white/90 hover:bg-white text-[#0369a1] shadow-sm flex items-center justify-center text-[10px]" title="Add to Global Drawer">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Swatch Details & Inline Hex Input -->
+                        <div class="p-2.5 bg-white flex flex-col gap-1.5">
+                            <div class="flex items-center justify-between border border-slate-200 focus-within:border-[#0284c7] rounded-lg px-2 py-1 bg-slate-50/70">
+                                <input type="text" value="${hex}" maxlength="7"
+                                    onchange="updateSlotFromInlineHex(${idx}, this.value)"
+                                    onkeydown="if(event.key==='Enter'){this.blur();}"
+                                    class="w-full font-mono text-xs font-bold text-slate-800 uppercase bg-transparent focus:outline-none">
+                                <i class="fa-solid fa-grip-vertical text-[10px] text-slate-300 group-hover:text-slate-400 cursor-grab" title="Drag to reorder or create gradient"></i>
+                            </div>
+
+                            <div class="text-[10px] font-mono text-slate-500 leading-tight space-y-0.5">
+                                <div class="truncate">RGB: ${rgb.r}, ${rgb.g}, ${rgb.b}</div>
+                                <div class="truncate">HSL: ${hsl.h}°, ${hsl.s}%, ${hsl.l}%</div>
+                            </div>
+                        </div>
+                    `;
+
+                    grid.appendChild(card);
+                });
+
+                rowWrapper.appendChild(grid);
+                container.appendChild(rowWrapper);
+            }
+        }
+
+        /* =========================================================
+         * DRAG & DROP: REORDER OR "DRAG TO MAKE GRADIENT"
+         * ========================================================= */
+        function handleCardDragStart(e) {
+            const idx = parseInt(this.dataset.index);
+            if (isNaN(idx)) return;
+
+            dragStartIndex = idx;
+            dragHoverIndex = idx;
+            // Activate gradient mode if toggle button is ON OR user holds Shift/Alt
+            activeDragIsGradient = isGradientMode || e.shiftKey || e.altKey;
+
+            e.dataTransfer.effectAllowed = activeDragIsGradient ? 'copy' : 'move';
+            e.dataTransfer.setData('text/plain', idx.toString());
+
+            if (activeDragIsGradient) {
+                this.classList.add('grad-anchor');
+            } else {
+                this.classList.add('dragging-source');
+            }
+        }
+
+        function handleCardDragEnter(e) {
+            e.preventDefault();
+            const targetIdx = parseInt(this.dataset.index);
+            if (isNaN(targetIdx) || dragStartIndex === null) return;
+
+            dragHoverIndex = targetIdx;
+
+            if (activeDragIsGradient) {
+                highlightGradientSpan(dragStartIndex, targetIdx);
+            } else if (targetIdx !== dragStartIndex) {
+                this.classList.add('drag-target-swap');
+            }
+        }
+
+        function handleCardDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = activeDragIsGradient ? 'copy' : 'move';
+        }
+
+        function handleCardDragLeave(e) {
+            if (!activeDragIsGradient) {
+                this.classList.remove('drag-target-swap');
+            }
+        }
+
+        function handleCardDrop(e) {
+            e.preventDefault();
+            const targetIdx = parseInt(this.dataset.index);
+            if (dragStartIndex === null || isNaN(targetIdx)) return;
+
+            if (activeDragIsGradient) {
+                if (dragStartIndex !== targetIdx) {
+                    applyGradientBetweenSlots(dragStartIndex, targetIdx);
+                }
+            } else {
+                if (dragStartIndex !== targetIdx) {
+                    // Swap / Reorder colors
+                    const temp = plannerColors[dragStartIndex];
+                    plannerColors[dragStartIndex] = plannerColors[targetIdx];
+                    plannerColors[targetIdx] = temp;
+                    selectedIndex = targetIdx;
+                    renderPlannerGrid();
+                    syncEditorFromSelected();
+                    showToast(`Swapped Slot #${dragStartIndex + 1} and Slot #${targetIdx + 1}`);
+                }
+            }
+        }
+
+        function handleCardDragEnd() {
+            document.querySelectorAll('.planner-card').forEach(card => {
+                card.classList.remove('dragging-source', 'drag-target-swap', 'grad-anchor', 'grad-span');
+            });
+            dragStartIndex = null;
+            dragHoverIndex = null;
+            activeDragIsGradient = false;
+        }
+
+        function highlightGradientSpan(startIdx, endIdx) {
+            const minIdx = Math.min(startIdx, endIdx);
+            const maxIdx = Math.max(startIdx, endIdx);
+
+            document.querySelectorAll('.planner-card').forEach(card => {
+                const idx = parseInt(card.dataset.index);
+                card.classList.remove('grad-anchor', 'grad-span');
+                if (idx === startIdx || idx === endIdx) {
+                    card.classList.add('grad-anchor');
+                } else if (idx > minIdx && idx < maxIdx) {
+                    card.classList.add('grad-span');
+                }
+            });
+        }
+
+        function applyGradientBetweenSlots(startIdx, endIdx) {
+            const minIdx = Math.min(startIdx, endIdx);
+            const maxIdx = Math.max(startIdx, endIdx);
+            const steps = (maxIdx - minIdx) + 1;
+
+            const startColor = plannerColors[minIdx];
+            const endColor = plannerColors[maxIdx];
+
+            const gradientSteps = generateEqualGradient(startColor, endColor, steps, blendSpace);
+
+            for (let i = 0; i < steps; i++) {
+                plannerColors[minIdx + i] = gradientSteps[i];
+            }
+
+            selectedIndex = endIdx;
+            renderPlannerGrid();
+            syncEditorFromSelected();
+            showToast(`Created ${steps}-step ${blendSpace} gradient (#${minIdx + 1} → #${maxIdx + 1})`);
+        }
+
+        function gradientAcrossRow(rowIdx) {
+            const startIdx = rowIdx * 8;
+            const endIdx = startIdx + 7;
+            applyGradientBetweenSlots(startIdx, endIdx);
+        }
+
+        /* =========================================================
+         * INDIVIDUAL COLOR EDITOR SYNC (HEX / RGB / HSL)
+         * ========================================================= */
+        function selectPlannerSlot(idx) {
+            if (idx < 0 || idx >= plannerColors.length) return;
+            selectedIndex = idx;
+            renderPlannerGrid();
+            syncEditorFromSelected();
+        }
+
+        function syncEditorFromSelected() {
+            const hex = plannerColors[selectedIndex] || "#22ACEC";
+            const rgb = hexToRgb(hex);
+            const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+            const pv = getPerceivedLuminance(rgb.r, rgb.g, rgb.b);
+            const contrastText = getContrastTextColor(hex);
+
+            const rowNum = Math.floor(selectedIndex / 8) + 1;
+            const colNum = (selectedIndex % 8) + 1;
+            document.getElementById('editor-slot-label').innerText = `Row ${rowNum}, Col ${colNum} (Slot #${selectedIndex + 1})`;
+            document.getElementById('editor-pv-badge').innerText = `Luminance: ${pv}%`;
+
+            // Preview box & HEX
+            document.getElementById('editor-preview-box').style.backgroundColor = hex;
+            document.getElementById('editor-native-picker').value = hex;
+            const overlay = document.getElementById('editor-preview-overlay');
+            overlay.innerText = hex;
+            overlay.style.color = contrastText;
+            document.getElementById('editor-hex-input').value = hex.replace('#', '');
+
+            // RGB
+            document.getElementById('slider-r').value = rgb.r;
+            document.getElementById('num-r').value = rgb.r;
+            document.getElementById('slider-g').value = rgb.g;
+            document.getElementById('num-g').value = rgb.g;
+            document.getElementById('slider-b').value = rgb.b;
+            document.getElementById('num-b').value = rgb.b;
+            document.getElementById('editor-rgb-string').innerText = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+
+            // HSL
+            document.getElementById('slider-h').value = hsl.h;
+            document.getElementById('num-h').value = hsl.h;
+            document.getElementById('slider-s').value = hsl.s;
+            document.getElementById('num-s').value = hsl.s;
+            document.getElementById('slider-l').value = hsl.l;
+            document.getElementById('num-l').value = hsl.l;
+            document.getElementById('editor-hsl-string').innerText = `hsl(${hsl.h}°, ${hsl.s}%, ${hsl.l}%)`;
+        }
+
+        function applyColorToSelected(hex, skipInputField = null) {
+            plannerColors[selectedIndex] = hex;
+            const rgb = hexToRgb(hex);
+            const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+            const pv = getPerceivedLuminance(rgb.r, rgb.g, rgb.b);
+            const contrastText = getContrastTextColor(hex);
+
+            document.getElementById('editor-pv-badge').innerText = `Luminance: ${pv}%`;
+            document.getElementById('editor-preview-box').style.backgroundColor = hex;
+            document.getElementById('editor-native-picker').value = hex;
+            const overlay = document.getElementById('editor-preview-overlay');
+            overlay.innerText = hex;
+            overlay.style.color = contrastText;
+
+            if (skipInputField !== 'hex') {
+                document.getElementById('editor-hex-input').value = hex.replace('#', '');
+            }
+            if (skipInputField !== 'rgb') {
+                document.getElementById('slider-r').value = rgb.r;
+                document.getElementById('num-r').value = rgb.r;
+                document.getElementById('slider-g').value = rgb.g;
+                document.getElementById('num-g').value = rgb.g;
+                document.getElementById('slider-b').value = rgb.b;
+                document.getElementById('num-b').value = rgb.b;
+            }
+            document.getElementById('editor-rgb-string').innerText = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+
+            if (skipInputField !== 'hsl') {
+                document.getElementById('slider-h').value = hsl.h;
+                document.getElementById('num-h').value = hsl.h;
+                document.getElementById('slider-s').value = hsl.s;
+                document.getElementById('num-s').value = hsl.s;
+                document.getElementById('slider-l').value = hsl.l;
+                document.getElementById('num-l').value = hsl.l;
+            }
+            document.getElementById('editor-hsl-string').innerText = `hsl(${hsl.h}°, ${hsl.s}%, ${hsl.l}%)`;
+
+            renderPlannerGrid();
+        }
+
+        function onEditorPickerChange(val) {
+            const valid = normalizeHex(val);
+            if (valid) applyColorToSelected(valid);
+        }
+
+        function onEditorHexInput(val) {
+            const valid = normalizeHex(val);
+            if (valid) {
+                applyColorToSelected(valid, 'hex');
+            }
+        }
+
+        function normalizeEditorHex() {
+            const currentHex = plannerColors[selectedIndex];
+            document.getElementById('editor-hex-input').value = currentHex.replace('#', '');
+        }
+
+        function onEditorRgbChange(source) {
+            let r = parseInt(document.getElementById(source === 'slider' ? 'slider-r' : 'num-r').value) || 0;
+            let g = parseInt(document.getElementById(source === 'slider' ? 'slider-g' : 'num-g').value) || 0;
+            let b = parseInt(document.getElementById(source === 'slider' ? 'slider-b' : 'num-b').value) || 0;
+
+            r = Math.max(0, Math.min(255, r));
+            g = Math.max(0, Math.min(255, g));
+            b = Math.max(0, Math.min(255, b));
+
+            document.getElementById('slider-r').value = r;
+            document.getElementById('num-r').value = r;
+            document.getElementById('slider-g').value = g;
+            document.getElementById('num-g').value = g;
+            document.getElementById('slider-b').value = b;
+            document.getElementById('num-b').value = b;
+
+            const hex = rgbToHex(r, g, b);
+            applyColorToSelected(hex, 'rgb');
+        }
+
+        function onEditorHslChange(source) {
+            let h = parseInt(document.getElementById(source === 'slider' ? 'slider-h' : 'num-h').value) || 0;
+            let s = parseInt(document.getElementById(source === 'slider' ? 'slider-s' : 'num-s').value) || 0;
+            let l = parseInt(document.getElementById(source === 'slider' ? 'slider-l' : 'num-l').value) || 0;
+
+            h = Math.max(0, Math.min(360, h));
+            s = Math.max(0, Math.min(100, s));
+            l = Math.max(0, Math.min(100, l));
+
+            document.getElementById('slider-h').value = h;
+            document.getElementById('num-h').value = h;
+            document.getElementById('slider-s').value = s;
+            document.getElementById('num-s').value = s;
+            document.getElementById('slider-l').value = l;
+            document.getElementById('num-l').value = l;
+
+            const rgb = hslToRgb(h, s, l);
+            const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+            applyColorToSelected(hex, 'hsl');
+        }
+
+        function updateSlotFromInlineHex(idx, val) {
+            const valid = normalizeHex(val);
+            if (valid) {
+                plannerColors[idx] = valid;
+                selectedIndex = idx;
+                renderPlannerGrid();
+                syncEditorFromSelected();
+            } else {
+                renderPlannerGrid();
+                showToast("Invalid HEX code entered");
+            }
+        }
+
+        function copyEditorHex() {
+            copyToClipboard(plannerColors[selectedIndex]);
+        }
+
+        /* =========================================================
+         * MODE & ROW MANAGEMENT
+         * ========================================================= */
+        function toggleGradientMode() {
+            isGradientMode = !isGradientMode;
+            const btn = document.getElementById('btn-toggle-gradient-mode');
+            const text = document.getElementById('text-gradient-mode');
+            const pill = document.getElementById('mode-status-pill');
+
+            if (isGradientMode) {
+                btn.className = 'w-full py-2.5 px-4 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white border-2 border-purple-700 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2';
+                text.innerText = 'Gradient Drag Mode ACTIVE (Drag A → B)';
+                pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-300';
+                pill.innerText = 'Gradient Mode ON';
+                showToast("Drag from one color card to another to build an equal gradient!");
+            } else {
+                btn.className = 'w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-[#B4E3F8]/40 text-[#0369a1] border-2 border-[#22ACEC] font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2';
+                text.innerText = 'Enable "Drag to Make Gradient" Mode';
+                pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#0369a1] border border-[#22ACEC]';
+                pill.innerText = 'Reorder Mode';
+            }
+        }
+
+        function setBlendSpace(space) {
+            blendSpace = space;
+            const rgbBtn = document.getElementById('blend-rgb-btn');
+            const hslBtn = document.getElementById('blend-hsl-btn');
+
+            if (space === 'RGB') {
+                rgbBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all';
+                hslBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-500 hover:text-slate-800 transition-all';
+            } else {
+                hslBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#0369a1] shadow-2xs transition-all';
+                rgbBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-500 hover:text-slate-800 transition-all';
+            }
+        }
+
+        function addPlannerRow() {
+            // Generate a harmonious 8-step neutral/pastel starter row
+            const starterRow = ["#F8FAFC", "#E2E8F0", "#CBD5E1", "#94A3B8", "#64748B", "#475569", "#334155", "#0F172A"];
+            plannerColors.push(...starterRow);
+            renderPlannerGrid();
+            showToast("Added new 8-column row");
+        }
+
+        function deletePlannerRow(rowIdx) {
+            const totalRows = Math.ceil(plannerColors.length / 8);
+            if (totalRows <= 1) return;
+            plannerColors.splice(rowIdx * 8, 8);
+            if (selectedIndex >= plannerColors.length) {
+                selectedIndex = plannerColors.length - 1;
+            }
+            renderPlannerGrid();
+            syncEditorFromSelected();
+            showToast(`Deleted Row ${rowIdx + 1}`);
+        }
+
+        function copyRowHex(rowIdx) {
+            const rowSlice = plannerColors.slice(rowIdx * 8, rowIdx * 8 + 8);
+            copyToClipboard(rowSlice.join(', '));
+        }
+
+        function sendRowToDrawer(rowIdx) {
+            const rowSlice = plannerColors.slice(rowIdx * 8, rowIdx * 8 + 8);
+            globalDrawerColors.push(...rowSlice);
+            renderGlobalDrawer();
+            showToast(`Added Row ${rowIdx + 1} (8 colors) to Global Drawer`);
+        }
+
+        function resetPlannerDefault() {
+            plannerColors = [
+                "#0369A1", "#0284C7", "#22ACEC", "#7DD3FC",
+                "#FDE047", "#FB923C", "#F43F5E", "#BE123C"
+            ];
+            selectedIndex = 0;
+            renderPlannerGrid();
+            syncEditorFromSelected();
+            showToast("Reset planner to default 8-column row");
+        }
+
+        /* =========================================================
+         * GLOBAL COMPARISON PALETTE DRAWER (UNLIMITED)
+         * ========================================================= */
+        function renderGlobalDrawer() {
+            const container = document.getElementById('global-drawer-slots');
+            const counter = document.getElementById('drawer-counter');
+            counter.innerText = `Global Comparison Palette (${globalDrawerColors.length})`;
+            container.innerHTML = '';
+
+            if (globalDrawerColors.length === 0) {
+                container.innerHTML = `<span class="text-xs text-slate-400 italic px-2">Drawer is empty. Click '+' on any swatch card above to collect colors here.</span>`;
+                return;
+            }
+
+            globalDrawerColors.forEach((hex, idx) => {
+                const slot = document.createElement('div');
+                slot.className = 'drawer-slot w-14 h-9 rounded-xl border border-black/20 flex items-center justify-center cursor-grab shadow-2xs hover:scale-105 relative group shrink-0';
+                slot.style.backgroundColor = hex;
+                slot.setAttribute('draggable', 'true');
+                slot.dataset.index = idx;
+
+                const contrast = getContrastTextColor(hex);
+                slot.innerHTML = `
+                    <span class="text-[9px] font-mono font-bold pointer-events-none" style="color: ${contrast};">${hex.substring(1)}</span>
+                    <button onclick="removeFromGlobalDrawer(${idx}, event)" class="absolute -top-1.5 -right-1.5 bg-red-500 hover:bg-red-600 text-white rounded-full w-4 h-4 text-[10px] font-bold hidden group-hover:flex items-center justify-center shadow border border-white cursor-pointer" title="Remove">×</button>
+                `;
+
+                slot.onclick = () => copyToClipboard(hex);
+
+                // Drawer Drag & Drop Reorder
+                slot.addEventListener('dragstart', function(e) {
+                    drawerDragIndex = idx;
+                    this.classList.add('dragging');
+                });
+                slot.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('drag-over');
+                });
+                slot.addEventListener('dragleave', function() {
+                    this.classList.remove('drag-over');
+                });
+                slot.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+                    if (drawerDragIndex !== null && drawerDragIndex !== idx) {
+                        const moved = globalDrawerColors.splice(drawerDragIndex, 1)[0];
+                        globalDrawerColors.splice(idx, 0, moved);
+                        renderGlobalDrawer();
+                    }
+                });
+                slot.addEventListener('dragend', function() {
+                    document.querySelectorAll('.drawer-slot').forEach(s => s.classList.remove('dragging', 'drag-over'));
+                    drawerDragIndex = null;
+                });
+
+                container.appendChild(slot);
+            });
+        }
+
+        function addToGlobalDrawer(hex) {
+            globalDrawerColors.push(hex);
+            renderGlobalDrawer();
+            showToast(`Added ${hex} to Global Drawer`);
+        }
+
+        function sendSelectedToDrawer() {
+            addToGlobalDrawer(plannerColors[selectedIndex]);
+        }
+
+        function removeFromGlobalDrawer(idx, event) {
+            if (event) event.stopPropagation();
+            globalDrawerColors.splice(idx, 1);
+            renderGlobalDrawer();
+        }
+
+        function clearGlobalDrawer() {
+            globalDrawerColors = [];
+            renderGlobalDrawer();
+            showToast("Cleared Global Comparison Palette");
+        }
+
+        function copyAllDrawerHex() {
+            if (globalDrawerColors.length === 0) {
+                showToast("Global Drawer is empty!");
+                return;
+            }
+            copyToClipboard(globalDrawerColors.join(', '));
+        }
+
+        function importFromGlobalDrawer() {
+            if (globalDrawerColors.length === 0) {
+                showToast("Global Drawer is empty — add colors first!");
+                return;
+            }
+            // Pad imported colors to a clean multiple of 8
+            const imported = [...globalDrawerColors];
+            while (imported.length % 8 !== 0) {
+                imported.push("#F1F5F9");
+            }
+            plannerColors = imported;
+            selectedIndex = 0;
+            renderPlannerGrid();
+            syncEditorFromSelected();
+            showToast(`Imported ${globalDrawerColors.length} swatches into 8-Column Planner!`);
+        }
+
+        /* =========================================================
+         * EXPORT HIGH-RES PNG PALETTE CARD
+         * ========================================================= */
+        function exportPlannerPNG() {
+            const canvas = document.getElementById('export-canvas');
+            const ctx = canvas.getContext('2d');
+            const totalRows = Math.ceil(plannerColors.length / 8);
+
+            const swatchW = 140;
+            const swatchH = 110;
+            const gap = 14;
+            const pad = 36;
+            const headerH = 64;
+
+            canvas.width = pad * 2 + (8 * swatchW) + (7 * gap);
+            canvas.height = pad * 2 + headerH + (totalRows * swatchH) + ((totalRows - 1) * gap);
+
+            // Background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Title Banner
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 22px Inter, sans-serif';
+            ctx.fillText('8-Column Palette Planner', pad, pad + 26);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '13px JetBrains Mono, monospace';
+            ctx.fillText(`${totalRows} Rows • ${plannerColors.length} Swatches • Palette Vault`, pad, pad + 46);
+
+            // Draw Swatches
+            plannerColors.forEach((hex, idx) => {
+                const r = Math.floor(idx / 8);
+                const c = idx % 8;
+                const x = pad + c * (swatchW + gap);
+                const y = pad + headerH + r * (swatchH + gap);
+
+                // Swatch Fill
+                ctx.fillStyle = hex;
+                ctx.beginPath();
+                ctx.roundRect(x, y, swatchW, swatchH - 26, 12);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Label below
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 13px JetBrains Mono, monospace';
+                ctx.fillText(hex, x + 4, y + swatchH - 8);
+            });
+
+            const link = document.createElement('a');
+            link.download = `palette-planner-8col-${Date.now()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast("Exported 8-Column Palette PNG!");
+        }
+
+        /* =========================================================
+         * NAVIGATION & CLIPBOARD UTILITIES
+         * ========================================================= */
+        function toggleNavDropdown(event) {
+            event.stopPropagation();
+            document.getElementById('nav-dropdown-container').classList.toggle('open');
+        }
+
+        window.addEventListener('click', function() {
+            const dropdown = document.getElementById('nav-dropdown-container');
+            if (dropdown) dropdown.classList.remove('open');
+        });
+
+        function copyToClipboard(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`Copied: ${text}`);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = msg;
+            toast.style.opacity = '1';
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2400);
+        }
+
+        /* =========================================================
+         * INITIALIZE ON LOAD
+         * ========================================================= */
+        window.onload = () => {
+            renderPlannerGrid();
+            syncEditorFromSelected();
+            renderGlobalDrawer();
+        };
+    </script>
+</body>
+</html>
