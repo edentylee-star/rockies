@@ -6,6 +6,7 @@
     <title>Palette Vault — 8-Column Palette Planner</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="shared-palette.js"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -200,9 +201,6 @@
                             </a>
                             <a href="colours4.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
                                 <span>🌼</span> cube rockies
-                            </a>
-                            <a href="colours5.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
-                                <span>🌸</span> collected rockies
                             </a>
                             <div class="border-t border-slate-100 my-1"></div>
                             <a href="build.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-bold bg-[#B4E3F8]/40 text-[#0369a1]">
@@ -553,7 +551,7 @@
         let pointerGradEndIdx = null;
 
         // Bottom Drawer State
-        let globalDrawerColors = ["#0369A1", "#22ACEC", "#B4E3F8", "#F43F5E", "#FDE047"];
+        let globalDrawerColors = RockiePaletteStore.load(["#0369A1", "#22ACEC", "#B4E3F8", "#F43F5E", "#FDE047"]);
         let drawerDragIndex = null;
 
         /* =========================================================
@@ -1295,6 +1293,7 @@
         }
 
         function renderGlobalDrawer() {
+            RockiePaletteStore.save(globalDrawerColors);
             const container = document.getElementById('global-drawer-slots');
             const counter = document.getElementById('drawer-counter');
             counter.innerText = `Global Comparison Palette (${globalDrawerColors.length})`;

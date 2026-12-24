@@ -7,6 +7,7 @@
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="shared-palette.js"></script>
 
     <!-- FontAwesome 6 CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -253,9 +254,6 @@
                                 </a>
                                 <a href="colours4.html" class="nav-dropdown-item">
                                     <span>🌼</span> cube rockies
-                                </a>
-                                <a href="colours5.html" class="nav-dropdown-item">
-                                    <span>🌸</span> collected rockies
                                 </a>
                                 <a href="colours6.html" class="nav-dropdown-item">
                                     <span>🌵</span> rockie shapes
@@ -633,7 +631,7 @@
     <!-- ========================================================= -->
     <script>
         /* APPLICATION STATE */
-        let paletteColors = [];
+        let paletteColors = RockiePaletteStore.load();
         let draggedIndex = null;
 
         /* NAVIGATION SWITCHER DROPDOWN */
@@ -1426,6 +1424,7 @@
         }
 
         function updatePaletteUI() {
+            RockiePaletteStore.save(paletteColors);
             const counter = document.getElementById('palette-counter');
             if (counter) counter.innerText = `Global Palette (${paletteColors.length})`;
 
