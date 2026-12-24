@@ -21,7 +21,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Georgia', 'Times New Roman', 'serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
@@ -41,7 +41,7 @@
 
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: Georgia, 'Times New Roman', serif;
             background-color: #f8fafc;
             color: #0f172a;
         }
@@ -93,7 +93,7 @@
         }
 
         .cardinal-label {
-            font-family: 'Inter', sans-serif;
+            font-family: Georgia, 'Times New Roman', serif;
             font-size: 20px;
             font-weight: 800;
             fill: #0369a1;
@@ -278,6 +278,12 @@
             border-color: #22ACEC;
             font-weight: 700;
         }
+        .shapes-embed-frame {
+            width: 100%;
+            height: min(950px, calc(100vh - 220px));
+            min-height: 700px;
+            border: 0;
+        }
 
         /* INTERSECTION SWATCH HOVER */
         .interval-swatch {
@@ -334,6 +340,9 @@
                                 <a href="colours6.html" class="nav-dropdown-item">
                                     <span>🌵</span> rockie shapes
                                 </a>
+                                <a href="build.html" class="nav-dropdown-item">
+                                    <span>🎨</span> rockie palette
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -355,6 +364,9 @@
                     </button>
                     <button id="tab-graph-btn" onclick="switchMainTab('graph')" class="view-tab-btn">
                         <i class="fa-solid fa-diagram-project mr-1.5"></i> CIE L*a*b* & Intervals
+                    </button>
+                    <button id="tab-shapes-btn" onclick="switchMainTab('shapes')" class="view-tab-btn">
+                        <i class="fa-solid fa-shapes mr-1.5"></i> Rockie Shapes
                     </button>
                 </div>
 
@@ -464,6 +476,15 @@
                 </div>
             </div>
 
+        </div>
+
+        <div id="tab-shapes-content" class="w-full hidden">
+            <iframe
+                id="shapes-frame"
+                class="shapes-embed-frame rounded-3xl shadow-md"
+                src="colours6.html?embedded=1"
+                title="Rockie shape color tabs"
+            ></iframe>
         </div>
 
     </main>
@@ -586,11 +607,13 @@
         function switchMainTab(tab) {
             const wheelBtn = document.getElementById('tab-wheel-btn');
             const graphBtn = document.getElementById('tab-graph-btn');
+            const shapesBtn = document.getElementById('tab-shapes-btn');
             const wheelContent = document.getElementById('tab-wheel-content');
             const graphContent = document.getElementById('tab-graph-content');
+            const shapesContent = document.getElementById('tab-shapes-content');
 
-            [wheelBtn, graphBtn].forEach(btn => btn && btn.classList.remove('active'));
-            [wheelContent, graphContent].forEach(content => content && content.classList.add('hidden'));
+            [wheelBtn, graphBtn, shapesBtn].forEach(btn => btn && btn.classList.remove('active'));
+            [wheelContent, graphContent, shapesContent].forEach(content => content && content.classList.add('hidden'));
 
             if (tab === 'wheel') {
                 wheelBtn.classList.add('active');
@@ -602,7 +625,13 @@
                 graphContent.classList.remove('hidden');
                 renderCieLabGraph();
                 renderIntervalRows();
+            } else if (tab === 'shapes') {
+                shapesBtn.classList.add('active');
+                shapesContent.classList.remove('hidden');
             }
+
+            const hash = tab === 'shapes' ? '#shapes' : '';
+            history.replaceState(null, '', `${location.pathname}${location.search}${hash}`);
         }
 
         /* DROPDOWN NAVIGATION LOGIC */
@@ -854,7 +883,7 @@
                 const y = mapY(n.val);
 
                 html += `<circle cx="${x}" cy="${y}" r="7" fill="${n.color}" stroke="#0f172a" stroke-width="2"/>`;
-                html += `<text x="${x}" y="${y - 12}" font-family="Inter" font-size="11" font-weight="800" fill="${n.textColor}" text-anchor="middle">${n.name} (${n.val})</text>`;
+                html += `<text x="${x}" y="${y - 12}" font-family="Georgia, Times New Roman, serif" font-size="11" font-weight="800" fill="${n.textColor}" text-anchor="middle">${n.name} (${n.val})</text>`;
                 html += `<text x="${x}" y="${margin.top + height + 20}" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">${n.deg}°</text>`;
             });
 
@@ -885,7 +914,7 @@
             let html = '';
 
             // Hue Title in Top Right
-            html += `<text x="765" y="72" font-family="Inter, sans-serif" font-size="38" font-weight="700" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
+            html += `<text x="765" y="72" font-family="Georgia, Times New Roman, serif" font-size="38" font-weight="700" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
 
             // Outer Triangle Boundary
             html += `<polygon points="${W_pos.x},${W_pos.y} ${S_pos.x},${S_pos.y} ${C_pos.x},${C_pos.y}" fill="none" stroke="#0f172a" stroke-width="1.5" />`;
@@ -922,7 +951,7 @@
                 const p = getCoord(s, 0);
                 const lbl = s < 10 ? `0${s}` : `${s}`;
                 html += `<line x1="${p.x - 18}" y1="${p.y - 8}" x2="${p.x - 4}" y2="${p.y}" stroke="#0f172a" stroke-width="1" />`;
-                html += `<text x="${p.x - 24}" y="${p.y - 6}" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#0f172a" text-anchor="end">${lbl}</text>`;
+                html += `<text x="${p.x - 24}" y="${p.y - 6}" font-family="Georgia, Times New Roman, serif" font-size="14" font-weight="500" fill="#0f172a" text-anchor="end">${lbl}</text>`;
             });
 
             // Bottom Chromaticness ticks & labels (02, 05, 10, 20 ... 90)
@@ -932,7 +961,7 @@
                 const lbl = c < 10 ? `0${c}` : `${c}`;
                 const tickLen = (c === 2) ? 26 : 16;
                 html += `<line x1="${p.x}" y1="${p.y + 8}" x2="${p.x}" y2="${p.y + 8 + tickLen}" stroke="#0f172a" stroke-width="1" />`;
-                html += `<text x="${p.x}" y="${p.y + 8 + tickLen + 16}" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">${lbl}</text>`;
+                html += `<text x="${p.x}" y="${p.y + 8 + tickLen + 16}" font-family="Georgia, Times New Roman, serif" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">${lbl}</text>`;
             });
 
             // Achromatic Neutral Dots along Left W-S Edge
@@ -975,16 +1004,16 @@
             const vRadius = 9.5;
 
             html += `<circle cx="${W_pos.x}" cy="${W_pos.y}" r="${vRadius}" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.5" />`;
-            html += `<text x="${W_pos.x - 16}" y="${W_pos.y - 18}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">W</text>`;
+            html += `<text x="${W_pos.x - 16}" y="${W_pos.y - 18}" font-family="Georgia, Times New Roman, serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">W</text>`;
 
             html += `<circle cx="${S_pos.x}" cy="${S_pos.y}" r="${vRadius}" fill="#000000" stroke="#0f172a" stroke-width="1.5" />`;
-            html += `<text x="${S_pos.x - 24}" y="${S_pos.y + 22}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">S</text>`;
+            html += `<text x="${S_pos.x - 24}" y="${S_pos.y + 22}" font-family="Georgia, Times New Roman, serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">S</text>`;
 
             html += `<circle class="atlas-swatch-dot" cx="${C_pos.x}" cy="${C_pos.y}" r="${vRadius}" fill="${pureHex}" stroke="#0f172a" stroke-width="1.2"
                              onclick="selectAtlasSwatch('S 0099${hueObj.name}', 0, 99, 1, '${pureHex}', ${hueObj.rgb[0]}, ${hueObj.rgb[1]}, ${hueObj.rgb[2]}, true)">
                         <title>Pure Hue ${hueObj.name} (${pureHex})</title>
                      </circle>`;
-            html += `<text x="${C_pos.x + 28}" y="${C_pos.y + 11}" font-family="Inter, sans-serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">C</text>`;
+            html += `<text x="${C_pos.x + 28}" y="${C_pos.y + 11}" font-family="Georgia, Times New Roman, serif" font-size="34" font-weight="500" fill="#0f172a" text-anchor="middle">C</text>`;
 
             return html;
         }
@@ -1037,7 +1066,7 @@
             let html = '';
 
             // Clean Hue Title in Top-Right (No NCS badge)
-            html += `<text x="765" y="72" font-family="Inter, sans-serif" font-size="38" font-weight="700" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
+            html += `<text x="765" y="72" font-family="Georgia, Times New Roman, serif" font-size="38" font-weight="700" fill="#0f172a" text-anchor="end">${hueObj.name}</text>`;
 
             // Outer Bounding Lines & Directional Arrows
             html += `<line x1="${tx(6)}" y1="${ty(78)}" x2="${tx(6)}" y2="${ty(692)}" stroke="#0f172a" stroke-width="1.6" />`;
@@ -1045,44 +1074,44 @@
             html += `<line x1="${tx(112)}" y1="${ty(694)}" x2="${tx(748)}" y2="${ty(426)}" stroke="#0f172a" stroke-width="1.4" />`;
 
             // W and S Corner Labels
-            html += `<text x="${tx(26)}" y="${ty(36)}" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">W</text>`;
-            html += `<text x="${tx(26)}" y="${ty(752)}" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">S</text>`;
+            html += `<text x="${tx(26)}" y="${ty(36)}" font-family="Georgia, Times New Roman, serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">W</text>`;
+            html += `<text x="${tx(26)}" y="${ty(752)}" font-family="Georgia, Times New Roman, serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">S</text>`;
 
             // "Towards white" arrow & text
-            html += `<text x="${tx(56)}" y="${ty(60)}" transform="rotate(-24 ${tx(56)} ${ty(60)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards white</text>`;
+            html += `<text x="${tx(56)}" y="${ty(60)}" transform="rotate(-24 ${tx(56)} ${ty(60)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards white</text>`;
             html += `<polygon points="${tx(52)},${ty(72)} ${tx(62)},${ty(86)} ${tx(51)},${ty(89)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
 
             // "Towards black" arrow & text
             html += `<polygon points="${tx(52)},${ty(698)} ${tx(62)},${ty(684)} ${tx(51)},${ty(681)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-            html += `<text x="${tx(56)}" y="${ty(722)}" transform="rotate(24 ${tx(56)} ${ty(722)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards black</text>`;
+            html += `<text x="${tx(56)}" y="${ty(722)}" transform="rotate(24 ${tx(56)} ${ty(722)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards black</text>`;
 
             // "Similar whiteness" diagonal arrow
             html += `<line x1="${tx(455)}" y1="${ty(112)}" x2="${tx(322)}" y2="${ty(185)}" stroke="#0f172a" stroke-width="1.3" />`;
             html += `<polygon points="${tx(312)},${ty(191)} ${tx(329)},${ty(188)} ${tx(323)},${ty(178)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-            html += `<text x="${tx(396)}" y="${ty(138)}" transform="rotate(-29 ${tx(396)} ${ty(138)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar whiteness</text>`;
+            html += `<text x="${tx(396)}" y="${ty(138)}" transform="rotate(-29 ${tx(396)} ${ty(138)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar whiteness</text>`;
 
             // "Similar chromaticness" vertical arrow
             html += `<line x1="${tx(502)}" y1="${ty(98)}" x2="${tx(502)}" y2="${ty(265)}" stroke="#0f172a" stroke-width="1.3" />`;
             html += `<polygon points="${tx(502)},${ty(277)} ${tx(496)},${ty(261)} ${tx(508)},${ty(261)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-            html += `<text x="${tx(492)}" y="${ty(175)}" transform="rotate(-90 ${tx(492)} ${ty(175)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar chromaticness</text>`;
+            html += `<text x="${tx(492)}" y="${ty(175)}" transform="rotate(-90 ${tx(492)} ${ty(175)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar chromaticness</text>`;
 
             // "Similar blackness" diagonal arrow
             html += `<line x1="${tx(468)}" y1="${ty(674)}" x2="${tx(322)}" y2="${ty(588)}" stroke="#0f172a" stroke-width="1.3" />`;
             html += `<polygon points="${tx(312)},${ty(582)} ${tx(329)},${ty(585)} ${tx(323)},${ty(595)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-            html += `<text x="${tx(406)}" y="${ty(630)}" transform="rotate(30 ${tx(406)} ${ty(630)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar blackness</text>`;
+            html += `<text x="${tx(406)}" y="${ty(630)}" transform="rotate(30 ${tx(406)} ${ty(630)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Similar blackness</text>`;
 
             // Center "Increasing whiteness / chromaticness / blackness" hub
-            html += `<text x="${tx(248)}" y="${ty(390)}" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Increasing</text>`;
-            html += `<text x="${tx(242)}" y="${ty(344)}" transform="rotate(-34 ${tx(242)} ${ty(344)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">whiteness</text>`;
+            html += `<text x="${tx(248)}" y="${ty(390)}" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Increasing</text>`;
+            html += `<text x="${tx(242)}" y="${ty(344)}" transform="rotate(-34 ${tx(242)} ${ty(344)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">whiteness</text>`;
             html += `<polygon points="${tx(254)},${ty(356)} ${tx(268)},${ty(366)} ${tx(258)},${ty(373)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
             html += `<polygon points="${tx(318)},${ty(385)} ${tx(302)},${ty(379)} ${tx(302)},${ty(391)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-            html += `<text x="${tx(332)}" y="${ty(385)}" transform="rotate(-90 ${tx(332)} ${ty(385)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">chromaticness</text>`;
+            html += `<text x="${tx(332)}" y="${ty(385)}" transform="rotate(-90 ${tx(332)} ${ty(385)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">chromaticness</text>`;
             html += `<polygon points="${tx(254)},${ty(414)} ${tx(268)},${ty(404)} ${tx(258)},${ty(397)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-            html += `<text x="${tx(242)}" y="${ty(432)}" transform="rotate(34 ${tx(242)} ${ty(432)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">blackness</text>`;
+            html += `<text x="${tx(242)}" y="${ty(432)}" transform="rotate(34 ${tx(242)} ${ty(432)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">blackness</text>`;
 
             // Right "Towards pure chromatic colour" arrow & vertical text
             html += `<polygon points="${tx(766)},${ty(385)} ${tx(750)},${ty(379)} ${tx(750)},${ty(391)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />`;
-            html += `<text x="${tx(782)}" y="${ty(385)}" transform="rotate(-90 ${tx(782)} ${ty(385)})" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards pure chromatic colour</text>`;
+            html += `<text x="${tx(782)}" y="${ty(385)}" transform="rotate(-90 ${tx(782)} ${ty(385)})" font-family="Georgia, Times New Roman, serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Towards pure chromatic colour</text>`;
 
             // Render All 24 Grouped Swatch Squares
             NCS_22_GROUPED_SQUARES.forEach(sq => {
@@ -1915,12 +1944,24 @@
             setTimeout(() => { toast.style.opacity = '0'; }, 2200);
         }
 
+        window.addEventListener('message', event => {
+            const frame = document.getElementById('shapes-frame');
+            const message = event.data;
+            if (event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
+            if (!message || message.type !== 'shape-add-to-palette' || typeof message.hex !== 'string' || !/^#[0-9a-f]{6}$/i.test(message.hex)) return;
+
+            const hex = message.hex.toUpperCase();
+            addToPalette(hex);
+            copyToClipboard(hex);
+        });
+
         /* INITIALIZATION */
         window.onload = () => {
             renderWheel();
             renderPerceivedValueGraph();
             renderMunsellPalettesList();
             initPalette();
+            if (location.hash === '#shapes') switchMainTab('shapes');
         };
 
         window.onclick = function(event) {

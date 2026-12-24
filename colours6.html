@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>i am a SHAPE!</title>
+    <script>
+        const embeddedShapes = new URLSearchParams(location.search).get('embedded') === '1';
+        if (embeddedShapes) document.documentElement.classList.add('embedded-page');
+        else location.replace('colours3.html#shapes');
+    </script>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,7 +23,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Georgia', 'Times New Roman', 'serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
@@ -38,7 +43,7 @@
 
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: Georgia, 'Times New Roman', serif;
             background-color: #f8fafc;
             color: #0f172a;
         }
@@ -135,6 +140,9 @@
         .tab-btn.active { color: #0369a1; border-bottom: 2px solid #0ea5e9; }
         .tab-content { display: none; }
         .tab-content.active { display: flex; animation: fadeIn 0.2s ease-out; }
+        .embedded-page body { padding-bottom: 0 !important; }
+        .embedded-page header,
+        .embedded-page #global-comparison-drawer { display: none !important; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 pb-36">
@@ -158,6 +166,7 @@
                                 <a href="colours4.html" class="nav-dropdown-item"><span>🌼</span>cube rockies</a>
                                 <a href="colours5.html" class="nav-dropdown-item"><span>🌸</span>collected rockies</a>
                                 <a href="colours6.html" class="nav-dropdown-item active-tool"><span>🌵</span>shape rockies</a>
+                                <a href="build.html" class="nav-dropdown-item"><span>🎨</span>rockie palette</a>
                             </div>
                         </div>
                     </div>
@@ -228,7 +237,7 @@
     </div>
 
     <!-- GLOBAL COMPARISON PALETTE DRAWER -->
-    <div class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-xl px-4 py-3">
+    <div id="global-comparison-drawer" class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-xl px-4 py-3">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex items-center justify-between md:justify-start space-x-3">
                 <div class="flex items-center space-x-2.5">
@@ -524,8 +533,12 @@
         function closeModal() { document.getElementById('modal-overlay').classList.remove('active'); }
 
         function addInspectorSwatch() {
-            addToPalette(activeModalHex);
-            copyToClipboard(activeModalHex);
+            if (embeddedShapes && window.parent !== window) {
+                window.parent.postMessage({ type: 'shape-add-to-palette', hex: activeModalHex }, '*');
+            } else {
+                addToPalette(activeModalHex);
+                copyToClipboard(activeModalHex);
+            }
         }
 
         const MAX_PALETTE = 16;
