@@ -21,6 +21,7 @@
             padding: clamp(20px, 4vw, 50px);
             border-radius: 8px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
         }
         h1 {
             color: #2c3e50;
@@ -53,7 +54,10 @@
             background-color: #2980b9;
         }
         .friends-image {
-            max-width: 100%;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 72px;
             height: auto;
         }
     </style>
@@ -62,6 +66,7 @@
 <body>
 
     <header>
+        <img class="friends-image" src="friends.gif" alt="we r best friends">
         <h1>bestie's big rockie collection!</h1>
         <p>for best friends only...</p>
         
@@ -77,10 +82,6 @@
             </ul>
         </nav>
     </header>
-    
-    <div style="text-align: center;">
-        <img class="friends-image" src="friends.gif" alt="we r best friends" width="320">
-    </div>
     
 </body>
 </html>
