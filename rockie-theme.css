@@ -1,0 +1,138 @@
+:root {
+    --rockie-blue: #9EB7E1;
+    --rockie-blush: #FBD2D4;
+    --rockie-cream: #FDEDD2;
+    --rockie-lavender: #DBDFFD;
+    --rockie-peach: #F8C7C3;
+    --rockie-pink-light: #F5C6E6;
+    --rockie-pink: #F9A2BF;
+    --rockie-ink: #51485B;
+}
+
+body {
+    background-color: #ffffff !important;
+    color: var(--rockie-ink);
+}
+
+body > header {
+    background-color: var(--rockie-lavender) !important;
+    border-color: var(--rockie-blue) !important;
+}
+
+body > header h1,
+body > header h2 {
+    color: var(--rockie-ink) !important;
+}
+
+nav a {
+    background-color: var(--rockie-pink-light) !important;
+    color: var(--rockie-ink) !important;
+}
+
+nav a:hover {
+    background-color: var(--rockie-pink) !important;
+}
+
+.nav-dropdown-btn {
+    background-color: var(--rockie-blush) !important;
+    border-color: var(--rockie-blue) !important;
+    color: var(--rockie-ink) !important;
+}
+
+.nav-dropdown-btn:hover {
+    background-color: var(--rockie-pink) !important;
+    color: var(--rockie-ink) !important;
+}
+
+.nav-dropdown-content {
+    background-color: #ffffff !important;
+    border-color: var(--rockie-blue) !important;
+}
+
+.nav-dropdown-item {
+    border-color: var(--rockie-blush) !important;
+    color: var(--rockie-ink) !important;
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item.active-tool {
+    background-color: var(--rockie-lavender) !important;
+    color: var(--rockie-ink) !important;
+}
+
+button:not(.matrix-swatch):not(.hex-swatch) {
+    background-color: var(--rockie-pink-light) !important;
+    border-color: var(--rockie-blue) !important;
+    color: var(--rockie-ink) !important;
+}
+
+button:not(.matrix-swatch):not(.hex-swatch):hover {
+    background-color: var(--rockie-pink) !important;
+}
+
+.view-tab-btn {
+    background-color: var(--rockie-cream) !important;
+    border-color: var(--rockie-peach) !important;
+    color: var(--rockie-ink) !important;
+}
+
+.view-tab-btn.active,
+.tab-btn.active {
+    background-color: var(--rockie-blue) !important;
+    border-color: var(--rockie-blue) !important;
+    color: var(--rockie-ink) !important;
+}
+
+.glass-card {
+    background-color: rgba(253, 237, 210, 0.45);
+    border-color: var(--rockie-peach) !important;
+}
+
+.modal-bar {
+    background-color: var(--rockie-blue) !important;
+    border-color: var(--rockie-peach) !important;
+    color: var(--rockie-ink) !important;
+}
+
+.swatch-info-bar {
+    background-color: var(--rockie-blush) !important;
+    border-color: var(--rockie-peach) !important;
+}
+
+body > .fixed.bottom-0 {
+    background-color: rgba(219, 223, 253, 0.97) !important;
+    border-color: var(--rockie-blue) !important;
+}
+
+#toast,
+#toast-container > * {
+    background-color: var(--rockie-lavender) !important;
+    border-color: var(--rockie-blue) !important;
+    color: var(--rockie-ink) !important;
+}
+
+input:not([type="color"]):not([type="range"]),
+select,
+textarea {
+    border-color: var(--rockie-peach) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--rockie-blue) !important;
+    --tw-ring-color: var(--rockie-blue) !important;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    background-color: var(--rockie-blush) !important;
+}
+
+input[type="range"]::-webkit-slider-thumb,
+input[type="range"]::-moz-range-thumb {
+    background-color: var(--rockie-blue) !important;
+}
+
+.modal-overlay {
+    background-color: rgba(158, 183, 225, 0.4) !important;
+}
