@@ -136,3 +136,21 @@ input[type="range"]::-moz-range-thumb {
 .modal-overlay {
     background-color: rgba(158, 183, 225, 0.4) !important;
 }
+
+body[class] [class*="border"] {
+    border-color: transparent !important;
+}
+
+body[class] button {
+    border: 0 !important;
+}
+
+body[class] .glass-card,
+body[class] .modal-panel,
+body[class] .modal-bar,
+body[class] .swatch-info-bar,
+body[class] .nav-dropdown-content,
+body[class] .nav-dropdown-item,
+body[class] .nav-dropdown-btn {
+    border-color: transparent !important;
+}
