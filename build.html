@@ -180,14 +180,12 @@
 
                 <!-- Left: Navigation & Branding -->
                 <div class="flex items-center gap-3 sm:gap-4">
-                    <!-- Rockie Navigation Dropdown -->
+                    <!-- Compact navigation menu -->
                     <div id="nav-dropdown-container" class="nav-dropdown-container relative">
-                        <button type="button" onclick="toggleNavDropdown(event)" class="px-3 py-2 rounded-xl bg-[#B4E3F8]/60 hover:bg-[#B4E3F8] text-[#0369a1] border border-[#22ACEC] font-semibold text-xs flex items-center gap-2 transition-colors shadow-sm">
-                            <i class="fa-solid fa-compass"></i>
-                            <span>Rockie Navigation</span>
-                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        <button type="button" onclick="toggleNavDropdown(event)" class="nav-dropdown-btn" aria-label="Open navigation menu" aria-controls="page-navigation" aria-expanded="false">
+                            <span class="menu-icon" aria-hidden="true"></span>
                         </button>
-                        <div class="nav-dropdown-content absolute left-0 mt-2 w-52 bg-white border border-[#22ACEC] rounded-2xl shadow-xl py-1.5 z-50 overflow-hidden">
+                        <div id="page-navigation" class="nav-dropdown-content absolute left-0 mt-2 w-52 bg-white border border-[#22ACEC] rounded-2xl shadow-xl py-1.5 z-50 overflow-hidden">
                             <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#E6F4FA] hover:text-[#0369a1] transition-colors">
                                 <span>🪨</span> rockie home
                             </a>
@@ -223,9 +221,7 @@
                         <div>
                             <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
                                 8-Column Palette Planner
-                                <span class="hidden md:inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-[#B4E3F8] text-[#0369a1] font-semibold border border-[#22ACEC]">Unified Grid</span>
                             </h1>
-                            <p class="text-xs text-slate-500 hidden sm:block">HEX / RGB / HSL Live Editor &amp; Multi-Directional Drag-to-Gradient</p>
                         </div>
                     </div>
                 </div>
@@ -1461,12 +1457,17 @@
          * ========================================================= */
         function toggleNavDropdown(event) {
             event.stopPropagation();
-            document.getElementById('nav-dropdown-container').classList.toggle('open');
+            const container = document.getElementById('nav-dropdown-container');
+            container.classList.toggle('open');
+            container.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', container.classList.contains('open'));
         }
 
         window.addEventListener('click', function() {
             const dropdown = document.getElementById('nav-dropdown-container');
-            if (dropdown) dropdown.classList.remove('open');
+            if (dropdown) {
+                dropdown.classList.remove('open');
+                dropdown.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', 'false');
+            }
         });
 
         function copyToClipboard(text) {

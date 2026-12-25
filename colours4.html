@@ -187,8 +187,7 @@
             z-index: 2100;
         }
 
-        .nav-tools-dropdown.open .nav-dropdown-content,
-        .nav-tools-dropdown:hover .nav-dropdown-content {
+        .nav-tools-dropdown.open .nav-dropdown-content {
             display: block;
             animation: fadeIn 0.15s ease-out;
         }
@@ -242,12 +241,11 @@
                     
                         <!-- Navigation Dropdown Switcher -->
                         <div id="nav-dropdown-container" class="nav-tools-dropdown">
-                            <button onclick="toggleNavDropdown(event)" class="nav-dropdown-btn">
-                                <span>Rockie Navigation</span>
-                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            <button type="button" onclick="toggleNavDropdown(event)" class="nav-dropdown-btn" aria-label="Open navigation menu" aria-controls="page-navigation" aria-expanded="false">
+                                <span class="menu-icon" aria-hidden="true"></span>
                             </button>
 
-                            <div class="nav-dropdown-content">
+                            <div id="page-navigation" class="nav-dropdown-content">
                                 <a href="index.html" class="nav-dropdown-item">
                                     <span>🪨</span> rockie home
                                 </a>
@@ -422,7 +420,6 @@
                     <div class="w-full flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                         <div>
                             <h3 id="t1-slice-title" class="font-bold text-slate-900 text-lg">Z-Axis Cut Slice (XY Plane)</h3>
-                            <p id="t1-slice-subtitle" class="text-xs text-slate-500">X = Red axis (Horizontal), Y = Green axis (Vertical), Z = Blue constant</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="text-xs bg-[#B4E3F8] text-[#0369a1] font-semibold px-2.5 py-1 rounded-full border border-sky-300">
@@ -727,12 +724,14 @@
             event.stopPropagation();
             const container = document.getElementById('nav-dropdown-container');
             container.classList.toggle('open');
+            container.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', container.classList.contains('open'));
         }
 
         document.addEventListener('click', function(e) {
             const container = document.getElementById('nav-dropdown-container');
             if (container && !container.contains(e.target)) {
                 container.classList.remove('open');
+                container.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', 'false');
             }
         });
 
@@ -905,18 +904,17 @@
             document.getElementById('t1-iso-slider-container').style.display = state1.trackIso ? 'block' : 'none';
 
             const titles = {
-                'X': ['Red Axis Slice (YZ Plane)', 'Y = Green Axis (Horizontal), Z = Blue Axis (Vertical), X = Constant Red'],
-                'Y': ['Green Axis Slice (XZ Plane)', 'X = Red Axis (Horizontal), Z = Blue Axis (Vertical), Y = Constant Green'],
-                'Z': ['Blue Axis Slice (XY Plane)', 'X = Red Axis (Horizontal), Y = Green Axis (Vertical), Z = Constant Blue'],
-                'DIAG_X': ['Diagonal X Cut Plane (Y = Z)', 'Cross-section parameterized along Y = Z diagonal'],
-                'ADIAG_X': ['Anti-Diagonal X Cut Plane (Y + Z = 255)', 'Cross-section parameterized along Y + Z anti-diagonal'],
-                'DIAG_Y': ['Diagonal Y Cut Plane (X = Z)', 'Cross-section parameterized along X = Z diagonal'],
-                'ADIAG_Y': ['Anti-Diagonal Y Cut Plane (X + Z = 255)', 'Cross-section parameterized along X + Z anti-diagonal'],
-                'DIAG_Z': ['Diagonal Z Cut Plane (X = Y)', 'Cross-section parameterized along X = Y diagonal'],
-                'ADIAG_Z': ['Anti-Diagonal Z Cut Plane (X + Y = 255)', 'Cross-section parameterized along X + Y anti-diagonal']
+                'X': 'Red Axis Slice (YZ Plane)',
+                'Y': 'Green Axis Slice (XZ Plane)',
+                'Z': 'Blue Axis Slice (XY Plane)',
+                'DIAG_X': 'Diagonal X Cut Plane (Y = Z)',
+                'ADIAG_X': 'Anti-Diagonal X Cut Plane (Y + Z = 255)',
+                'DIAG_Y': 'Diagonal Y Cut Plane (X = Z)',
+                'ADIAG_Y': 'Anti-Diagonal Y Cut Plane (X + Z = 255)',
+                'DIAG_Z': 'Diagonal Z Cut Plane (X = Y)',
+                'ADIAG_Z': 'Anti-Diagonal Z Cut Plane (X + Y = 255)'
             };
-            document.getElementById('t1-slice-title').innerText = titles[state1.cutDir][0];
-            document.getElementById('t1-slice-subtitle').innerText = titles[state1.cutDir][1];
+            document.getElementById('t1-slice-title').innerText = titles[state1.cutDir];
 
             renderTab1Canvas();
         }

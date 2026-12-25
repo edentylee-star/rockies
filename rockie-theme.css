@@ -9,14 +9,34 @@
     --rockie-ink: #51485B;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 0;
+    overflow-x: hidden;
+}
+
 body {
     background-color: #ffffff !important;
     color: var(--rockie-ink);
+    width: 100%;
+    max-width: 1440px;
+    min-width: 0;
+    margin: clamp(16px, 3vw, 40px) auto;
+    padding: 0 clamp(12px, 2.5vw, 32px);
+    font-family: Georgia, "Times New Roman", serif !important;
+    line-height: 1.35;
+    overflow-x: clip;
 }
 
 body > header {
     background-color: var(--rockie-lavender) !important;
     border-color: var(--rockie-blue) !important;
+    border-radius: 8px;
 }
 
 body > header h1,
@@ -34,9 +54,18 @@ nav a:hover {
 }
 
 .nav-dropdown-btn {
+    display: inline-flex;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--rockie-blue) !important;
+    border-radius: 8px;
     background-color: var(--rockie-blush) !important;
-    border-color: var(--rockie-blue) !important;
     color: var(--rockie-ink) !important;
+    cursor: pointer;
 }
 
 .nav-dropdown-btn:hover {
@@ -44,9 +73,24 @@ nav a:hover {
     color: var(--rockie-ink) !important;
 }
 
+.menu-icon {
+    display: block;
+    width: 18px;
+    height: 14px;
+    background: linear-gradient(
+        to bottom,
+        currentColor 0 2px,
+        transparent 2px 6px,
+        currentColor 6px 8px,
+        transparent 8px 12px,
+        currentColor 12px 14px
+    );
+}
+
 .nav-dropdown-content {
     background-color: #ffffff !important;
     border-color: var(--rockie-blue) !important;
+    max-width: calc(100vw - 32px);
 }
 
 .nav-dropdown-item {
@@ -68,6 +112,12 @@ button:not(.matrix-swatch):not(.hex-swatch) {
 
 button:not(.matrix-swatch):not(.hex-swatch):hover {
     background-color: var(--rockie-pink) !important;
+}
+
+button i:not(:only-child),
+button[class*="flex"] > i,
+button[class*="gap-"] > i {
+    display: none !important;
 }
 
 .view-tab-btn {
@@ -137,20 +187,37 @@ input[type="range"]::-moz-range-thumb {
     background-color: rgba(158, 183, 225, 0.4) !important;
 }
 
-body[class] [class*="border"] {
-    border-color: transparent !important;
+img,
+canvas,
+svg,
+video {
+    max-width: 100%;
 }
 
-body[class] button {
-    border: 0 !important;
+main,
+section,
+.grid,
+.glass-card {
+    min-width: 0;
 }
 
-body[class] .glass-card,
-body[class] .modal-panel,
-body[class] .modal-bar,
-body[class] .swatch-info-bar,
-body[class] .nav-dropdown-content,
-body[class] .nav-dropdown-item,
-body[class] .nav-dropdown-btn {
-    border-color: transparent !important;
+@media (max-width: 640px) {
+    body {
+        margin-block: 16px;
+        padding-inline: 12px;
+    }
+
+    header nav {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .nav-dropdown-content {
+        left: 0;
+        right: auto;
+    }
+
+    .fixed.bottom-0 {
+        padding-inline: 12px;
+    }
 }

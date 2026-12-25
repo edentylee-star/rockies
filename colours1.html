@@ -183,8 +183,7 @@
             z-index: 2100;
         }
 
-        .nav-tools-dropdown.open .nav-dropdown-content,
-        .nav-tools-dropdown:hover .nav-dropdown-content {
+        .nav-tools-dropdown.open .nav-dropdown-content {
             display: block;
             animation: fadeIn 0.15s ease-out;
         }
@@ -235,12 +234,11 @@
                     <div class="nav-header-left">
                         <!-- Navigation Dropdown Switcher -->
                         <div id="nav-dropdown-container" class="nav-tools-dropdown">
-                            <button onclick="toggleNavDropdown(event)" class="nav-dropdown-btn">
-                                <span>Rockie Navigation</span>
-                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            <button type="button" onclick="toggleNavDropdown(event)" class="nav-dropdown-btn" aria-label="Open navigation menu" aria-controls="page-navigation" aria-expanded="false">
+                                <span class="menu-icon" aria-hidden="true"></span>
                             </button>
 
-                            <div class="nav-dropdown-content">
+                            <div id="page-navigation" class="nav-dropdown-content">
                                 <a href="index.html" class="nav-dropdown-item">
                                     <span>🪨</span> rockie home
                                 </a>
@@ -639,7 +637,10 @@
         function toggleNavDropdown(event) {
             if (event) event.stopPropagation();
             const container = document.getElementById('nav-dropdown-container');
-            if (container) container.classList.toggle('open');
+            if (container) {
+                container.classList.toggle('open');
+                container.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', container.classList.contains('open'));
+            }
         }
 
         document.addEventListener('click', function(e) {
@@ -647,6 +648,7 @@
             if (container && container.classList.contains('open')) {
                 if (!container.contains(e.target)) {
                     container.classList.remove('open');
+                    container.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', 'false');
                 }
             }
         });
