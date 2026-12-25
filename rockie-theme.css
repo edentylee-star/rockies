@@ -133,8 +133,18 @@ button[class*="gap-"] > i {
     color: var(--rockie-ink) !important;
 }
 
-.glass-card {
-    background-color: rgba(253, 237, 210, 0.45);
+.glass-card,
+.modal-panel,
+div[class*="bg-white"][class*="rounded"][class*="border"][class*="shadow"]:not([class*="shadow-inner"]):not(.nav-dropdown-content),
+div[class*="bg-slate-50"][class*="rounded"][class*="border"],
+div[class*="bg-slate-100"][class*="rounded"][class*="border"],
+section[class*="bg-white"][class*="rounded"][class*="border"][class*="shadow"]:not([class*="shadow-inner"]) {
+    background-color: rgba(253, 237, 210, 0.45) !important;
+    border-color: var(--rockie-peach) !important;
+}
+
+nav[class*="bg-slate-100"] {
+    background-color: var(--rockie-cream) !important;
     border-color: var(--rockie-peach) !important;
 }
 
