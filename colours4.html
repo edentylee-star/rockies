@@ -631,9 +631,12 @@
     </main>
 
     <!-- FIXED / COLLAPSIBLE GLOBAL COMPARISON PALETTE DRAWER -->
-    <div id="palette-drawer" class="fixed bottom-0 left-0 right-0 z-50 transition-all duration-300 transform translate-y-0 shadow-2xl">
+    <details id="palette-drawer" class="global-palette-popup">
+        <summary class="global-palette-launcher"><i class="fa-solid fa-swatchbook"></i> Global comparison</summary>
+        <div class="global-palette-content">
+        <div class="global-palette-layout">
         <!-- HEADER / TOGGLE BAR -->
-        <div class="bg-[#B4E3F8] border-t border-sky-300 px-4 py-2.5 flex items-center justify-between cursor-pointer shadow-md select-none" onclick="togglePaletteDrawer()">
+        <div class="bg-[#B4E3F8] border-t border-sky-300 px-4 py-2.5 flex items-center justify-between shadow-md">
             <div class="flex items-center space-x-3">
                 <span class="w-6 h-6 rounded-md bg-white text-[#0369a1] font-bold flex items-center justify-center text-xs shadow-sm">
                     <i class="fa-solid fa-palette"></i>
@@ -676,10 +679,6 @@
                     <span class="hidden sm:inline">Clear</span>
                 </button>
 
-                <!-- Expand / Collapse Icon -->
-                <button class="w-7 h-7 rounded-md bg-white/60 hover:bg-white text-slate-700 flex items-center justify-center transition-transform" id="drawer-toggle-icon">
-                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                </button>
             </div>
         </div>
 
@@ -691,6 +690,9 @@
             </div>
             <div id="palette-grid" class="flex flex-wrap gap-2 hidden"></div>
         </div>
+        </div>
+        </div>
+    </details>
     </div>
 
     <!-- GLOBAL TOOLTIP -->
@@ -717,7 +719,6 @@
             label: "Shared palette",
             id: Date.now() + index
         }));
-        let paletteDrawerExpanded = true;
 
         // TOP NAVIGATION DROPDOWN TOGGLER
         function toggleNavDropdown(event) {
@@ -1532,9 +1533,7 @@
             globalPalette.push({ r, g, b, hex, label: sourceLabel, id: Date.now() + Math.random() });
             renderPaletteSwatches();
 
-            if (!paletteDrawerExpanded) {
-                togglePaletteDrawer();
-            }
+            document.getElementById('palette-drawer').open = true;
 
             showToast(`Added ${hex} to Palette!`);
         }
@@ -1633,20 +1632,6 @@
 
             const expandedText = lines.join('\n');
             copyTextToClipboard(expandedText, `Copied expanded export (${globalPalette.length} swatches)!`);
-        }
-
-        function togglePaletteDrawer() {
-            const body = document.getElementById('palette-body');
-            const icon = document.getElementById('drawer-toggle-icon');
-            paletteDrawerExpanded = !paletteDrawerExpanded;
-
-            if (paletteDrawerExpanded) {
-                body.classList.remove('hidden');
-                icon.style.transform = 'rotate(0deg)';
-            } else {
-                body.classList.add('hidden');
-                icon.style.transform = 'rotate(180deg)';
-            }
         }
 
         /* TOOLTIP CONTROLLER */
