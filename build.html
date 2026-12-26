@@ -24,7 +24,6 @@
             font-family: Georgia, 'Times New Roman', serif;
             background-color: var(--bg-main);
             color: #0f172a;
-            padding-bottom: 132px; /* Space for fixed bottom drawer */
         }
 
         .font-mono {
@@ -471,8 +470,10 @@
     </main>
 
     <!-- FIXED GLOBAL COMPARISON PALETTE DRAWER (BOTTOM) -->
-    <div class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-6px_20px_rgba(0,0,0,0.06)] px-4 py-3">
-        <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+    <details class="global-palette-popup">
+        <summary class="global-palette-launcher"><i class="fa-solid fa-swatchbook"></i> Global comparison</summary>
+        <div class="global-palette-content">
+        <div class="global-palette-layout max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
 
             <!-- Left Controls -->
             <div class="flex items-center justify-between md:justify-start space-x-3 shrink-0">
@@ -511,7 +512,8 @@
             </div>
 
         </div>
-    </div>
+        </div>
+    </details>
 
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="fixed top-20 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-200">
