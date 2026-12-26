@@ -126,10 +126,15 @@ button[class*="gap-"] > i {
     color: var(--rockie-ink) !important;
 }
 
+.view-tab-btn,
+.tab-btn {
+    border-color: transparent !important;
+}
+
 .view-tab-btn.active,
 .tab-btn.active {
     background-color: var(--rockie-blue) !important;
-    border-color: var(--rockie-blue) !important;
+    border-color: transparent !important;
     color: var(--rockie-ink) !important;
 }
 
