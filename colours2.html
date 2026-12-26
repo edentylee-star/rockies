@@ -649,7 +649,7 @@
                 </div>
             </div>
 
-            <div class="glass-card rounded-2xl p-4 border border-slate-200 shadow-sm overflow-x-auto">
+            <div class="color-grid-frame glass-card rounded-2xl p-4 border border-slate-200 shadow-sm overflow-x-auto">
                 <div id="t2-container" class="min-w-full"></div>
             </div>
         </section>
@@ -701,7 +701,7 @@
             </div>
 
             <!-- TARGET CONTAINER FOR GENERATED HUE/SAT OR RGB GRIDS -->
-            <div id="hs-rgb-target" class="glass-card rounded-2xl p-6 border border-slate-200 shadow-sm overflow-x-auto bg-white"></div>
+            <div id="hs-rgb-target" class="color-grid-frame glass-card rounded-2xl p-6 border border-slate-200 shadow-sm overflow-x-auto bg-white"></div>
         </section>
 
         <!-- TAB 5: CMYK DYNAMIC STEP GRIDS & COMPLETE FGDC REFERENCE CHART -->
@@ -1391,7 +1391,7 @@
 
             matricesData.forEach(data => {
                 const panel = document.createElement('div');
-                panel.className = 'glass-card rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col items-center space-y-3';
+                panel.className = 'color-grid-frame glass-card rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col items-center space-y-3';
                 
                 const cardHeader = document.createElement('div');
                 cardHeader.className = 'w-full flex items-center justify-between gap-2 border-b border-slate-100 pb-2';
@@ -1559,7 +1559,7 @@
 
             preSavedPalettes.forEach((pal, idx) => {
                 const card = document.createElement('div');
-                card.className = 'glass-card rounded-xl p-2 cursor-pointer hover:border-[#0284c7] transition-all hover:-translate-y-0.5 space-y-1.5 shadow-sm';
+                card.className = 'color-grid-frame glass-card rounded-xl p-2 cursor-pointer hover:border-[#0284c7] transition-all hover:-translate-y-0.5 space-y-1.5 shadow-sm';
                 card.onclick = () => applyPreSavedToCorners(pal);
 
                 const title = document.createElement('div');
@@ -1613,7 +1613,7 @@
             const isoVal = parseInt(document.getElementById('cc-isoval').value);
 
             const panel = document.createElement('div');
-            panel.className = 'glass-card rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col items-center space-y-3';
+            panel.className = 'color-grid-frame glass-card rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col items-center space-y-3';
             panel.innerHTML = `<div class="font-bold text-sm text-[#0369a1] font-mono">Custom Blend Grid (${res} × ${res})</div>`;
             
             const grid = document.createElement('div');
@@ -1770,7 +1770,7 @@
             for(let h = 0; h < 360; h += res) hues.push(Math.round(h * 10) / 10);
 
             const grid = document.createElement('div');
-            grid.className = 'grid gap-1 bg-slate-900 p-2 rounded-xl border border-slate-800';
+            grid.className = 'grid gap-1';
             grid.style.gridTemplateColumns = `50px repeat(${hues.length}, minmax(32px, 1fr))`;
 
             grid.appendChild(createAxisLabel(""));
@@ -2012,7 +2012,7 @@
         /* HELPER: RENDER RECTANGULAR CMYK GRID CARD */
         function createCmykGridCard(title, description, swatches, cols = 5) {
             const sectionCard = document.createElement('div');
-            sectionCard.className = 'glass-card rounded-2xl p-5 border border-slate-200 shadow-sm bg-white space-y-4';
+            sectionCard.className = 'color-grid-frame glass-card rounded-2xl p-5 border border-slate-200 shadow-sm bg-white space-y-4';
 
             const cardHeader = document.createElement('div');
             cardHeader.className = 'border-b border-slate-100 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
@@ -2100,7 +2100,7 @@
 
             FGDC_MATRICES.forEach(cfg => {
                 const card = document.createElement('div');
-                card.className = 'glass-card rounded-2xl p-4 border border-slate-200 shadow-sm bg-white space-y-3 flex flex-col justify-between';
+                card.className = 'color-grid-frame glass-card rounded-2xl p-4 border border-slate-200 shadow-sm bg-white space-y-3 flex flex-col justify-between';
 
                 const header = document.createElement('div');
                 header.className = 'border-b border-slate-100 pb-2 text-center';

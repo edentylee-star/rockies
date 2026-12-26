@@ -411,7 +411,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col items-center justify-between min-h-[500px]">
+                <div class="color-grid-frame lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col items-center justify-between min-h-[500px]">
                     <div class="w-full flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                         <div>
                             <h3 id="t1-slice-title" class="font-bold text-slate-900 text-lg">Z-Axis Cut Slice (XY Plane)</h3>
@@ -424,7 +424,7 @@
                     </div>
 
                     <div class="relative flex-grow flex items-center justify-center w-full my-2">
-                        <div class="relative bg-slate-100 p-2 rounded-2xl border border-slate-200 shadow-inner max-w-full">
+                        <div class="color-grid-frame relative bg-slate-100 p-2 rounded-2xl border border-slate-200 shadow-inner max-w-full">
                             <canvas id="t1-canvas" class="pixelated rounded-lg cursor-crosshair max-w-full h-auto block" style="max-height: 480px; width: auto; aspect-ratio: 1/1;"></canvas>
                         </div>
                     </div>
@@ -1137,7 +1137,7 @@
 
             RGB_CORNERS.forEach((corner) => {
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col items-center justify-between space-y-3';
+                card.className = 'color-grid-frame bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col items-center justify-between space-y-3';
 
                 const header = document.createElement('div');
                 header.className = 'w-full flex items-center justify-between border-b border-slate-100 pb-2';
@@ -1296,7 +1296,7 @@
 
             RGB_CORNERS.forEach((corner) => {
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4';
+                card.className = 'color-grid-frame bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4';
 
                 const header = document.createElement('div');
                 header.className = 'flex items-center justify-between border-b border-slate-100 pb-3';
@@ -1315,7 +1315,7 @@
 
                 radiiSteps.forEach((R) => {
                     const row = document.createElement('div');
-                    row.className = 'flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-100';
+                    row.className = 'color-grid-frame flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-100';
 
                     const label = document.createElement('div');
                     label.className = 'w-20 font-mono text-xs font-bold text-slate-600 flex-shrink-0 flex items-center justify-between sm:justify-start gap-1';

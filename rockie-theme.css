@@ -121,14 +121,30 @@ button[class*="gap-"] > i {
 }
 
 .view-tab-btn {
-    background-color: var(--rockie-cream) !important;
-    border-color: var(--rockie-peach) !important;
+    background-color: var(--rockie-pink-light) !important;
+    border-color: transparent !important;
     color: var(--rockie-ink) !important;
 }
 
-.view-tab-btn,
-.tab-btn {
+:is(nav, div):has(> button.tab-btn),
+div:has(> button.view-tab-btn) {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+
+button.tab-btn:not(.matrix-swatch):not(.hex-swatch),
+button.view-tab-btn:not(.matrix-swatch):not(.hex-swatch) {
     border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+button.tab-btn:focus-visible:not(.matrix-swatch):not(.hex-swatch),
+button.view-tab-btn:focus-visible:not(.matrix-swatch):not(.hex-swatch) {
+    outline: 2px solid var(--rockie-blue);
+    outline-offset: 2px;
 }
 
 .view-tab-btn.active,
@@ -138,14 +154,21 @@ button[class*="gap-"] > i {
     color: var(--rockie-ink) !important;
 }
 
-.glass-card,
-.modal-panel,
-div[class*="bg-white"][class*="rounded"][class*="border"][class*="shadow"]:not([class*="shadow-inner"]):not(.nav-dropdown-content),
-div[class*="bg-slate-50"][class*="rounded"][class*="border"],
-div[class*="bg-slate-100"][class*="rounded"][class*="border"],
-section[class*="bg-white"][class*="rounded"][class*="border"][class*="shadow"]:not([class*="shadow-inner"]) {
+.glass-card:not(.color-grid-frame),
+.modal-panel:not(.color-grid-frame),
+div[class*="bg-white"][class*="rounded"][class*="border"][class*="shadow"]:not([class*="shadow-inner"]):not(.nav-dropdown-content):not(.color-grid-frame),
+div[class*="bg-slate-50"][class*="rounded"][class*="border"]:not(.color-grid-frame),
+div[class*="bg-slate-100"][class*="rounded"][class*="border"]:not(.color-grid-frame),
+section[class*="bg-white"][class*="rounded"][class*="border"][class*="shadow"]:not([class*="shadow-inner"]):not(.color-grid-frame) {
     background-color: rgba(253, 237, 210, 0.45) !important;
     border-color: var(--rockie-peach) !important;
+}
+
+.color-grid-frame {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
 }
 
 nav[class*="bg-slate-100"] {
@@ -238,6 +261,31 @@ body > .fixed.bottom-0 {
     min-height: 40px;
     flex-wrap: wrap;
     align-content: flex-start;
+}
+
+.swatch-interactive,
+.swatch,
+.swatch-card,
+.grid-tile,
+.interval-swatch,
+.swatch-color-box,
+.swatch-fit-text {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.swatch-interactive > *,
+.swatch > *,
+.swatch-card > *,
+.grid-tile > *,
+.interval-swatch > *,
+.swatch-color-box > *,
+.swatch-fit-text > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 #toast,

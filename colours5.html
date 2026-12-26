@@ -237,6 +237,39 @@
             from { opacity: 0; transform: translateY(-4px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        #tab-content-1 .bg-slate-50,
+        #tab-content-1 .bg-slate-100 {
+            background-color: rgba(253, 237, 210, 0.45) !important;
+            border-color: var(--rockie-peach) !important;
+        }
+
+        #tab-content-1 #dropzone:not(.dropzone-active) {
+            background-color: rgba(219, 223, 253, 0.5) !important;
+            border-color: var(--rockie-blue) !important;
+        }
+
+        #tab-content-1 #dropzone:hover,
+        #tab-content-1 #dropzone.dropzone-active {
+            background-color: var(--rockie-pink-light) !important;
+            border-color: var(--rockie-pink) !important;
+        }
+
+        #tab-content-1 .extractor-upload-icon {
+            background-color: var(--rockie-blue) !important;
+            border-color: var(--rockie-blue) !important;
+            color: var(--rockie-ink) !important;
+        }
+
+        #tab-content-1 .extractor-image-stage {
+            background-color: var(--rockie-lavender) !important;
+        }
+
+        #tab-content-1 #save-palette-title,
+        #tab-content-1 #save-palette-tags {
+            background-color: #ffffff !important;
+            border-color: var(--rockie-peach) !important;
+        }
     </style>
         <link rel="stylesheet" href="rockie-theme.css">
 </head>
@@ -332,13 +365,12 @@
                 <div id="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)" class="border-2 border-dashed border-slate-300 hover:border-sky-400 bg-slate-50 hover:bg-slate-50/80 rounded-2xl p-6 text-center transition-all cursor-pointer relative">
                     <input type="file" id="image-file-input" accept="image/*" onchange="handleFileSelect(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
                     <div class="flex flex-col items-center justify-center space-y-2 pointer-events-none">
-                        <div class="w-12 h-12 rounded-2xl bg-[#B4E3F8] text-[#0369a1] flex items-center justify-center text-xl shadow-sm border border-[#22ACEC]">
+                        <div class="extractor-upload-icon w-12 h-12 rounded-2xl bg-[#B4E3F8] text-[#0369a1] flex items-center justify-center text-xl shadow-sm border border-[#22ACEC]">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                         </div>
                         <p class="text-sm font-bold text-slate-800">
                             Drag & drop your palette image here, or <span class="text-[#0369a1] underline">browse file</span>
                         </p>
-                        <p class="text-xs text-slate-400">Supports PNG, JPG, WEBP, SVG images</p>
                     </div>
                 </div>
             </div>
@@ -351,15 +383,12 @@
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <div class="flex items-center space-x-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
-                            <h3 class="font-bold text-slate-900 text-sm">Interactive Image Eyedropper</h3>
+                            <h3 class="font-bold text-slate-900 text-sm">Manual Image Eyedropper</h3>
                         </div>
-                        <span class="text-xs bg-[#B4E3F8]/50 text-[#0369a1] font-semibold px-2.5 py-0.5 rounded-full border border-sky-200">
-                            Hover to zoom • Click to pick pixel
-                        </span>
                     </div>
 
                     <!-- IMAGE DISPLAY WORKSPACE -->
-                    <div class="relative w-full bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center min-h-[320px] max-h-[480px] p-2 shadow-inner group">
+                    <div class="extractor-image-stage relative w-full bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center min-h-[320px] max-h-[480px] p-2 shadow-inner group">
                         <canvas id="main-canvas" class="max-w-full max-h-[440px] h-auto object-contain cursor-crosshair rounded block"></canvas>
                         
                         <!-- Floating Eyedropper Loupe -->
@@ -378,34 +407,6 @@
                         </div>
                     </div>
 
-                    <!-- EXTRACTION SETTINGS BAR -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-                            <span>Auto Color Extraction Controls</span>
-                            <i class="fa-solid fa-sliders text-sky-600"></i>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Color Count Slider -->
-                            <div class="space-y-1">
-                                <div class="flex justify-between text-xs font-medium">
-                                    <span class="text-slate-600">Colors to Extract</span>
-                                    <span id="extract-count-val" class="font-mono font-bold text-[#0369a1]">6 Colors</span>
-                                </div>
-                                <input type="range" id="extract-count" min="3" max="16" value="6" oninput="reextractPalette()">
-                            </div>
-
-                            <!-- Extraction Mode Selection -->
-                            <div class="space-y-1">
-                                <label class="block text-xs font-medium text-slate-600">Extraction Mode</label>
-                                <select id="extract-mode" onchange="reextractPalette()" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2 font-medium focus:ring-2 focus:ring-[#B4E3F8]">
-                                    <option value="dominant" selected>Dominant Clustering (K-Means)</option>
-                                    <option value="vibrant">Vibrant & Saturated</option>
-                                    <option value="soft">Soft & Pastel</option>
-                                    <option value="deep">Deep & Dark</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- DRAFT PALETTE & COLOR INSPECTOR PANEL (5 COLS) -->
@@ -429,7 +430,7 @@
                         </div>
 
                         <!-- DRAFT SWATCHES GRID (SQUARE ASPECT RATIO) -->
-                        <div id="draft-swatch-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5 max-h-48 overflow-y-auto p-1">
+                        <div id="draft-swatch-grid" class="color-grid-frame grid grid-cols-4 sm:grid-cols-6 gap-2.5 max-h-48 overflow-y-auto p-1">
                             <!-- Injected dynamically -->
                         </div>
 
@@ -545,7 +546,7 @@
             <!-- HARMONY TYPES GRID -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Complementary -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                <div class="color-grid-frame bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                         <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Complementary (180°)
@@ -556,7 +557,7 @@
                 </div>
 
                 <!-- Analogous -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                <div class="color-grid-frame bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                         <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Analogous (±30°)
@@ -567,7 +568,7 @@
                 </div>
 
                 <!-- Triadic -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                <div class="color-grid-frame bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                         <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Triadic (120°)
@@ -578,7 +579,7 @@
                 </div>
 
                 <!-- Tetradic -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                <div class="color-grid-frame bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                         <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Tetradic / Double Complement (90°)
@@ -589,7 +590,7 @@
                 </div>
 
                 <!-- Monochromatic -->
-                <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                <div class="color-grid-frame md:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                         <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span> Monochromatic Variations
@@ -751,6 +752,7 @@
         /* APPLICATION STATE */
         let activeTab = 1;
         let paletteBank = [];
+        const PRELOADED_PALETTE_IDS = new Set(['sample-1', 'sample-2', 'sample-3']);
         let draftPalette = []; // Array of hex strings e.g. ['#FF0000', ...]
         let activeInspectorHex = "#0284c7";
         let activeExportPalette = null;
@@ -800,17 +802,13 @@
         function renderCanvasPlaceholder() {
             mainCanvas.width = 600;
             mainCanvas.height = 360;
-            mainCtx.fillStyle = '#0f172a';
+            mainCtx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--rockie-lavender').trim();
             mainCtx.fillRect(0, 0, mainCanvas.width, mainCanvas.height);
 
-            mainCtx.fillStyle = '#38bdf8';
-            mainCtx.font = 'bold 16px Inter, sans-serif';
+            mainCtx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--rockie-ink').trim();
+            mainCtx.font = 'bold 16px Georgia, "Times New Roman", serif';
             mainCtx.textAlign = 'center';
-            mainCtx.fillText('Drop image here or browse a file above', mainCanvas.width / 2, mainCanvas.height / 2 - 10);
-
-            mainCtx.fillStyle = '#94a3b8';
-            mainCtx.font = '12px Inter, sans-serif';
-            mainCtx.fillText('Hover to inspect • Click to pick color', mainCanvas.width / 2, mainCanvas.height / 2 + 15);
+            mainCtx.fillText('Drop image here or browse a file above', mainCanvas.width / 2, mainCanvas.height / 2);
         }
 
         /* GLOBAL COMPARISON PALETTE DRAWER ENGINE */
@@ -948,10 +946,17 @@
 
         /* LOCAL STORAGE PERSISTENCE ENGINE */
         function loadBankFromStorage() {
+            let removedPreloadedPalettes = false;
             try {
                 const stored = localStorage.getItem('paletteVault_bank_v1');
                 if (stored) {
-                    paletteBank = JSON.parse(stored);
+                    paletteBank = JSON.parse(stored).filter(p => {
+                        if (PRELOADED_PALETTE_IDS.has(p.id)) {
+                            removedPreloadedPalettes = true;
+                            return false;
+                        }
+                        return true;
+                    });
                     paletteBank.forEach(p => {
                         delete p.thumbnail;
                         delete p.imageData;
@@ -962,30 +967,7 @@
                 paletteBank = [];
             }
 
-            if (!Array.isArray(paletteBank) || paletteBank.length === 0) {
-                paletteBank = [
-                    {
-                        id: 'sample-1',
-                        name: 'Pastel Horizon',
-                        tags: ['pastel', 'soft', 'ui', 'gradient'],
-                        date: new Date().toLocaleDateString(),
-                        colors: ['#F9A8D4', '#FCD34D', '#A7F3D0', '#BAE6FD', '#C4B5FD', '#F472B6', '#FBBF24', '#34D399']
-                    },
-                    {
-                        id: 'sample-2',
-                        name: 'Deep Cyberpunk Neon',
-                        tags: ['cyberpunk', 'dark', 'neon', 'ui'],
-                        date: new Date().toLocaleDateString(),
-                        colors: ['#0F172A', '#38BDF8', '#F43F5E', '#A855F7', '#EAB308', '#0284C7', '#E11D48', '#9333EA', '#CA8A04', '#0369A1']
-                    },
-                    {
-                        id: 'sample-3',
-                        name: 'Earthy Forest',
-                        tags: ['nature', 'forest', 'warm', 'earthy'],
-                        date: new Date().toLocaleDateString(),
-                        colors: ['#064E3B', '#047857', '#10B981', '#A7F3D0', '#78350F', '#B45309', '#D97706', '#FBBF24']
-                    }
-                ];
+            if (removedPreloadedPalettes) {
                 saveBankToStorage();
             }
             updateBankBadge();
@@ -1068,103 +1050,6 @@
             mainCanvas.width = w;
             mainCanvas.height = h;
             mainCtx.drawImage(loadedImage, 0, 0, w, h);
-
-            reextractPalette();
-        }
-
-        /* AUTOMATIC COLOR EXTRACTION ALGORITHM (K-MEANS CLUSTERING) */
-        function reextractPalette() {
-            if (!loadedImage || mainCanvas.width === 0) return;
-
-            const count = parseInt(document.getElementById('extract-count').value);
-            const mode = document.getElementById('extract-mode').value;
-            document.getElementById('extract-count-val').innerText = `${count} Colors`;
-
-            const sampleCanvas = document.createElement('canvas');
-            const sampleSize = 100;
-            sampleCanvas.width = sampleSize;
-            sampleCanvas.height = sampleSize;
-            const sampleCtx = sampleCanvas.getContext('2d');
-            sampleCtx.drawImage(mainCanvas, 0, 0, sampleSize, sampleSize);
-
-            const imgData = sampleCtx.getImageData(0, 0, sampleSize, sampleSize).data;
-            let pixels = [];
-
-            for (let i = 0; i < imgData.length; i += 4) {
-                const a = imgData[i + 3];
-                if (a < 128) continue;
-                const r = imgData[i];
-                const g = imgData[i + 1];
-                const b = imgData[i + 2];
-
-                const [h, s, l] = rgbToHsl(r, g, b);
-
-                if (mode === 'vibrant' && (s < 0.25 || l < 0.2 || l > 0.85)) continue;
-                if (mode === 'soft' && (l < 0.55 || s > 0.6)) continue;
-                if (mode === 'deep' && l > 0.45) continue;
-
-                pixels.push([r, g, b]);
-            }
-
-            if (pixels.length < count * 5) {
-                pixels = [];
-                for (let i = 0; i < imgData.length; i += 16) {
-                    if (imgData[i + 3] >= 128) {
-                        pixels.push([imgData[i], imgData[i + 1], imgData[i + 2]]);
-                    }
-                }
-            }
-
-            const centroids = kMeansCluster(pixels, count, 10);
-            draftPalette = centroids.map(c => rgbToHex(c[0], c[1], c[2]));
-
-            renderDraftPaletteGrid();
-            if (draftPalette.length > 0) {
-                inspectColor(draftPalette[0]);
-            }
-        }
-
-        function kMeansCluster(pixels, k, maxIter = 10) {
-            if (pixels.length === 0) return [];
-            if (pixels.length <= k) return pixels;
-
-            let centroids = [];
-            let step = Math.floor(pixels.length / k);
-            for (let i = 0; i < k; i++) {
-                centroids.push([...pixels[(i * step) % pixels.length]]);
-            }
-
-            for (let iter = 0; iter < maxIter; iter++) {
-                let clusters = Array.from({ length: k }, () => []);
-                for (let p of pixels) {
-                    let minDist = Infinity;
-                    let closestIdx = 0;
-                    for (let c = 0; c < k; c++) {
-                        let dist = (p[0] - centroids[c][0]) ** 2 + (p[1] - centroids[c][1]) ** 2 + (p[2] - centroids[c][2]) ** 2;
-                        if (dist < minDist) {
-                            minDist = dist;
-                            closestIdx = c;
-                        }
-                    }
-                    clusters[closestIdx].push(p);
-                }
-
-                let newCentroids = [];
-                for (let c = 0; c < k; c++) {
-                    if (clusters[c].length === 0) {
-                        newCentroids.push(centroids[c]);
-                    } else {
-                        let sumR = 0, sumG = 0, sumB = 0;
-                        for (let p of clusters[c]) {
-                            sumR += p[0]; sumG += p[1]; sumB += p[2];
-                        }
-                        let len = clusters[c].length;
-                        newCentroids.push([Math.round(sumR / len), Math.round(sumG / len), Math.round(sumB / len)]);
-                    }
-                }
-                centroids = newCentroids;
-            }
-            return centroids;
         }
 
         /* INTERACTIVE CANVAS EYEDROPPER & LOUPE LENS */
@@ -1368,7 +1253,7 @@
                     <div class="col-span-full text-center py-12 text-slate-400 bg-white rounded-2xl border border-slate-200">
                         <i class="fa-solid fa-box-open text-3xl mb-2 text-slate-300 block"></i>
                         <p class="font-bold text-sm text-slate-600">No saved palettes found</p>
-                        <p class="text-xs">Try extracting a new palette from Tab 1 or adjust your search filter.</p>
+                        <p class="text-xs">Select colors from an image or add custom colors on Tab 1.</p>
                     </div>
                 `;
                 return;
@@ -1376,7 +1261,7 @@
 
             filtered.forEach(palette => {
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 hover:border-sky-300 transition-all cursor-pointer flex flex-col justify-between group';
+                card.className = 'color-grid-frame bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 hover:border-sky-300 transition-all cursor-pointer flex flex-col justify-between group';
                 card.onclick = () => openPaletteDetailModal(palette.id);
 
                 const tagsHtml = (palette.tags || []).map(t => `<span class="bg-slate-100 text-slate-600 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-slate-200">#${t}</span>`).join(' ');
@@ -1384,7 +1269,7 @@
                 const swatchesHtml = (palette.colors || []).map(c => {
                     const lum = getPerceivedLuminanceHex(c);
                     return `
-                        <div onclick="event.stopPropagation(); addToGlobalPalette('${c}'); copySingleHex('${c}')" title="Click to copy & compare ${c}" class="w-full aspect-square relative group/swatch flex items-center justify-center rounded-lg shadow-sm transition-transform hover:scale-105 hover:z-10 border border-slate-200/60" style="background-color: ${c}">
+                        <div onclick="event.stopPropagation(); addToGlobalPalette('${c}'); copySingleHex('${c}')" title="Click to copy & compare ${c}" class="swatch-fit-text w-full aspect-square relative group/swatch flex items-center justify-center rounded-lg shadow-sm transition-transform hover:scale-105 hover:z-10 border border-slate-200/60" style="background-color: ${c}">
                             <span class="font-mono text-[8px] font-bold opacity-0 group-hover/swatch:opacity-100 transition-opacity" style="color: ${lum > 0.5 ? '#000' : '#fff'}">${c}</span>
                         </div>
                     `;
